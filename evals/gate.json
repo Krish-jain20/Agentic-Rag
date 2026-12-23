@@ -1,4 +1,4 @@
 {
-  "baseline": "2026-12-23-576baeb-u2-rerank10-retrieval.json",
+  "baseline": "2026-12-23-522ece5-u10-fixed-order-rerank-retrieval.json",
   "allowed_drop": { "recall_at_5": 0.02, "mrr": 0.03 }
 }
