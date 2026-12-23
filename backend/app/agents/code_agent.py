@@ -151,6 +151,7 @@ async def run_code_agent(
             DraftAnswer,
             recorder.run.calls,
             check=lambda d: check_answer(d, passages),
+            on_text=recorder.show_draft("write_answer", detail),
         )
         answer = to_answer(draft, passages)
         answer.calculation = result

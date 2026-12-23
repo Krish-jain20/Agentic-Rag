@@ -1,7 +1,8 @@
 """POST /ask answers one question and streams what the system is doing, as server-sent events.
 
 event: step    {"kind": "start" | "end", "name": "search", "detail": {...}}
-event: run     the complete run, once
+event: draft   {"claims": [...]}  the unfinished answer, not checked yet
+event: run     the complete run, once. With "saved_at" when the same question was answered before
 event: problem {"kind": "limit_reached" | "unavailable" | "failed", "message": "..."}
 """
 
@@ -9,7 +10,7 @@ import asyncio
 import json
 import logging
 import secrets
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Annotated, Any, Protocol
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -20,11 +21,15 @@ from app.agents.models import Run, Turn
 from app.agents.recorder import Listener
 from app.agents.trace import total_ms, trace
 from app.api.limits import VisitorLimit
+from app.api.saved import SavedAnswers
 from app.llm.client import DailyLimitReached, LLMError, ProviderUnavailable
 from app.sandbox.client import SandboxUnavailable
 
 router = APIRouter()
 log = logging.getLogger(__name__)
+
+
+IndexVersion = Callable[[], Awaitable[str | None]]
 
 
 class ShortTurn(Turn):
@@ -89,18 +94,40 @@ def log_trace(run: Run) -> None:
 
 
 @router.post("/ask", dependencies=[Depends(check_limit)])
-async def ask(body: Question, system: Annotated[System, Depends(get_system)]) -> StreamingResponse:
+async def ask(
+    body: Question, request: Request, system: Annotated[System, Depends(get_system)]
+) -> StreamingResponse:
+    question, history = body.question.strip(), list[Turn](body.history)
+    saved: SavedAnswers = request.app.state.saved_answers
+    index_version: IndexVersion = request.app.state.index_version
+
     async def stream() -> AsyncIterator[str]:
         queue: asyncio.Queue[str | None] = asyncio.Queue()
 
         async def listen(kind: str, name: str, detail: dict[str, Any]) -> None:
-            await queue.put(event("step", {"kind": kind, "name": name, "detail": detail}))
+            if kind == "draft":
+                await queue.put(event("draft", detail))
+            else:
+                await queue.put(event("step", {"kind": kind, "name": name, "detail": detail}))
+
+        async def answer() -> dict[str, Any]:
+            index = await index_version()
+            key = saved.key(question, history, index) if index else None
+            if key and (found := saved.get(key)):
+                created, run = found
+                for step in run.steps:  # what really happened when it was answered
+                    await listen("start", step.name, {})
+                    await listen("end", step.name, step.detail)
+                return run.model_dump() | {"saved_at": created}
+            run = await system.ask(question, history, listen)
+            log_trace(run)
+            if key and index == await index_version():  # nobody changed the documents meanwhile
+                saved.add(key, run)
+            return run.model_dump()
 
         async def work() -> None:
             try:
-                run = await system.ask(body.question.strip(), list(body.history), listen)
-                await queue.put(event("run", run.model_dump()))
-                log_trace(run)
+                await queue.put(event("run", await answer()))
             except Exception as error:
                 await queue.put(problem(error))
             finally:

@@ -5,7 +5,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from app.llm.client import LLMCall
+from app.llm.client import LLMCall, OnText
 from app.retrieval.store import Passage
 from app.sandbox.client import SandboxResult
 
@@ -28,6 +28,7 @@ class FakeLLM:
         output: type[T],
         log: list[LLMCall],
         check: Callable[[T], None] | None = None,
+        on_text: OnText | None = None,
     ) -> T:
         self.prompts.append((step, prompt))
         log.append(
@@ -37,6 +38,10 @@ class FakeLLM:
             )
         )  # fmt: skip
         value = output.model_validate(self.outputs.pop(0))
+        if on_text:
+            text = value.model_dump_json()
+            for end in range(5, len(text) + 5, 5):
+                await on_text(text[:end])
         if check:
             check(value)
         return value

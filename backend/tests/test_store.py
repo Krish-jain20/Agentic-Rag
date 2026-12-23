@@ -4,7 +4,7 @@ import pytest
 from qdrant_client import AsyncQdrantClient, models
 
 from app.ingestion.chunking import Chunk
-from app.retrieval.store import DenseRetriever, HybridRetriever, index_chunks
+from app.retrieval.store import DenseRetriever, HybridRetriever, index_chunks, index_version
 
 WORDS = ["refund", "lamp", "scanner"]
 
@@ -56,6 +56,17 @@ async def test_indexing_twice_replaces_instead_of_adding(client: AsyncQdrantClie
     await index_chunks(client, "test", FakeEmbedder(), CHUNKS, weigh)
     await index_chunks(client, "test", FakeEmbedder(), CHUNKS[:1], weigh)
     assert (await client.count("test")).count == 1
+
+
+async def test_the_version_changes_with_the_content(client: AsyncQdrantClient) -> None:
+    async def version_of(chunks: list[Chunk]) -> str | None:
+        await index_chunks(client, "test", FakeEmbedder(), chunks, weigh)
+        return await index_version(client, "test")
+
+    first = await version_of(CHUNKS)
+    assert first
+    assert await version_of(CHUNKS) == first
+    assert await version_of(CHUNKS[:1]) != first
 
 
 async def test_exact_code_is_found_although_its_meaning_is_unknown(

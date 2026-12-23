@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = None
     openai_api_key: SecretStr | None = None
 
+    saved_answers: int = 200  # 0 turns them off
+    saved_answer_seconds: float = 3600
+
     top_k: int = 5
     search_again: bool = True  # one more search when the first passages prove nothing
     search: Literal["dense", "hybrid"] = "hybrid"

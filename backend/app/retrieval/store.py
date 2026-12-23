@@ -3,6 +3,7 @@
 Callers only ever see `search(query, k)`.
 """
 
+import hashlib
 import statistics
 import uuid
 from collections.abc import Callable
@@ -70,6 +71,16 @@ async def index_chunks(
             for chunk, vector in zip(chunks, vectors, strict=True)
         ],
     )
+    # Written last: an index without this name is not finished
+    content = "\n".join(c.model_dump_json() for c in chunks)
+    version = hashlib.sha256(content.encode()).hexdigest()[:16]
+    await client.update_collection(collection, metadata={"version": version})
+
+
+async def index_version(client: AsyncQdrantClient, collection: str) -> str | None:
+    """Changes when the content of the index changes. None: unknown or not finished."""
+    info = await client.get_collection(collection)
+    return (info.config.metadata or {}).get("version")
 
 
 def to_passages(points: list[models.ScoredPoint]) -> list[Passage]:

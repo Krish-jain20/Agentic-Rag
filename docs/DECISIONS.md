@@ -175,3 +175,11 @@ Record choices and things that did not work. This is interview material.
 - Rule, written before the measurement: keep it if a question is answered in under 30 seconds while the main model does not answer at all, and all failure tests with fake providers pass.
 - Measured effect (`2026-12-23-072b78c-u7-fallback.json`): with a main model that takes the request and never answers, a real question got the right answer after 13.2 seconds, 10.7 of them waiting. With the old settings the same question failed after 93.1 seconds and 3 requests. 12 failure tests with fake providers pass. **Kept.** The silent main model is a small server on our own machine, because we cannot switch off Google.
 - What would change our mind: many switches in real use although the main model works. Then 10 seconds is too short.
+
+**2026-12-23, U9: the answer is shown while it is written, and a repeated question is answered from memory**
+- Problem: the reader sees no word of the answer before the model has finished. And the same question asked twice costs the same time and the same quota twice.
+- Streaming, options: stream plain text and add the sources later; stream the same typed answer and read the unfinished part. Choice: the second. The prompt and the final answer stay the same, so no score changes. The unfinished text is shown as a draft that is not checked yet. If a draft is rejected or another model takes over, the new draft replaces it.
+- Saved answers, options: by meaning (a similar question gets the old answer); by the exact question. Choice: the exact question. "Revenue in April" and "revenue in May" are almost the same for an embedding, and one wrong number is worse than two seconds of waiting.
+- An answer is found again only if the question, the conversation and the content of the search index are the same. It is kept for one hour, for at most 200 questions, in memory. The website says that the answer was saved and when.
+- The test questions never use saved answers.
+- Rule, written before the measurement, on 5 real questions: keep streaming if the first words arrive at least 20% earlier than the finished answer for the middle question. Keep saved answers if a repeated question takes less than 100 ms and gives the same answer.

@@ -69,6 +69,7 @@ async def answer_from_passages(
             DraftAnswer,
             recorder.run.calls,
             check=lambda d: check_draft(d, passages),
+            on_text=recorder.show_draft("write_answer", detail),
         )
         answer = to_answer(draft, passages)
         detail["outcome"] = answer.outcome

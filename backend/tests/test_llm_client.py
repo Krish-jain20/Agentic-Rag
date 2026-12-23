@@ -1,5 +1,7 @@
 import asyncio
 import json
+from collections.abc import AsyncIterator
+from itertools import pairwise
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -33,10 +35,22 @@ class FakeProvider:
         result = self.results.pop(0)
         if isinstance(result, Exception):
             raise result
+        if request.get("stream"):
+            return self.pieces(result)
         return SimpleNamespace(
             choices=[SimpleNamespace(message=SimpleNamespace(content=result))],
             usage=SimpleNamespace(prompt_tokens=5, completion_tokens=2),
         )
+
+    async def pieces(self, text: str) -> AsyncIterator[Any]:
+        for start in range(0, len(text), 6):
+            part = text[start : start + 6]
+            if part == "BREAK!":
+                raise busy()
+            delta = SimpleNamespace(delta=SimpleNamespace(content=part))
+            yield SimpleNamespace(choices=[delta], usage=None)
+        usage = SimpleNamespace(prompt_tokens=5, completion_tokens=2)
+        yield SimpleNamespace(choices=[], usage=usage)
 
 
 GOOD = json.dumps({"city": "Recife"})
@@ -252,3 +266,36 @@ async def test_an_answer_of_the_backup_is_not_saved_as_one_of_the_main_model(
     await LiteLLMClient(pair).complete("s", "p", City, log)
     assert asked(provider) == [MAIN, BACKUP, MAIN]
     assert [c.cached for c in log] == [False, False]
+
+
+async def test_a_streamed_answer_is_the_same_and_grows(
+    monkeypatch: pytest.MonkeyPatch, settings: Settings
+) -> None:
+    install(monkeypatch, GOOD)
+    seen: list[str] = []
+    log: list[LLMCall] = []
+
+    async def on_text(text: str) -> None:
+        seen.append(text)
+
+    answer = await LiteLLMClient(settings).complete("s", "p", City, log, on_text=on_text)
+    assert answer.city == "Recife"
+    assert (log[0].input_tokens, log[0].output_tokens) == (5, 2)
+    assert len(seen) > 1
+    assert seen[-1] == GOOD
+    assert all(b.startswith(a) for a, b in pairwise(seen))
+
+
+async def test_a_stream_that_breaks_starts_again_from_the_beginning(
+    monkeypatch: pytest.MonkeyPatch, settings: Settings
+) -> None:
+    install(monkeypatch, '{"cityBREAK!', GOOD)
+    seen: list[str] = []
+    log: list[LLMCall] = []
+
+    async def on_text(text: str) -> None:
+        seen.append(text)
+
+    await LiteLLMClient(settings).complete("s", "p", City, log, on_text=on_text)
+    assert seen.count('{"city') == 2
+    assert (seen[-1], log[0].retry_reasons) == (GOOD, ["RateLimitError"])
