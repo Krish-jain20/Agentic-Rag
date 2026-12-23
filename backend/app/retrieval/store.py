@@ -144,12 +144,21 @@ class HybridRetriever:
         return merge(lists, self._rrf_k)[:k]
 
 
+SAME_SCORE = 1e-5  # the same words give scores that differ by 0.000001 after a new ingest
+
+
 def in_order(passages: list[Passage]) -> list[Passage]:
     """Best first. Equal scores are sorted by name, so the same question always gives the same list.
 
     Qdrant returns equal scores in any order, and that changed test results by chance.
     """
-    return sorted(passages, key=lambda p: (-round(p.score, 6), p.chunk_id))
+    ranks: dict[str, int] = {}
+    rank, last = 0, float("inf")
+    for p in sorted(passages, key=lambda p: -p.score):
+        if last - p.score > SAME_SCORE:
+            rank += 1
+        ranks[p.chunk_id], last = rank, p.score
+    return sorted(passages, key=lambda p: (ranks[p.chunk_id], p.chunk_id))
 
 
 def merge(lists: list[list[Passage]], rrf_k: int) -> list[Passage]:

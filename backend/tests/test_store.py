@@ -8,6 +8,7 @@ from app.retrieval.store import (
     DenseRetriever,
     HybridRetriever,
     Passage,
+    in_order,
     index_chunks,
     index_version,
     merge,
@@ -108,3 +109,13 @@ def test_merge_counts_ranks_and_breaks_ties_by_name() -> None:
     assert [p.chunk_id for p in merged] == ["b", "a", "c"]
     assert [p.chunk_id for p in merge([[a, b], [c, b]], rrf_k=60)] == ["b", "a", "c"]
     assert merged[0].score == pytest.approx(2 / 62)
+
+
+def test_tiny_differences_count_as_equal() -> None:
+    def order(**scores: float) -> str:
+        found = [Passage(chunk_id=n, file=n, page=1, text="", score=s) for n, s in scores.items()]
+        return "".join(p.chunk_id for p in in_order(found))
+
+    assert order(b=2.000001, a=2.0, c=2.1) == "cab"
+    assert order(b=2.0, a=2.000001, c=2.1) == "cab"
+    assert order(b=2.001, a=2.0, c=2.1) == "cba"
