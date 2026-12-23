@@ -61,3 +61,8 @@ The first search compares numbers that were made for the question and the passag
 The idea was to search again with a better query when the passages prove nothing. On the 8 affected questions it rescued none and needed 10 more model calls, because after U1 and U2 the search already found almost every page. So the code was removed and the measurement stays.
 
 **Interview question:** Tell me about something you built and then took out again. How did you decide?
+
+## U4: Claim check
+A small local model reads each claim next to its cited page and says if the page really says it, and plain code checks that every number stands in the source. To test the checker, my code made wrong copies of saved claims: it caught all 29 with a wrong page, but only 20 of 32 with a wrong number. So an unconfirmed claim gets a visible warning, and "confirmed" is a help and not a proof.
+
+**Interview question:** Your checker accepts 37 true claims. Why does that alone say nothing about its quality?
