@@ -35,6 +35,8 @@ services:
 
   backend:
     build: ./backend
+    user: ${HOST_USER:-1000:1000}
+    group_add: ["1000"]  # this group may use the sandbox socket
     ports: ["127.0.0.1:8000:8000"]
     env_file:
       - path: .env
@@ -42,7 +44,11 @@ services:
     environment:
       QDRANT_URL: http://qdrant:6333
       SANDBOX_SOCKET: /run/sandbox/sandbox.sock
-    volumes: ["sandbox_socket:/run/sandbox"]
+      SITE_TOKEN: ${SITE_TOKEN:-local}  # the API port is open to this computer only
+    volumes:
+      - sandbox_socket:/run/sandbox
+      - ./data/documents:/srv/data/documents:ro
+      - cache:/srv/.cache
     depends_on:
       qdrant:
         condition: service_healthy
@@ -53,6 +59,46 @@ services:
       interval: 3s
       timeout: 5s
       retries: 20
+
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      BACKEND_URL: http://backend:8000
+      SITE_TOKEN: ${SITE_TOKEN:-local}
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/ask').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  # `make ingest` and the evaluations run in here, on the files of this folder
+  tools:
+    build: { context: ./backend, target: dev }
+    profiles: [tools]
+    user: ${HOST_USER:-1000:1000}
+    group_add: ["1000"]  # this group may use the sandbox socket
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      SANDBOX_SOCKET: /run/sandbox/sandbox.sock
+      PYTHONPATH: /srv/backend:/srv
+      GIT_SHA: ${GIT_SHA:-}
+    volumes:
+      - sandbox_socket:/run/sandbox
+      - ./data:/srv/data
+      - ./evals:/srv/evals
+      - cache:/srv/.cache
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      sandbox:
+        condition: service_healthy
 
   # Only for `make test-sandbox`
   tests:
@@ -69,3 +115,4 @@ services:
 volumes:
   qdrant_data:
   sandbox_socket:
+  cache:

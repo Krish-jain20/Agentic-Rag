@@ -1,32 +1,40 @@
 .PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-smoke eval
 
-up:            ## Start Qdrant and the API, wait until both are healthy
+# A results file is named after the commit. "-dirty" says that the code was changed since
+SHA = $(shell git rev-parse --short HEAD)$(shell test -z "$$(git status --porcelain --untracked-files=no)" || echo -dirty)
+# The containers run as you, so new files in data/ and evals/ belong to you
+export HOST_USER = $(shell id -u):$(shell id -g)
+TOOLS = GIT_SHA=$(SHA) docker compose --profile tools run --build --rm tools
+
+up:            ## Start everything and wait until it is healthy. Website: http://localhost:3000
 	docker compose up --build --detach --wait
 
 down:
 	docker compose down
 
-test:          ## All unit tests. No key and no Docker needed
+test:          ## All unit tests. No key and no Docker needed. First: npm ci --prefix frontend
 	cd backend && uv run pytest -q
+	cd frontend && npm test
 
 test-sandbox:  ## Attack the real sandbox container
 	docker compose --profile test run --build --rm tests
 
 lint:
 	cd backend && uv run ruff check . ../evals && uv run ruff format --check . ../evals && uv run mypy
+	cd frontend && npm run typecheck
 
 documents:     ## Rebuild the synthetic PDFs and facts.yaml from the fixed seed
 	cd backend && uv run python ../data/generator/generate.py
 
 ingest:        ## Fill Qdrant from data/documents. Needs `make up`
-	cd backend && uv run python -m app.ingestion.run
+	$(TOOLS) python -m app.ingestion.run
 
 # Search only: free, no key
 eval-retrieval: ## Example: make eval-retrieval VERSION=base
-	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.retrieval --version $(VERSION)
+	$(TOOLS) python -m evals.runners.retrieval --version $(VERSION)
 
 eval-smoke:    ## 10 fixed questions with cached answers
-	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.answers --smoke
+	$(TOOLS) python -m evals.runners.answers --smoke
 
 eval:          ## All questions, cache off. Example: make eval VERSION=base-v1
-	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.answers --version $(VERSION)
+	$(TOOLS) python -m evals.runners.answers --version $(VERSION)

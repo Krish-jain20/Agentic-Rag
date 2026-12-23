@@ -36,3 +36,8 @@ Language models are unreliable at arithmetic, so the model writes a small progra
 A follow-up such as "How about textiles?" cannot be searched, so a first step turns it into a full question. A router then picks one agent: reading, calculating or "out of scope". LangGraph holds the order of the steps, and the graph has a step limit, so it can never run forever.
 
 **Interview question:** Your router picks exactly one agent. Which kind of question must fail, and how would you prove it?
+
+## B6: Website, API and Docker
+The API streams each step while the agents work, so the page shows real progress and never a made-up waiting animation. A saved run can be played again in the same way, which keeps the site useful when the free quota is used up. One command starts all four parts in Docker: website, API, search database and sandbox.
+
+**Interview question:** Your page plays a recorded run. How do you make sure that a visitor does not think it is live?

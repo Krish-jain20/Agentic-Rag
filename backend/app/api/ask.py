@@ -8,12 +8,13 @@ event: problem {"kind": "limit_reached" | "unavailable" | "failed", "message": "
 import asyncio
 import json
 import logging
+import secrets
 from collections.abc import AsyncIterator
 from typing import Annotated, Any, Protocol
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SecretStr
 
 from app.agents.models import Run, Turn
 from app.agents.recorder import Listener
@@ -49,7 +50,9 @@ def check_limit(request: Request) -> None:
     limit: VisitorLimit = request.app.state.visitor_limit
     visitor = request.client.host if request.client else "unknown"
     # Only our own website may name the visitor, because everyone can invent this header
-    if visitor in request.app.state.settings.trusted_proxies:
+    token: SecretStr | None = request.app.state.settings.site_token
+    sent = request.headers.get("x-site-token", "")
+    if token and secrets.compare_digest(sent.encode(), token.get_secret_value().encode()):
         visitor = request.headers.get("x-visitor", visitor)
     if not limit.allow(visitor):
         raise HTTPException(429, "Too many questions. Try again in a minute, or watch an example.")

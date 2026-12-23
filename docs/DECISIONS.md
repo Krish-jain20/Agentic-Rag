@@ -51,3 +51,19 @@ Record choices and things that did not work. This is interview material.
 
 **2026-12-23, Checking the inputs of a calculation**
 - The model must name the passage of every input value, and code checks that the number stands in that passage. Otherwise a correct program could calculate with an invented number.
+
+**2026-12-23, Who may name a visitor**
+- Problem: the API counts questions per visitor, but it only sees the address of our own website server. A visitor can invent the header with another address.
+- Options: a list of trusted addresses, or a shared token.
+- Choice and why: a token (`SITE_TOKEN`) that only the website server knows. Addresses change on free hosting. Without the right token, the header is ignored.
+
+**2026-12-23, The website reads results files when it is built**
+- Problem: numbers on the website must come from real runs.
+- Choice and why: `evals/website.json` names the results files, and the build reads them. There is no place to type a number. A new result appears after the next build, so the site and the commit always show the same scores.
+
+**2026-12-23, Evaluations run inside Docker**
+- Problem: the sandbox can only be reached through a Unix socket, which a Mac or Windows computer cannot open from outside Docker.
+- Choice and why: `make ingest` and `make eval` run in a small `tools` container on the files of this folder. The Makefile sends the commit, because there is no Git in the image.
+
+**2026-12-23, Left as it is in BASE: extra citations**
+- The base system sometimes names a page that the claim does not need (calc-04 also cites the February report). The answer is right. This is not patched in the prompt, because U4 (claim checking) must show its effect on the saved base answers.

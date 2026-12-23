@@ -1,0 +1,25 @@
+{
+  "answers": [
+    {
+      "id": "dev-b3",
+      "label": "Reading only",
+      "built": "A development version: it can search and read, but it cannot calculate or follow a conversation.",
+      "answers": "2026-12-23-7ececf9-dev-b3.json"
+    },
+    {
+      "id": "base-v1",
+      "label": "Base",
+      "built": "The complete base system: a router, a reading agent, a calculating agent and follow-up questions.",
+      "answers": "2026-12-23-d11753f-base-v1.json"
+    }
+  ],
+  "retrieval": [
+    { "label": "Meaning only (dense)", "file": "2026-12-23-c52b813-base-retrieval.json" },
+    { "label": "+ exact words (hybrid)", "file": null },
+    { "label": "+ reranking", "file": null }
+  ],
+  "examples": {
+    "file": "2026-12-23-d11753f-base-v1.json",
+    "ids": ["similar-02", "calc-04", "follow-01", "version-02", "multi-03", "code-03", "calc-05", "none-02"]
+  }
+}

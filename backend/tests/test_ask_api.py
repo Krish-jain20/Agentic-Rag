@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
 from app.agents.models import Answer, Run, Turn
 from app.agents.recorder import Listener
@@ -89,6 +90,17 @@ def test_invented_visitor_header_does_not_avoid_the_limit(client: TestClient) ->
         for n in range(3)
     ]
     assert codes[-1] == 429
+
+
+def test_our_own_website_may_name_the_visitor(client: TestClient) -> None:
+    app.state.settings = Settings(site_token=SecretStr("right"))
+
+    def ask(token: str, visitor: str) -> int:
+        headers = {"x-visitor": visitor, "x-site-token": token}
+        return client.post("/ask", json={"question": "q"}, headers=headers).status_code
+
+    assert [ask("right", str(n)) for n in range(4)] == [200] * 4
+    assert [ask("wrong", str(n)) for n in range(3)] == [200, 200, 429]
 
 
 def test_limits_per_minute_and_per_day() -> None:

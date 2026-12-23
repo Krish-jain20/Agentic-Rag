@@ -1,6 +1,7 @@
 """Write one results file per run. Existing files are never overwritten."""
 
 import json
+import os
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -10,6 +11,9 @@ RESULTS = Path(__file__).resolve().parents[1] / "results"
 
 
 def git_sha() -> str:
+    if sha := os.environ.get("GIT_SHA"):  # there is no Git inside Docker, so the Makefile sends it
+        return sha
+
     def git(*args: str) -> str:
         return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout  # noqa: S603, S607
 

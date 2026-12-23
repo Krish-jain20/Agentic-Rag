@@ -44,7 +44,7 @@ class Settings(BaseSettings):
 
     visitor_per_minute: int = 5
     visitor_per_day: int = 30
-    trusted_proxies: list[str] = []  # addresses of our own website server
+    site_token: SecretStr | None = None  # shared with our own website server, see api/ask.py
 
     def api_key(self) -> str | None:
         """The key that belongs to the provider named in llm_model."""

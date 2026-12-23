@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* The same values as docs/design/tokens.css. What each one means: docs/DESIGN.md */
+@theme {
+  --color-*: initial;
+  --color-mat: #175246;
+  --color-mat-deep: #0f3d34;
+  --color-mat-line: #2b6a5c;
+  --color-mat-ink: #eef7f2;
+  --color-mat-soft: #b9d8cc;
+  --color-paper: #fcfdfa;
+  --color-paper-edge: #d5dcd6;
+  --color-paper-shade: #eef2ec;
+  --color-ink: #13201c;
+  --color-ink-soft: #4b5a54;
+  --color-mark: #ffe14a;
+  --color-dense: #b4d9f7;
+  --color-bm25: #ffbfcb;
+  --color-ok: #0d6b41;
+  --color-weak: #8a5200;
+  --color-bad: #b3261e;
+  --font-display: "Anybody Variable", "Arial Black", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow-*: initial;
+  --shadow-lift1: 1px 2px 0 rgb(6 30 25 / 0.35);
+  --shadow-lift2: 4px 7px 0 rgb(6 30 25 / 0.35);
+  --radius-*: initial;
+  --radius-cut: 2px;
+  --ease-paper: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html { color-scheme: light; scroll-padding-top: 1rem; }
+  body {
+    @apply bg-mat font-body text-mat-ink overflow-x-clip text-[17px] leading-[1.55];
+    background-image: linear-gradient(var(--color-mat-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-mat-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  h1, h2, h3 { @apply font-display leading-[1.05] font-extrabold text-balance; font-stretch: 125%; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-mark); outline-offset: 3px; }
+  .sheet :focus-visible, dialog :focus-visible { outline-color: var(--color-ink); }
+}
+
+@layer components {
+  .sheet { @apply bg-paper text-ink rounded-cut shadow-lift2; }
+  .btn {
+    @apply bg-paper text-ink rounded-cut shadow-lift1 hover:bg-mark inline-flex min-h-11 items-center justify-center gap-2 px-4 font-semibold transition-[background-color,transform,box-shadow] duration-140;
+  }
+  .btn:active { transform: translate(1px, 2px); box-shadow: none; }
+  .btn:disabled { @apply bg-mat-soft cursor-not-allowed; }
+  .btn[aria-pressed="true"], .btn-main { @apply bg-mark; }
+  .btn-main:hover { @apply bg-paper; }
+  .label { @apply bg-mat-deep text-mat-ink rounded-cut inline-block px-2.5 py-1.5 font-mono text-[13px] leading-tight font-semibold; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+
+/* The highlighter: it is pulled over the sentence after the line has arrived */
+@layer components {
+  .marker {
+    background-image: linear-gradient(var(--color-mark), var(--color-mark));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    animation: pull 420ms 380ms var(--ease-paper) backwards;
+  }
+}
+@keyframes pull { from { background-size: 0% 100%; } }

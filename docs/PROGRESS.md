@@ -1,16 +1,16 @@
 # Progress
 
 **Part:** BASE
-**Current step:** B6
-**Status:** B2 built. Questions checked by Claude (delegated by the owner). B5 done, B6 in progress
+**Current step:** BASE done (B6). Next: U1, after the owner has seen BASE
+**Status:** BASE is complete and measured. Waiting at stop 2: the owner looks at the site, the scores and the design
 
 ## Results by version
 | Version | Dataset | recall@5 | MRR | Correct | Faithful | p95 latency | Results file |
 |---|---|---|---|---|---|---|---|
 | base, search only (B2) | v1_40, 28 questions with a source page | 0.8214 (23/28 with every page found) | 0.6321 | Not measured yet | Not measured yet | search only: 47.7 ms | `evals/results/2026-12-23-c52b813-base-retrieval.json` |
-| base-v1 | v1_40 | | | Not measured yet | Not measured yet | Not measured yet | Not measured yet |
+| base-v1 | v1_40, 34 questions without SQL | see the row above | see the row above | 31/34 by code. By hand: not graded yet | Not graded yet | 9.2 s (half of the questions: 2.0 s) | `evals/results/2026-12-23-d11753f-base-v1.json` |
 
-**LLM calls used today:** 0 / 450
+**LLM calls used today (2026-12-23):** 195 of 400
 
 ## Known problems
 - Git tags `b0`, `b0b`, `b1`, `b2` exist only in the build workspace: pushing a tag was refused. The commits are named B0, B0b, B1, B2.
@@ -26,3 +26,9 @@
 - **B4** (2026-12-23): code agent and sandbox. The 6 calculation questions: 6/6 by code (`2026-12-23-bed3d88-dev-b4-calculation.json`, sent straight to the code agent, before the router existed). 28 escape tests against the real container pass. The latency in this file includes waiting for our own rate limit; from B5 on that wait is recorded separately and left out.
 - **B5** (2026-12-23): LangGraph graph, rewriting, router. Development run `2026-12-23-c3abfdf-dev-b5.json`: 31/34 by code, routing 29/31, 4/4 follow-ups. The model was changed to `gemini/gemini-3.1-flash-lite` with `LLM_MODEL` alone and answered a question correctly. Groq, Claude and GPT use the same path; a unit test checks that the right key is chosen, but they were not called, because we have no keys. Still wrong: fact-04 (search misses the page), multi-01 and multi-02 (need both agents, U5).
 - Google returned "service unavailable" for a few calls. The simple retry handled them all.
+- **B6** (2026-12-23): `POST /ask` streams every step. `/ask` plays live and recorded runs, `/proof` shows every question of every version. `make up` starts website, API, Qdrant and sandbox; `make ingest` and `make eval` run in Docker too. 28/28 sandbox attacks fail as they should, run against the container that `make up` starts. A question typed in the browser went through the whole system. Checked at 375 and 1440 px, by keyboard, with reduced motion, and with the API switched off.
+- **Full base run** (2026-12-23, cache off, 77 calls for 34 questions): 31/34 by code, 6/6 correct refusals, 2/28 wrong refusals, routing 29/31. Still wrong:
+  - fact-04: the search does not find the page (U1, U2)
+  - multi-01 and multi-02: they need reading and calculating together (U5)
+- Seen while testing: "How many days do customers have to return furniture?" is refused, because the search does not bring page 1 of the returns policy. This question is not in the test set and nothing was tuned for it.
+- unslop has not been run: its GitHub repository could not be reached from the build workspace.
