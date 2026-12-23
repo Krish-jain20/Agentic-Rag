@@ -21,10 +21,25 @@ class Claim(BaseModel):
     citations: list[Citation]
 
 
+class CodeInput(BaseModel):
+    name: str
+    value: float
+    file: str
+    page: int
+
+
+class CodeResult(BaseModel):
+    code: str
+    output: str
+    attempts: int
+    inputs: list[CodeInput]
+
+
 class Answer(BaseModel):
     outcome: Outcome
     claims: list[Claim] = []
     reason: str = ""  # why there is not enough evidence
+    calculation: CodeResult | None = None
 
     @property
     def text(self) -> str:

@@ -38,6 +38,10 @@ class Settings(BaseSettings):
 
     top_k: int = 5
 
+    sandbox_socket: str = "../.cache/sandbox/sandbox.sock"
+    sandbox_timeout_seconds: float = 15  # more than the sandbox's own limit of 5
+    code_retries: int = 2
+
     def api_key(self) -> str | None:
         """The key that belongs to the provider named in llm_model."""
         provider = self.llm_model.partition("/")[0]

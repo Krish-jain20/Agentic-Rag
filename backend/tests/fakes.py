@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from app.llm.client import LLMCall
 from app.retrieval.store import Passage
+from app.sandbox.client import SandboxResult
 
 
 def passage(n: int, text: str = "some text", file: str = "a.pdf") -> Passage:
@@ -49,3 +50,13 @@ class FakeRetriever:
     async def search(self, query: str, k: int) -> list[Passage]:
         self.queries.append(query)
         return self.passages[:k]
+
+
+class FakeSandbox:
+    def __init__(self, *results: SandboxResult) -> None:
+        self.results = list(results)
+        self.programs: list[str] = []
+
+    async def run(self, code: str) -> SandboxResult:
+        self.programs.append(code)
+        return self.results.pop(0)

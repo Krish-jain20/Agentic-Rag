@@ -1,4 +1,4 @@
-.PHONY: up down test lint documents ingest eval-retrieval eval-smoke eval
+.PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-smoke eval
 
 up:            ## Start Qdrant and the API, wait until both are healthy
 	docker compose up --build --detach --wait
@@ -8,6 +8,9 @@ down:
 
 test:          ## All unit tests. No key and no Docker needed
 	cd backend && uv run pytest -q
+
+test-sandbox:  ## Attack the real sandbox container
+	docker compose --profile test run --build --rm tests
 
 lint:
 	cd backend && uv run ruff check . ../evals && uv run ruff format --check . ../evals && uv run mypy

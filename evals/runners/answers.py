@@ -28,7 +28,7 @@ from evals.runners.metrics import percentile, recall_at_k, reciprocal_rank
 async def ask_case(system: KnowledgeSystem, case: Case) -> dict[str, Any]:
     error = None
     try:
-        run = await system.ask(case.question)
+        run = await system.ask(case.question, agent="code" if case.route == "code" else "retrieval")
     except ProviderUnavailable:  # not the system's mistake: stop instead of grading it
         raise
     except LLMError as problem:  # a failed answer is a result too, not a reason to skip
@@ -123,6 +123,7 @@ async def run_cases(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="smoke")
+    parser.add_argument("--type", help="only questions of this type")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--cache", action="store_true", help="development run: reuse answers")
     args = parser.parse_args()
@@ -130,6 +131,8 @@ def main() -> None:
     cases = without_sql(load())
     if args.smoke:
         cases = [c for c in cases if c.id in SMOKE_IDS]
+    if args.type:
+        cases = [c for c in cases if c.type == args.type]
     progress = None
     if not args.smoke:
         progress = Path(settings.cache_dir) / "eval" / f"{results.git_sha()}-{args.version}.jsonl"

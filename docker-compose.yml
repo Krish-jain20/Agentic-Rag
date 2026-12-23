@@ -9,6 +9,30 @@ services:
       timeout: 3s
       retries: 20
 
+  # Runs code written by the model. No network, no secrets, read-only, hard limits
+  sandbox:
+    build: ./sandbox
+    init: true
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    memswap_limit: 384m
+    cpus: 1
+    pids_limit: 64
+    ipc: none  # no /dev/shm, where a program could leave data for the next one
+    tmpfs:
+      - /tmp:size=32m,mode=0755  # only the server may create folders here
+      - /dev/mqueue:size=4k,mode=0755  # writable for everyone by default
+    volumes: ["sandbox_socket:/run/sandbox"]
+    healthcheck:
+      test: ["CMD", "test", "-S", "/run/sandbox/sandbox.sock"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
   backend:
     build: ./backend
     ports: ["127.0.0.1:8000:8000"]
@@ -17,8 +41,12 @@ services:
         required: false
     environment:
       QDRANT_URL: http://qdrant:6333
+      SANDBOX_SOCKET: /run/sandbox/sandbox.sock
+    volumes: ["sandbox_socket:/run/sandbox"]
     depends_on:
       qdrant:
+        condition: service_healthy
+      sandbox:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
@@ -26,5 +54,18 @@ services:
       timeout: 5s
       retries: 20
 
+  # Only for `make test-sandbox`
+  tests:
+    build: { context: ./backend, target: dev }
+    profiles: [test]
+    environment:
+      SANDBOX_SOCKET: /run/sandbox/sandbox.sock
+    volumes: ["sandbox_socket:/run/sandbox"]
+    depends_on:
+      sandbox:
+        condition: service_healthy
+    command: ["pytest", "-q", "-m", "sandbox", "tests/test_sandbox_escape.py"]
+
 volumes:
   qdrant_data:
+  sandbox_socket:

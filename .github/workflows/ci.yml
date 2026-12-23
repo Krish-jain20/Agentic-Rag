@@ -19,3 +19,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: make up
       - run: curl --fail http://127.0.0.1:8000/health
+      - run: make test-sandbox
