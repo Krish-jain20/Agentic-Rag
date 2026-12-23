@@ -46,3 +46,8 @@ The API streams each step while the agents work, so the page shows real progress
 The website draws 112 real passages on one canvas, and every scene is only a new list of positions for the same pieces. Scrolling chooses the position between two scenes, and each piece follows with a small delay, which makes it smooth. The map uses the real vectors flattened from 384 numbers to two, so it explains search by meaning but it cannot prove distances.
 
 **Interview question:** Why can two passages lie far apart on a t-SNE map although the search ranks both at the top?
+
+## U1: Hybrid search
+Search by meaning is weak at exact names and codes, so a second search counts the exact words with BM25, where rare words weigh more. The two searches give scores that cannot be compared, so only the ranks are merged: a passage gets 1 / (60 + rank) from each list. On our questions this found every needed page for 25 instead of 23 of 28.
+
+**Interview question:** Why do you merge ranks instead of adding the two scores?

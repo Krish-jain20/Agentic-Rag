@@ -1,7 +1,7 @@
 # Progress
 
 **Part:** UPGRADES
-**Current step:** U1, hybrid search
+**Current step:** U1 done. Next: U2, reranking
 **Status:** BASE is complete and measured. The owner has seen it and chosen the look, so the upgrades have started
 
 ## Results by version
@@ -9,8 +9,9 @@
 |---|---|---|---|---|---|---|---|
 | base, search only (B2) | v1_40, 28 questions with a source page | 0.8214 (23/28 with every page found) | 0.6321 | Not measured yet | Not measured yet | search only: 47.7 ms | `evals/results/2026-12-23-c52b813-base-retrieval.json` |
 | base-v1 | v1_40, 34 questions without SQL | see the row above | see the row above | 31/34 by code. By hand: not graded yet | Not graded yet | 9.2 s (half of the questions: 2.0 s) | `evals/results/2026-12-23-d11753f-base-v1.json` |
+| U1, hybrid search | v1_40, 28 questions with a source page | 0.9107 (25/28 with every page found) | 0.7893 | Not measured yet | Not measured yet | search only: 82.4 ms | `evals/results/2026-12-23-a994118-u1-hybrid-retrieval.json` |
 
-**LLM calls used today (2026-12-23):** 199 of 400
+**LLM calls used today (2026-12-23):** 201 of 400
 
 ## Known problems
 - Git tags `b0`, `b0b`, `b1`, `b2` exist only in the build workspace: pushing a tag was refused. The commits are named B0, B0b, B1, B2.
@@ -33,3 +34,4 @@
 - Seen while testing: "How many days do customers have to return furniture?" is refused, because the search does not bring page 1 of the returns policy. This question is not in the test set and nothing was tuned for it.
 - unslop has not been run: its GitHub repository could not be reached from the build workspace.
 - **New design** (2026-12-23): home page, `/ask` and `/proof` rebuilt around the real document pages, see `docs/DESIGN.md`. Colours black, white and yellow and the typeface Google Sans Flex, chosen by the owner. The strips and the blade of the first design were added again at their request. No score, prompt or question changed.
+- **U1** (2026-12-23): hybrid search. Measured again without it on the same day (`2026-12-23-a994118-u1-dense-retrieval.json`): same scores as the base. With it: recall@5 from 0.8214 to 0.9107, MRR from 0.6321 to 0.7893, half of the searches in 38.0 ms instead of 34.1 ms. No question lost a page. Newly found: fact-04, follow-02 and one of two pages of multi-01. calc-05 has its first right page on rank 2 instead of 1. Still missing: follow-01 and follow-04, which are searched here without rewriting, and the second page of multi-01. The search index must be filled again with `make ingest` after this step.

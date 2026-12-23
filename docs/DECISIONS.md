@@ -96,3 +96,5 @@ Record choices and things that did not work. This is interview material.
 - Choice and why: inside Qdrant (since version 1.15.3). It needs no new dependency, and one request does both searches and the merge.
 - Settings, fixed before the first measurement: 20 passages from each search, RRF with k = 60 (the value of the original paper), BM25 defaults, average passage length counted from our own passages. They are not tuned on the 40 questions, because the set is too small for that.
 - Rule, written before the measurement: keep it if recall@5 rises and no question loses a page it had before. If the result is mixed, look at every changed question and say so.
+- Measured effect: recall@5 0.8214 to 0.9107, all pages found for 25 instead of 23 of 28 questions, MRR 0.6321 to 0.7893, no question lost a page. Kept. Two questions more is a small number, so this is a good sign and not a proof.
+- What would change our mind: a much larger test set where exact words pull in wrong pages.
