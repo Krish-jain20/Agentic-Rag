@@ -1,6 +1,6 @@
 import type { PlanStep, StepEvent, StepName } from "./types.ts";
 
-export type NodeId = "question" | Exclude<StepName, "route"> | "refused";
+export type NodeId = "question" | Exclude<StepName, "route" | "better_query"> | "refused";
 export type NodeState = "waiting" | "active" | "done" | "skipped";
 export type Edge = readonly [NodeId, NodeId];
 
@@ -32,6 +32,9 @@ export const EDGES: Edge[] = [
   ["write_answer", "refused"],
 ];
 
+/** The planner took the place of the router. A better query is a part of searching again. */
+const nodeOf = (name: StepName): NodeId => (name === "route" ? "plan" : name === "better_query" ? "search" : name);
+
 export type GraphState = { nodes: Record<NodeId, NodeState>; path: NodeId[]; retries: number };
 
 /** Works out the picture only from events the backend really sent. */
@@ -43,7 +46,7 @@ export function graphState(events: StepEvent[], outcome: "answered" | "not_enoug
     path.push("question");
   }
   for (const event of events) {
-    const node = event.name === "route" ? "plan" : event.name; // the planner took the place of the router
+    const node = nodeOf(event.name);
     nodes[node] = event.kind === "start" ? "active" : "done";
     if (event.kind === "start" && path.at(-1) !== node) path.push(node);
   }
@@ -57,18 +60,22 @@ export function graphState(events: StepEvent[], outcome: "answered" | "not_enoug
   return { nodes, path, retries: path.filter((id, i) => id === "run_code" && path[i - 2] === "run_code").length };
 }
 
-/** The parts of a question and the one that is being worked on. Every part starts with a search. */
+/** The parts of a question and the one that is being worked on. Every part starts with a search, and may search once more. */
 export function planOf(events: StepEvent[]): { steps: PlanStep[]; current: number; proven: boolean[] } {
   const made = events.find((e) => e.name === "plan" && e.kind === "end");
-  const searches = events.filter((e) => e.name === "search" && e.kind === "start").length;
   // A part ends with its answer, or earlier when the program lacks a value
   const proven: boolean[] = [];
   let part = -1;
+  let again = false;
   for (const { name, kind, detail } of events) {
-    if (name === "search" && kind === "start") proven[++part] = false;
+    if (name === "better_query") again = true;
+    if (name === "search" && kind === "start") {
+      if (!again) proven[++part] = false;
+      again = false;
+    }
     if (name === "write_answer" && kind === "end") proven[part] = detail.outcome === "answered";
   }
-  return { steps: (made?.detail.steps as PlanStep[] | undefined) ?? [], current: Math.max(0, searches - 1), proven };
+  return { steps: (made?.detail.steps as PlanStep[] | undefined) ?? [], current: Math.max(0, part), proven };
 }
 
 export function walked(path: NodeId[], [from, to]: Edge): boolean {
@@ -85,6 +92,7 @@ export function describe(event: StepEvent | undefined): string {
       route: "Choosing who should answer",
       plan: "Planning who should answer",
       search: "Searching the documents",
+      better_query: "No proof yet. Writing a better search",
       write_code: "Writing a small program",
       run_code: "Running the program in the sealed sandbox",
       write_answer: "Writing the answer from the passages",
@@ -102,6 +110,7 @@ export function describe(event: StepEvent | undefined): string {
     if (steps.length > 1) return `Split into ${steps.length} parts`;
     return steps[0]!.agent === "code" ? "This needs a calculation" : "The answer should be in a document";
   }
+  if (name === "better_query") return `Searching again for: ${detail.query}`;
   if (name === "search") return `Found ${(detail.passages as unknown[]).length} passages`;
   if (name === "run_code") return detail.status === "ok" ? "The program finished" : "The program failed, trying again";
   if (name === "check_claims") {

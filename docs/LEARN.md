@@ -57,8 +57,8 @@ The first search compares numbers that were made for the question and the passag
 
 **Interview question:** Why do you not use the cross-encoder for all passages?
 
-## U3: Corrective search, built and removed
-The idea was to search again with a better query when the passages prove nothing. On the 8 affected questions it rescued none and needed 10 more model calls, because after U1 and U2 the search already found almost every page. So the code was removed and the measurement stays.
+## U3: Corrective search, built, removed and brought back
+The idea was to search again with a better query when the passages prove nothing. On the 8 affected questions it rescued none and needed 10 more model calls, because after U1 and U2 the search already found almost every page. So the code was removed and the measurement stayed. After the planner (U5) asked one thing at a time, the same code rescued the last multi-part question, so it came back.
 
 **Interview question:** Tell me about something you built and then took out again. How did you decide?
 

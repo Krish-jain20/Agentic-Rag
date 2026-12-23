@@ -17,7 +17,7 @@ export type Answer = {
   calculation: Calculation | null;
 };
 /** `route` stands only in runs from before the planner (U5) */
-export type StepName = "rewrite" | "route" | "plan" | "search" | "write_code" | "run_code" | "write_answer" | "check_claims";
+export type StepName = "rewrite" | "route" | "plan" | "better_query" | "search" | "write_code" | "run_code" | "write_answer" | "check_claims";
 export type PlanStep = { agent: "retrieval" | "code"; question: string };
 export type Step = { name: StepName; started_ms: number; duration_ms: number; detail: Record<string, unknown> };
 export type Turn = { role: "user" | "assistant"; text: string };

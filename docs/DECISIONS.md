@@ -146,3 +146,6 @@ Record choices and things that did not work. This is interview material.
 **2026-12-23, U3 again, after the planner**
 - Why again: U3 failed because its new query mixed the two parts of multi-01. Now every part is asked alone. Same code, same prompt, same rule as the first time.
 - Rule: keep it if at least one question is rescued, the questions without an answer are still refused, and no right answer turns wrong.
+- Measured effect (`2026-12-23-bc9b35e-u3-again.json`): multi-01 is rescued, so 3 of 3 multi-part questions are right. The 4 questions without an answer that reach a search are still refused. **Kept.**
+- The price: a refused question needs 4 model calls instead of 2, and multi-01 needs 8, more than our aim of 6. Questions that are answered at once cost nothing extra.
+- Lesson: the order of upgrades matters. The same code was useless before the planner and useful after it.

@@ -40,6 +40,16 @@ test("an out-of-scope question goes from the router to the refusal", () => {
   assert.ok(walked(path, ["plan", "refused"]));
 });
 
+test("a second search belongs to the same part", () => {
+  const events = both("plan", "search", "write_answer", "better_query", "search", "write_answer").map((e) =>
+    e.name === "plan" ? { ...e, detail: { steps: [] } } : e,
+  );
+  assert.equal(planOf(events).proven.length, 1);
+  const { nodes, path } = graphState(events, "answered");
+  assert.equal(nodes.search, "done");
+  assert.ok(walked(path, ["write_answer", "search"]));
+});
+
 test("a question with two parts goes back to the search, and that is no retry", () => {
   const steps = [{ agent: "code", question: "a" }, { agent: "code", question: "b" }];
   const made: StepEvent = { kind: "end", name: "plan", detail: { steps } };
