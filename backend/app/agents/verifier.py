@@ -3,8 +3,8 @@
 1. Code: every number of the claim must stand in a cited passage, the question or the output.
 2. A small local NLI model: does the text of the passage say what the claim says?
 
-A claim that repeats a number printed by the program needs no second check. The inputs of the program
-were already compared with the passages, and a table cannot "say" a sum.
+A claim that repeats a number printed by the program needs no second check. The inputs of the
+program were already compared with the passages, and a table cannot "say" a sum.
 """
 
 import asyncio
@@ -20,7 +20,7 @@ from app.retrieval.store import Passage
 
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 SENTENCE_END = re.compile(r"(?<=[^\d\s][.!?])\s+(?=[A-Z])")
-WINDOW = 3  # sentences read together, so "it" and "this" keep their meaning
+WINDOW = 3  # up to this many sentences are read together, so "it" and "this" keep their meaning
 FULL_LINE = 72  # a shorter line is a heading, a table row or the end of a paragraph
 
 
@@ -54,7 +54,7 @@ def numbers(text: str) -> set[float]:
 
 
 def windows(text: str) -> list[str]:
-    """Overlapping groups of sentences. Lines cut at the page width are joined first."""
+    """Every sentence alone and with its neighbours. Lines cut at the page width are joined."""
     units: list[str] = []
     held = ""
     for line in filter(None, map(str.strip, text.splitlines())):
@@ -65,22 +65,30 @@ def windows(text: str) -> list[str]:
         held = ""
     if held:
         units.append(held)
-    last = max(1, len(units) - WINDOW + 1)
-    return [" ".join(units[i : i + WINDOW]) for i in range(last)]
+    return [
+        " ".join(units[i : i + size])
+        for size in range(1, min(WINDOW, len(units)) + 1)
+        for i in range(len(units) - size + 1)
+    ]
+
+
+def title(passage: Passage) -> str:
+    """The writer of the answer sees the file name, so the checker must see it too."""
+    return re.sub(r"[_-]", " ", passage.file.removesuffix(".pdf"))
 
 
 async def verify(
     model: Entailment, limit: float, question: str, answer: Answer, passages: list[Passage]
 ) -> list[Verdict]:
     """One verdict for each claim, in the same order."""
-    by_id = {p.chunk_id: p.text for p in passages}
+    by_id = {p.chunk_id: p for p in passages}
     output = answer.calculation.output if answer.calculation else ""
     verdicts: list[Verdict | None] = []
     pairs: list[tuple[str, str]] = []
     owner: list[int] = []
     for index, claim in enumerate(answer.claims):
-        texts = [by_id[c.chunk_id] for c in claim.citations]
-        known = numbers(" ".join([question, output, *texts]))
+        cited = [by_id[c.chunk_id] for c in claim.citations]
+        known = numbers(" ".join([question, output, *(f"{title(p)} {p.text}" for p in cited)]))
         unknown = sorted(numbers(claim.text) - known)
         if unknown:
             listed = ", ".join(f"{n:,g}" for n in unknown)
@@ -89,7 +97,7 @@ async def verify(
             verdicts.append(Verdict(supported=True))
         else:
             verdicts.append(None)
-            parts = [part for text in texts for part in windows(text)]
+            parts = [f"{title(p)}. {part}" for p in cited for part in windows(p.text)]
             pairs += [(part, claim.text) for part in parts]
             owner += [index] * len(parts)
     scores = await model.entails(pairs)

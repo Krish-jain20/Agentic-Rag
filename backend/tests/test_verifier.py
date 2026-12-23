@@ -62,13 +62,29 @@ async def test_number_from_the_page_is_no_calculated_result() -> None:
     model = SameWords()
     verdict = (await verify(model, 0.5, "?", answer(("Sum 10", 1), output="42"), PASSAGES))[0]
     assert not verdict.supported
-    assert model.asked == 1
+    assert model.asked > 0
 
 
-def test_windows_join_cut_lines_and_overlap() -> None:
+async def test_checker_sees_the_name_of_the_document() -> None:
+    old = passage(1, "Shipping is free from R$ 199.", file="shipping-policy-2023.pdf")
+    claims = [
+        Claim(
+            text="shipping policy 2023. Shipping is free from R$ 199.",
+            citations=[Citation(chunk_id=old.chunk_id, file=old.file, page=1)],
+        )
+    ]
+    verdicts = await verify(SameWords(), 0.5, "?", Answer(outcome="answered", claims=claims), [old])
+    assert verdicts[0].supported
+
+
+def test_windows_join_cut_lines_and_hold_every_sentence_alone_and_together() -> None:
     line = "This sentence is so long that the page cuts it before it has reached its very own"
-    assert windows(f"{line}\nend. Two is here. Three is here. Four is here.") == [
+    assert windows(f"{line}\nend. Two is here. Three is here.") == [
+        f"{line} end.",
+        "Two is here.",
+        "Three is here.",
+        f"{line} end. Two is here.",
+        "Two is here. Three is here.",
         f"{line} end. Two is here. Three is here.",
-        "Two is here. Three is here. Four is here.",
     ]
     assert windows("Short.") == ["Short."]
