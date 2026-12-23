@@ -106,3 +106,10 @@ Record choices and things that did not work. This is interview material.
 - Rule, written before the measurement: keep it if MRR rises, recall@5 does not fall, and p95 of the search stays under one second.
 - Measured effect: MRR 0.7893 to 0.8690, recall@5 0.9107 to 0.9464. With 20 candidates p95 was 1259 ms, over the limit. The limit stayed, the number of candidates went down to 10: same scores, p95 705 ms. Kept.
 - What would change our mind: a server with fewer CPU cores, where the extra half second becomes several seconds.
+
+**2026-12-23, U3: one more search when the passages prove nothing**
+- Problem: a question is refused, or answered from weak passages, because the first search missed the right page.
+- Options for the grade "weak": a limit on the reranker score; an extra model call that grades each passage; the answering model's own "these passages do not contain it".
+- What we checked first: with a score limit of 0 (the middle of the reranker's scale), the weak questions would be calc-05, which has its page already, and five questions that no document answers. Nothing could be rescued.
+- Choice and why: the answering model's own verdict. It reads the passages anyway, so good questions cost no extra call. Then one new query for the missing part, and the new passages are added to the old ones. Never a third search.
+- Rule, written before the measurement: keep it if at least one question is rescued, all 6 questions without an answer are still refused, and no right answer turns wrong.

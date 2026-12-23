@@ -44,7 +44,12 @@ def build_graph(llm: LLM, retriever: Retriever, sandbox: Sandbox, settings: Sett
     async def retrieval_agent(state: State) -> State:
         return {
             "answer": await run_retrieval_agent(
-                llm, retriever, state["question"], settings.top_k, state["recorder"]
+                llm,
+                retriever,
+                state["question"],
+                settings.top_k,
+                state["recorder"],
+                settings.search_again,
             )
         }
 
@@ -58,6 +63,7 @@ def build_graph(llm: LLM, retriever: Retriever, sandbox: Sandbox, settings: Sett
                 settings.top_k,
                 settings.code_retries,
                 state["recorder"],
+                settings.search_again,
             )
         }
 

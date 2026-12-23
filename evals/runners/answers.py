@@ -134,6 +134,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="smoke")
     parser.add_argument("--type", help="only questions of this type")
+    parser.add_argument("--ids", help="only these questions, separated by commas")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--cache", action="store_true", help="development run: reuse answers")
     args = parser.parse_args()
@@ -143,6 +144,8 @@ def main() -> None:
         cases = [c for c in cases if c.id in SMOKE_IDS]
     if args.type:
         cases = [c for c in cases if c.type == args.type]
+    if args.ids:
+        cases = [c for c in cases if c.id in args.ids.split(",")]
     progress = None
     if not args.smoke:
         progress = Path(settings.cache_dir) / "eval" / f"{results.git_sha()}-{args.version}.jsonl"
@@ -158,7 +161,7 @@ def main() -> None:
     config = settings.model_dump(
         include={
             "llm_model", "llm_cache", "embedding_model", "embedding_revision",
-            "chunk_tokens", "chunk_overlap", "top_k",
+            "chunk_tokens", "chunk_overlap", "top_k", "search", "rerank", "search_again",
         }
     )  # fmt: skip
     content = {"kind": "answers", "dataset": "v1_40", "config": config, "metrics": metrics}
