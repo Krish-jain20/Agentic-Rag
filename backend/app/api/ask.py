@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field, SecretStr
 
 from app.agents.models import Run, Turn
 from app.agents.recorder import Listener
+from app.agents.trace import total_ms, trace
 from app.api.limits import VisitorLimit
 from app.llm.client import DailyLimitReached, LLMError, ProviderUnavailable
 from app.sandbox.client import SandboxUnavailable
@@ -75,6 +76,18 @@ def problem(error: Exception) -> str:
     return event("problem", {"kind": kind, "message": message})
 
 
+def log_trace(run: Run) -> None:
+    """One line for each question. Without the question itself, because it can be private."""
+    steps = trace(run)
+    line = {
+        "trace": secrets.token_hex(4),
+        "outcome": run.answer.outcome if run.answer else None,
+        "total_ms": total_ms(steps),
+        "steps": [s.model_dump(exclude_defaults=True) for s in steps],
+    }
+    log.info(json.dumps(line))
+
+
 @router.post("/ask", dependencies=[Depends(check_limit)])
 async def ask(body: Question, system: Annotated[System, Depends(get_system)]) -> StreamingResponse:
     async def stream() -> AsyncIterator[str]:
@@ -87,6 +100,7 @@ async def ask(body: Question, system: Annotated[System, Depends(get_system)]) ->
             try:
                 run = await system.ask(body.question.strip(), list(body.history), listen)
                 await queue.put(event("run", run.model_dump()))
+                log_trace(run)
             except Exception as error:
                 await queue.put(problem(error))
             finally:

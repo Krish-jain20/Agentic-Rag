@@ -1,3 +1,4 @@
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -10,6 +11,10 @@ from app.api.ask import router as ask_router
 from app.api.health import router as health_router
 from app.api.limits import VisitorLimit
 from app.config import get_settings
+
+# Only our own log. The HTTP library would print addresses, and an address can contain a key
+logging.getLogger("app").setLevel(logging.INFO)
+logging.getLogger("app").addHandler(logging.StreamHandler())
 
 
 @asynccontextmanager

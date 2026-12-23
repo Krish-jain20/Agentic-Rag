@@ -1,4 +1,4 @@
-.PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-claims eval-smoke eval site-pages
+.PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-claims eval-trace eval-smoke eval site-pages
 
 # A results file is named after the commit. "-dirty" says that the code was changed since
 SHA = $(shell git rev-parse --short HEAD)$(shell test -z "$$(git status --porcelain --untracked-files=no)" || echo -dirty)
@@ -38,6 +38,9 @@ eval-retrieval: ## Example: make eval-retrieval VERSION=base SEARCH=dense RERANK
 
 eval-claims:   ## Test the claim check on saved answers. Example: make eval-claims FILE=... VERSION=u4
 	$(TOOLS) python -m evals.runners.claims --file $(FILE) --version $(VERSION)
+
+eval-trace:    ## Time, calls and tokens for each step of saved answers. Example: make eval-trace FILE=... VERSION=base-v1
+	$(TOOLS) python -m evals.runners.trace --file $(FILE) --version $(VERSION)
 
 eval-smoke:    ## 10 fixed questions with cached answers
 	$(TOOLS) python -m evals.runners.answers --smoke

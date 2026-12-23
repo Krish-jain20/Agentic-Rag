@@ -55,6 +55,16 @@ def test_streams_steps_and_then_the_run(client: TestClient) -> None:
     assert app.state.system.history[0].text == "before"
 
 
+def test_the_log_has_the_trace_but_not_the_question(
+    client: TestClient, caplog: pytest.LogCaptureFixture
+) -> None:
+    with caplog.at_level("INFO", logger="app"):
+        client.post("/ask", json={"question": "Is Maria ill?"})
+    lines = [json.loads(r.message) for r in caplog.records if r.name.startswith("app")]
+    assert lines[0]["outcome"] == "not_enough_evidence"
+    assert "Maria" not in caplog.text
+
+
 @pytest.mark.parametrize(
     ("error", "kind"),
     [

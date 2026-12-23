@@ -149,3 +149,10 @@ Record choices and things that did not work. This is interview material.
 - Measured effect (`2026-12-23-bc9b35e-u3-again.json`): multi-01 is rescued, so 3 of 3 multi-part questions are right. The 4 questions without an answer that reach a search are still refused. **Kept.**
 - The price: a refused question needs 4 model calls instead of 2, and multi-01 needs 8, more than our aim of 6. Questions that are answered at once cost nothing extra.
 - Lesson: the order of upgrades matters. The same code was useless before the planner and useful after it.
+
+**2026-12-23, U6: our own trace instead of a tracing service**
+- Problem: we know how long an answer takes, but not which step takes the time and the tokens.
+- Options: LangSmith or Langfuse (an account or more containers); OpenTelemetry with a collector; the steps and calls that every run already saves.
+- Choice and why: the saved steps. They hold everything we need, and the website can play them back. The API writes one line per question to its log, with times and tokens but without the question, because questions can be private.
+- Only the log of our own code is turned on. The log of the HTTP library stays off, because it prints addresses, and an address can contain the key.
+- Rule, written before the measurement: the steps must explain at least 95% of the time of every question, and calls and tokens must add up exactly to the numbers of the original results file. A trace with gaps is worse than none.
