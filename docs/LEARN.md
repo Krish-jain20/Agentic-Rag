@@ -31,3 +31,8 @@ The agent gets five numbered passages and must list the passage numbers behind e
 Language models are unreliable at arithmetic, so the model writes a small program and a sealed container runs it. Before the program runs, my code checks that every input number is really in the passage it names. The container has no network, no secrets and strict limits, and 28 attack tests prove it.
 
 **Interview question:** Why is it a bad idea to give the backend access to the Docker socket, so that it can start a container for each program?
+
+## B5: Router and question rewriting
+A follow-up such as "How about textiles?" cannot be searched, so a first step turns it into a full question. A router then picks one agent: reading, calculating or "out of scope". LangGraph holds the order of the steps, and the graph has a step limit, so it can never run forever.
+
+**Interview question:** Your router picks exactly one agent. Which kind of question must fail, and how would you prove it?

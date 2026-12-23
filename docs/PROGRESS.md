@@ -1,8 +1,8 @@
 # Progress
 
 **Part:** BASE
-**Current step:** B5
-**Status:** B2 built. Questions checked by Claude (delegated by the owner). B4 done, B5 in progress
+**Current step:** B6
+**Status:** B2 built. Questions checked by Claude (delegated by the owner). B5 done, B6 in progress
 
 ## Results by version
 | Version | Dataset | recall@5 | MRR | Correct | Faithful | p95 latency | Results file |
@@ -24,3 +24,5 @@
   - `2026-12-23-29a7a17-dev-b3.json` is **not a valid score**: the API key was missing in that shell, so 24 questions never reached the model. The file stays because results are never deleted. After this, a provider failure stops the run instead of being graded. The valid run is the later `dev-b3` file.
   - Valid B3 development run: `2026-12-23-7ececf9-dev-b3.json`, 21/34 by code, 6/6 correct refusals.
 - **B4** (2026-12-23): code agent and sandbox. The 6 calculation questions: 6/6 by code (`2026-12-23-bed3d88-dev-b4-calculation.json`, sent straight to the code agent, before the router existed). 28 escape tests against the real container pass. The latency in this file includes waiting for our own rate limit; from B5 on that wait is recorded separately and left out.
+- **B5** (2026-12-23): LangGraph graph, rewriting, router. Development run `2026-12-23-c3abfdf-dev-b5.json`: 31/34 by code, routing 29/31, 4/4 follow-ups. The model was changed to `gemini/gemini-3.1-flash-lite` with `LLM_MODEL` alone and answered a question correctly. Groq, Claude and GPT use the same path; a unit test checks that the right key is chosen, but they were not called, because we have no keys. Still wrong: fact-04 (search misses the page), multi-01 and multi-02 (need both agents, U5).
+- Google returned "service unavailable" for a few calls. The simple retry handled them all.

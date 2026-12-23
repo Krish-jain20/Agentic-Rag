@@ -30,7 +30,7 @@ class DraftProgram(BaseModel):
     enough_evidence: bool = Field(description="False when an input value is missing")
     inputs: list[DraftInput]
     code: str = Field(description="Uses the input names, prints labelled results")
-    missing: str = Field(description="Which value is missing. Empty when nothing is missing")
+    missing: str = Field(description="One sentence: which value the passages lack. Else empty")
 
 
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
