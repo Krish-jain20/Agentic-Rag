@@ -221,7 +221,7 @@ function Bar({ name, note, value }: BoardVersion["bars"][number]) {
           <span key={i} className="bg-night-up relative flex-1 overflow-hidden rounded-[2px]">
             <motion.span
               className="bg-mark absolute inset-0 origin-bottom"
-              initial={still ? false : { scaleY: 0 }}
+              initial={{ scaleY: 0 }}
               animate={{ scaleY: i < part ? 1 : 0 }}
               transition={still ? { duration: 0 } : { duration: 0.42, delay: i * 0.016, ease: [0.22, 0.9, 0.24, 1] }}
             />

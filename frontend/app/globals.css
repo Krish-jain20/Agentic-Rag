@@ -3,25 +3,25 @@
 /* What each value means: docs/DESIGN.md */
 @theme {
   --color-*: initial;
-  --color-desk: #cfdfec;
-  --color-desk-deep: #bcd1e2;
-  --color-ink: #10233c;
-  --color-ink-soft: #40536a;
-  --color-night: #10233c;
-  --color-night-up: #1c3556;
-  --color-night-soft: #b3c6da;
+  --color-desk: #f1edef;
+  --color-desk-deep: #ddd3d8;
+  --color-ink: #26121b;
+  --color-ink-soft: #66525b;
+  --color-night: #4a1029;
+  --color-night-up: #6d2543;
+  --color-night-soft: #dcb6c5;
   --color-paper: #ffffff;
-  --color-paper-shade: #edf3f8;
-  --color-paper-edge: #cbd9e5;
-  --color-mark: #ffb224;
+  --color-paper-shade: #f6f2f4;
+  --color-paper-edge: #e2d8dd;
+  --color-mark: #ff9fb8;
   --color-ok: #0b6b4f;
   --color-weak: #8a4b00;
-  --color-bad: #bf2638;
-  --font-body: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --color-bad: #cf3a1f;
+  --font-body: "Google Sans Flex Variable", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --shadow-*: initial;
-  --shadow-near: 0 1px 2px rgb(16 35 60 / 0.16);
-  --shadow-far: 0 1px 2px rgb(16 35 60 / 0.12), 0 22px 44px -22px rgb(16 35 60 / 0.42);
+  --shadow-near: 0 1px 2px color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --shadow-far: 0 1px 2px color-mix(in srgb, var(--color-ink) 12%, transparent), 0 22px 44px -22px color-mix(in srgb, var(--color-ink) 42%, transparent);
   --radius-*: initial;
   --radius-control: 10px;
   --radius-card: 16px;
@@ -34,8 +34,9 @@
   /* --night is set by the scene on the home page: 0% is day, 100% is night */
   html { --night: 0%; --ground: color-mix(in oklab, var(--color-night) var(--night), var(--color-desk)); --print: color-mix(in oklab, var(--color-paper) var(--night), var(--color-ink)); }
   body { @apply bg-desk font-body text-ink overflow-x-clip text-[17px] leading-[1.55]; }
-  h1, h2, h3 { @apply leading-[1.04] font-semibold tracking-[-0.03em] text-balance; }
+  h1, h2, h3 { @apply leading-[1.04] font-medium tracking-[-0.03em] text-balance; }
   h3 { @apply leading-[1.2] tracking-[-0.015em]; }
+  p { @apply text-pretty; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
   .night :focus-visible { outline-color: var(--color-mark); }
@@ -61,11 +62,11 @@
 }
 
 /* The marker: pulled over the printed line after the page has landed */
-.marker { background: var(--color-mark); mix-blend-mode: multiply; transform-origin: left; animation: pull 380ms var(--ease-glide) backwards; }
+.marker { background: var(--color-mark); transform-origin: left; animation: pull 380ms var(--ease-glide) backwards; }
 @keyframes pull { from { transform: scaleX(0); } }
 
 /* The details of a question open softly */
 dialog { transition: opacity 260ms var(--ease-glide), translate 260ms var(--ease-glide), overlay 260ms allow-discrete, display 260ms allow-discrete; opacity: 0; translate: 0 24px; }
 dialog[open] { opacity: 1; translate: 0 0; }
-dialog::backdrop { background: rgb(16 35 60 / 0.55); }
+dialog::backdrop { background: color-mix(in srgb, var(--color-ink) 55%, transparent); }
 @starting-style { dialog[open] { opacity: 0; translate: 0 24px; } }

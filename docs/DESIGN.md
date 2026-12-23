@@ -2,20 +2,22 @@
 
 **The idea: the real pages move.** The site has one set of objects: the 112 passages of the 85 real document pages. They stand in a drawer, get cut, find their place by meaning, are pulled out by a question, prove the answer, and turn into test tiles. Nothing is a stand-in: pictures, cuts, map positions, ranks and marked lines all come from the documents and from saved runs.
 
-The first design (green cutting mat, version B0b) was replaced after the owner saw BASE: the colours did not fit and the pages felt too still. It is in Git history.
+The first design (green cutting mat, version B0b) was replaced after the owner saw BASE: the colours did not fit and the pages felt too still. The second one had the same motion in light blue, navy and orange with Schibsted Grotesk; the owner found that it looked machine-made. Both are in Git history.
 
 ## Colour
 | Token | Value | Meaning |
 |---|---|---|
-| `desk`, `desk-deep` | `#cfdfec` `#bcd1e2` | The ground. Cool, so white paper is the brightest thing on the page |
-| `ink`, `ink-soft` | `#10233c` `#40536a` | Text |
-| `night`, `night-up`, `night-soft` | `#10233c` `#1c3556` `#b3c6da` | Where the machine works: agent path, search map, scores |
-| `paper`, `paper-shade`, `paper-edge` | `#ffffff` `#edf3f8` `#cbd9e5` | Documents, answers, controls |
-| `mark` | `#ffb224` | **Only** "the system is looking here": running step, found page, marked line, selected claim, counted result |
-| `ok`, `weak`, `bad` | `#0b6b4f` `#8a4b00` `#bf2638` | Right, not enough evidence, wrong. Always with a word or a sign |
+| `desk`, `desk-deep` | `#f1edef` `#ddd3d8` | The ground. Almost white, so the paper still stands out |
+| `ink`, `ink-soft` | `#26121b` `#66525b` | Text |
+| `night`, `night-up`, `night-soft` | `#4a1029` `#6d2543` `#dcb6c5` | Wine. Where the machine works: agent path, search map, scores. Also main buttons |
+| `paper`, `paper-shade`, `paper-edge` | `#ffffff` `#f6f2f4` `#e2d8dd` | Documents, answers, controls |
+| `mark` | `#ff9fb8` | A pink highlighter. **Only** "the system is looking here": running step, found page, marked line, selected claim, counted result |
+| `ok`, `weak`, `bad` | `#0b6b4f` `#8a4b00` `#cf3a1f` | Right, not enough evidence, wrong. Always with a word or a sign |
+
+All text pairs reach a contrast of 4.5 or more. The canvas reads the same tokens, so the colours live only in `app/globals.css`.
 
 ## Type
-Schibsted Grotesk, a typeface made for a news publisher, for everything: 600 for titles with tight spacing, 400 for text at 17 px. IBM Plex Mono only for code and file paths. Smallest size 13 px. Both are OFL and self-hosted.
+Google Sans Flex for everything: round, open shapes. 500 for titles with tight spacing, 400 for text at 17 px, 600 for small labels. IBM Plex Mono only for code and file paths. Smallest size 13 px. Both are OFL and self-hosted.
 
 ## Shape
 Corners: 16 px cards, 10 px controls, round navigation. Two soft shadows, near and far. No glass, glow or gradient.

@@ -75,3 +75,8 @@ Record choices and things that did not work. This is interview material.
 - The answer page now shows the real PDF page with a marker on the printed lines, instead of a text copy. Code finds these lines again from the cited passage. A test checks every shown run.
 - Found while testing: a conclusion ("8% of R$ 2,000 is R$ 160") marked a sentence that only looked similar. Now it marks the facts it rests on.
 - Also found: after `make up`, a plain `docker compose up` ran as another user and could not write the call counter, so live questions failed. New files in the shared cache are now writable for both.
+
+**2026-12-23, Wine and pink instead of navy and orange**
+- Problem: the owner said the blue and orange set looks machine-made, and asked for a smoother, more modern typeface.
+- Options tried on the real pages: wine and pink, graphite and pink, cobalt and lime, tomato and sky.
+- Choice and why: wine and pink. It is rare on software sites, the paper stays the brightest thing, and pink reads as a highlighter. Google Sans Flex has the roundest and calmest shapes of the four typefaces tried.

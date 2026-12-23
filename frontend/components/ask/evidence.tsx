@@ -105,18 +105,20 @@ function PageCard(props: { passage: Passage; order: number; marks: Box[]; near: 
             height={1216}
             className="block aspect-[1/1.41421] w-full"
           />
-          {marks.map((box, i) => (
-            <span
-              key={`${box.x} ${box.y} ${box.w}`}
-              data-mark={i === 0 ? passage.chunk_id : undefined}
-              className="marker absolute"
-              style={{
-                left: `${(box.x - 0.006) * 100}%`, top: `${(box.y - 0.002) * 100}%`,
-                width: `${(box.w + 0.012) * 100}%`, height: `${(box.h + 0.004) * 100}%`,
-                animationDelay: `${(still ? 0 : 520) + i * 160}ms`,
-              }}
-            />
-          ))}
+          <div className="absolute inset-0 mix-blend-multiply">
+            {marks.map((box, i) => (
+              <span
+                key={`${box.x} ${box.y} ${box.w}`}
+                data-mark={i === 0 ? passage.chunk_id : undefined}
+                className="marker absolute"
+                style={{
+                  left: `${(box.x - 0.006) * 100}%`, top: `${(box.y - 0.002) * 100}%`,
+                  width: `${(box.w + 0.012) * 100}%`, height: `${(box.h + 0.004) * 100}%`,
+                  animationDelay: `${(still ? 0 : 520) + i * 160}ms`,
+                }}
+              />
+            ))}
+          </div>
         </motion.div>
       </motion.div>
       <footer className="border-paper-edge flex flex-wrap items-center gap-x-5 border-t px-5 py-1 text-[15px]">

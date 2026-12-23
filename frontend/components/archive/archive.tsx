@@ -26,8 +26,6 @@ export type ArchiveProps = {
 };
 export type ArchiveHandle = { place: (stripId: string) => DOMRect | null };
 
-const INK = "#10233c";
-const MARK = "#ffb224";
 const PICTURE = { w: 200, h: 283, columns: 10 }; // the same as in scripts/pages.py
 const NOTHING: Finds = { found: [], used: [] };
 const KEYS = ["x", "y", "z", "tilt", "roll", "width", "crop", "alpha", "mark", "square"] as const;
@@ -70,6 +68,9 @@ export function Archive(props: ArchiveProps) {
     if (!element || !g) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     const mouse = matchMedia("(hover: hover)").matches;
+    // A canvas cannot use CSS variables itself, so it reads the tokens once
+    const token = (name: string) => getComputedStyle(element).getPropertyValue(`--color-${name}`).trim();
+    const [INK, MARK, PAPER, OK, BAD, OPEN] = ["ink", "mark", "paper", "ok", "bad", "desk-deep"].map(token) as [string, string, string, string, string, string];
     const now: Pose[] = [];
     const camera: Camera = { yaw: 0, pitch: 0 };
     const pointer = { x: 0, y: 0, inside: false, dx: 0, dy: 0 };
@@ -114,7 +115,7 @@ export function Archive(props: ArchiveProps) {
 
       const big = p.width > 210 ? large.get(s.page) : undefined;
       if (p.square > 0.98) {
-        g.fillStyle = "#fff";
+        g.fillStyle = PAPER;
         g.fillRect(0, 0, 1, 1);
       } else if (big?.complete && big.naturalWidth) {
         g.drawImage(big, 0, s.top * big.naturalHeight, big.naturalWidth, part * big.naturalHeight, 0, 0, 1, 1);
@@ -122,13 +123,13 @@ export function Archive(props: ArchiveProps) {
         const [sx, sy0] = [(s.page % PICTURE.columns) * PICTURE.w, Math.floor(s.page / PICTURE.columns) * PICTURE.h];
         g.drawImage(sheet, sx, sy0 + s.top * PICTURE.h, PICTURE.w, part * PICTURE.h, 0, 0, 1, 1);
       } else {
-        g.fillStyle = "#fff";
+        g.fillStyle = PAPER;
         g.fillRect(0, 0, 1, 1);
       }
       if (p.square > 0) {
         const verdict = verdicts?.[i] ?? "open";
         g.globalAlpha = p.alpha * p.square;
-        g.fillStyle = { right: "#ffffff", wrong: "#bf2638", open: "#a9c0d4" }[verdict];
+        g.fillStyle = { right: PAPER, wrong: BAD, open: OPEN }[verdict];
         g.fillRect(0, 0, 1, 1);
         g.globalAlpha = p.alpha;
       }
@@ -137,17 +138,19 @@ export function Archive(props: ArchiveProps) {
       if (boxes) {
         g.globalCompositeOperation = "multiply";
         g.fillStyle = MARK;
+        g.beginPath(); // one shape, so two marks that touch do not get darker
         boxes.forEach((b, n) => {
           const [top, bottom] = [(b.y - s.top) / part, (b.y + b.h - s.top) / part];
           if (bottom < 0 || top > 1) return;
           const pulled = Math.min(1, Math.max(0, p.mark * (1 + boxes.length * 0.5) - n * 0.5));
-          g.fillRect(b.x - 0.008, top - 0.003 / part, (b.w + 0.016) * pulled, bottom - top + 0.006 / part);
+          g.rect(b.x - 0.008, top - 0.003 / part, (b.w + 0.016) * pulled, bottom - top + 0.006 / part);
         });
+        g.fill();
         g.globalCompositeOperation = "source-over";
       } else if (p.mark > 0.02 && p.square < 0.5) {
         g.globalCompositeOperation = "multiply";
-        g.globalAlpha = p.alpha * p.mark;
-        g.fillStyle = "#ffcf73";
+        g.globalAlpha = p.alpha * p.mark * 0.7;
+        g.fillStyle = MARK;
         g.fillRect(0, 0, 1, 1);
         g.globalCompositeOperation = "source-over";
       }
@@ -167,7 +170,7 @@ export function Archive(props: ArchiveProps) {
       g.stroke();
       if (p.square > 0.9 && i < TILES && verdicts?.[i] === "right") {
         g.globalAlpha = p.alpha;
-        g.strokeStyle = "#0b6b4f";
+        g.strokeStyle = OK;
         g.lineWidth = Math.max(2, p.width * 0.055);
         g.lineCap = g.lineJoin = "round";
         g.beginPath();
@@ -293,7 +296,7 @@ export function Archive(props: ArchiveProps) {
           g.beginPath();
           g.roundRect(x, y, w, 32, 10);
           g.fill();
-          g.fillStyle = "#fff";
+          g.fillStyle = PAPER;
           g.fillText(text, x + 12, y + 17);
         }
       }
@@ -324,7 +327,7 @@ export function Archive(props: ArchiveProps) {
       const inList = Math.max(0, 1 - Math.abs(scene - 3) * 3);
       if (full && inList > 0) {
         g.globalAlpha = inList;
-        g.fillStyle = (latest.current.night?.(scene) ?? 0) > 0.5 ? "#fff" : INK;
+        g.fillStyle = (latest.current.night?.(scene) ?? 0) > 0.5 ? PAPER : INK;
         full.scores.forEach((score, rank) => {
           const { x, y } = foundRow(r, rank);
           const left = x - Math.min(r.w * 0.68, 440) / 2 - 16;
