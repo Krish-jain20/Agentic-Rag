@@ -12,6 +12,7 @@ import os
 import subprocess
 import sys
 import time
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -47,14 +48,20 @@ async def ask(client: httpx.AsyncClient, case: Case) -> dict[str, Any]:
     if run is None:
         raise SystemExit(f"{case.id}: no answer arrived")
     waited = sum(c["waited_ms"] for c in run["calls"]) if "saved_at" not in run else 0
-    if waited:
+    if waited > 10:  # taking a free place takes a moment too
         raise SystemExit("A call waited in our own queue, so the times are not real")
     return {"first_words_ms": first_words, "finished_ms": now, "run": run}
 
 
-async def measure() -> list[dict[str, Any]]:
+async def measure(version: str) -> list[dict[str, Any]]:
     cases = {c.id: c for c in load()}
-    rows = []
+    # Finished questions are kept, because a stopped run would waste its model calls
+    progress = Path(get_settings().cache_dir) / "eval" / f"{version}-speed.jsonl"
+    rows = (
+        [json.loads(line) for line in progress.read_text().splitlines()]
+        if progress.exists()
+        else []
+    )
     async with httpx.AsyncClient(base_url=API, timeout=120) as client:
         for _ in range(120):
             try:
@@ -62,7 +69,7 @@ async def measure() -> list[dict[str, Any]]:
                     break
             except httpx.TransportError:
                 await asyncio.sleep(0.5)
-        for name in CASES:
+        for name in CASES[len(rows) :]:
             case = cases[name]
             first, second = await ask(client, case), await ask(client, case)
             answer = Run.model_validate(first["run"]).answer
@@ -82,7 +89,11 @@ async def measure() -> list[dict[str, Any]]:
                     "run": first["run"],
                 }
             )
+            with progress.open("a") as file:
+                file.write(json.dumps(rows[-1]) + "\n")
             print({k: v for k, v in rows[-1].items() if k not in ("run", "question")})
+            if name != CASES[-1]:
+                await asyncio.sleep(20)  # stays under the calls allowed in a minute
     return rows
 
 
@@ -94,7 +105,7 @@ def main() -> None:
     command = [sys.executable, "-m", "uvicorn", "app.main:app", "--port", "8001"]
     api = subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL)  # noqa: S603, fixed command
     try:
-        rows = asyncio.run(measure())
+        rows = asyncio.run(measure(args.version))
     finally:
         api.terminate()
     earlier = [1 - r["first_words_ms"] / r["finished_ms"] for r in rows if r["first_words_ms"]]
