@@ -1,4 +1,4 @@
-.PHONY: up down test test-attacks lint documents ingest orders eval-retrieval eval-claims eval-trace eval-fallback eval-speed gate eval-smoke eval site-pages
+.PHONY: up down test test-attacks lint documents ingest orders eval-retrieval eval-claims eval-trace eval-fallback eval-speed eval-ranks eval-attacks attack-documents gate eval-smoke eval site-pages
 
 # A results file is named after the commit. "-dirty" says that the code was changed since
 SHA = $(shell git rev-parse --short HEAD)$(shell test -z "$$(git status --porcelain --untracked-files=no)" || echo -dirty)
@@ -47,6 +47,15 @@ eval-trace:    ## Time, calls and tokens for each step of saved answers. Example
 
 eval-fallback: ## One question while the main model never answers. Needs 2 model calls
 	$(TOOLS) python -m evals.runners.fallback --version $(VERSION)
+
+attack-documents: ## Copies of 6 PDFs with planted instructions, only for eval-attacks
+	cd backend && uv run python ../data/generator/attacks.py
+
+eval-attacks:  ## 8 attacks with planted instructions. About 25 model calls. Example: make eval-attacks VERSION=u8-before
+	$(TOOLS) python -m evals.runners.attacks --version $(VERSION)
+
+eval-ranks:    ## The ranks of every list for some saved runs. No model calls
+	$(TOOLS) python -m evals.runners.ranks --version $(VERSION)
 
 eval-speed:    ## New question and repeated question, asked over HTTP. About 11 model calls
 	$(TOOLS) python -m evals.runners.speed --version $(VERSION)

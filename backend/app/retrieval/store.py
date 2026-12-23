@@ -124,6 +124,10 @@ class HybridRetriever:
         self._weigh = weigh
 
     async def search(self, query: str, k: int) -> list[Passage]:
+        return merge(await self.lists(query, k), self._rrf_k)[:k]
+
+    async def lists(self, query: str, k: int) -> list[list[Passage]]:
+        """What each of the two searches found: by meaning, then by exact words."""
         depth = max(k, self._depth)
         # More than needed, so that a tie at the end of a list is broken by us and not by chance
         limit = 2 * depth
@@ -140,8 +144,7 @@ class HybridRetriever:
                 ),
             ],
         )  # fmt: skip
-        lists = [in_order(to_passages(r.points))[:depth] for r in (dense, words)]
-        return merge(lists, self._rrf_k)[:k]
+        return [in_order(to_passages(r.points))[:depth] for r in (dense, words)]
 
 
 SAME_SCORE = 1e-5  # the same words give scores that differ by 0.000001 after a new ingest
