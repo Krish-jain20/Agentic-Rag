@@ -31,6 +31,8 @@ export type Run = {
   calls: { step: string; model: string; cached: boolean; latency_ms: number; waited_ms?: number; tries?: Try[] }[];
   passages: Passage[];
   answer: Answer | null;
+  /** Set when the same question was answered before */
+  saved_at?: string;
 };
 export type StepEvent = { kind: "start" | "end"; name: StepName; detail: Record<string, unknown> };
 export type Problem = { kind: "limit_reached" | "unavailable" | "failed" | "too_many"; message: string };

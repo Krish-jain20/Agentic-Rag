@@ -33,7 +33,6 @@ class FakeSystem:
         if self.error:
             raise self.error
         await listener("end", "search", {"passages": []})
-        await listener("draft", "write_answer", {"claims": ["Not yet"]})
         step = Step(name="search", started_ms=0, duration_ms=1, detail={"passages": []})
         return Run(
             question=question,
@@ -72,7 +71,7 @@ def test_streams_steps_and_then_the_run(client: TestClient) -> None:
     history = [{"role": "user", "text": "before"}]
     response = client.post("/ask", json={"question": " Why? ", "history": history})
     got = events(response.text)
-    assert [name for name, _ in got] == ["step", "step", "draft", "run"]
+    assert [name for name, _ in got] == ["step", "step", "run"]
     assert got[-1][1]["question"] == "Why?"
     assert app.state.system.history[0].text == "before"
 
@@ -154,7 +153,7 @@ def test_the_same_question_is_answered_from_memory(client: TestClient) -> None:
     assert "saved_at" not in first[-1][1]
     assert second[-1][1].pop("saved_at")
     assert second[-1] == first[-1]
-    assert [name for name, _ in second] == ["step", "step", "run"]  # the real steps, no draft
+    assert [name for name, _ in second] == ["step", "step", "run"]  # the real steps
 
 
 @pytest.mark.parametrize("other", ["Revenue in May?", "revenue in april?"])

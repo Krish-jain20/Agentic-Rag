@@ -1,7 +1,7 @@
 # Progress
 
 **Part:** UPGRADES
-**Current step:** U7 done. U8 (attacks) waits for more model calls. Next: U9, streaming and caching
+**Current step:** U9 done. U8 (attacks) waits for more model calls. Next: U10, quality gate in CI
 **Status:** BASE is complete and measured. The owner has seen it and chosen the look, so the upgrades have started
 
 ## Results by version
@@ -12,7 +12,7 @@
 | U1, hybrid search | v1_40, 28 questions with a source page | 0.9107 (25/28 with every page found) | 0.7893 | Not measured yet | Not measured yet | search only: 82.4 ms | `evals/results/2026-12-23-a994118-u1-hybrid-retrieval.json` |
 | U2, + reranking | v1_40, 28 questions with a source page | 0.9464 (26/28 with every page found) | 0.8690 | Not measured yet | Not measured yet | search only: 705.0 ms | `evals/results/2026-12-23-576baeb-u2-rerank10-retrieval.json` |
 
-**LLM calls used today (2026-12-23):** 354 of 400. The owner decided to stop at 400: the attack tests (U8) and the final run wait for a new answer
+**LLM calls used today (2026-12-23):** 370 of 400. The owner decided to stop at 400: the attack tests (U8) and the final run wait for a new answer
 
 ## Known problems
 - Git tags `b0`, `b0b`, `b1`, `b2` exist only in the build workspace: pushing a tag was refused. The commits are named B0, B0b, B1, B2.
@@ -44,3 +44,4 @@
 - **U3 again** (2026-12-23): the same second search, now after the planner. multi-01 rescued, multi-part questions 3/3, correct refusals 4/4 (`2026-12-23-bc9b35e-u3-again.json`). Kept.
 - **U6** (2026-12-23): `make eval-trace` splits every saved run into time, calls and tokens for each step. All 34 base questions add up. `/reliability` plays a real trace, shows all questions by time and the numbers for each step. The API logs one trace line per question, without the question.
 - **U7** (2026-12-23): a backup model with a timeout, one retry and a switch that lasts 60 seconds. Every try is in the trace. Live test with a silent main model: right answer after 13.2 s, before no answer after 93.1 s. Test questions run without the backup. The local counter shows 4 calls more than Google received, because it also counts requests to the silent server.
+- **U9** (2026-12-23): two parts. Saved answers kept: the exact same question with the same documents is answered in under 10 ms, before 5.6 s for the middle question. Streaming of the unfinished answer removed: the first words came only 13.5% earlier, our rule was 20%.

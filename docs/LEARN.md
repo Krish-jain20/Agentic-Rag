@@ -81,3 +81,8 @@ Every step of a run saves its start, its length, its model calls and its tokens,
 When the main model fails twice, or does not answer in 10 seconds, the same prompt goes to a second model, and for one minute new prompts go there first. I tested it with a main model that takes requests and never answers: the question was right after 13 seconds, and before this step it failed after 93 seconds. Both models come from Google, so this does not help when all of Google is down.
 
 **Interview question:** Why does the system remember for one minute that the main model failed?
+
+## U9: Saved answers kept, streaming removed
+The same question with the same documents now gets its saved answer in under 10 ms, and the page says that it was saved. I do not reuse answers for similar questions, because "revenue in April" and "revenue in May" look almost the same to an embedding. I also streamed the answer word by word, but the first words came only 13.5% earlier, because most of the waiting happens before the model starts to write, so I took it out.
+
+**Interview question:** How do you make sure that nobody gets an old answer after the documents changed?

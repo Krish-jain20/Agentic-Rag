@@ -1,4 +1,4 @@
-"""How long does a visitor wait? For the first words, for the finished answer, and the second time.
+"""How long does a visitor wait? For a new question, and for the same question again.
 
 Run: make eval-speed VERSION=u9
 
@@ -25,13 +25,13 @@ from evals.runners.grading import grade
 from evals.runners.metrics import percentile
 
 API = "http://127.0.0.1:8001"
-# One of each common kind. All were answered before, so there is an answer to stream
+# One of each common kind. All were answered before, so there is an answer to save
 CASES = ["fact-02", "code-01", "calc-01", "similar-01", "version-01"]
 
 
 async def ask(client: httpx.AsyncClient, case: Case) -> dict[str, Any]:
     start = time.perf_counter()
-    first_words = run = None
+    run = None
     name = ""
     async with client.stream("POST", "/ask", json={"question": case.question}) as reply:
         reply.raise_for_status()
@@ -39,8 +39,6 @@ async def ask(client: httpx.AsyncClient, case: Case) -> dict[str, Any]:
             now = round((time.perf_counter() - start) * 1000, 1)
             if line.startswith("event: "):
                 name = line.removeprefix("event: ")
-                if name == "draft" and first_words is None:
-                    first_words = now
             elif name == "run" and line.startswith("data: "):
                 run = json.loads(line.removeprefix("data: "))
             elif name == "problem" and line.startswith("data: "):
@@ -50,7 +48,7 @@ async def ask(client: httpx.AsyncClient, case: Case) -> dict[str, Any]:
     waited = sum(c["waited_ms"] for c in run["calls"]) if "saved_at" not in run else 0
     if waited > 10:  # taking a free place takes a moment too
         raise SystemExit("A call waited in our own queue, so the times are not real")
-    return {"first_words_ms": first_words, "finished_ms": now, "run": run}
+    return {"finished_ms": now, "run": run}
 
 
 async def measure(version: str) -> list[dict[str, Any]]:
@@ -78,7 +76,6 @@ async def measure(version: str) -> list[dict[str, Any]]:
                     "id": name,
                     "question": case.question,
                     "correct_by_code": grade(case, answer)["correct"] if answer else False,
-                    "first_words_ms": first["first_words_ms"],
                     "finished_ms": first["finished_ms"],
                     "repeated_ms": second["finished_ms"],
                     "repeated_was_saved": "saved_at" in second["run"],
@@ -108,12 +105,9 @@ def main() -> None:
         rows = asyncio.run(measure(args.version))
     finally:
         api.terminate()
-    earlier = [1 - r["first_words_ms"] / r["finished_ms"] for r in rows if r["first_words_ms"]]
     metrics = {
         "questions": len(rows),
-        "first_words_ms_p50": percentile([r["first_words_ms"] for r in rows], 0.5),
         "finished_ms_p50": percentile([r["finished_ms"] for r in rows], 0.5),
-        "first_words_earlier_p50": round(percentile(earlier, 0.5), 3),
         "repeated_ms_p50": percentile([r["repeated_ms"] for r in rows], 0.5),
         "repeated_ms_max": max(r["repeated_ms"] for r in rows),
         "repeated_answers_are_the_same": all(

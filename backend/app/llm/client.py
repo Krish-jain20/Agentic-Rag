@@ -11,10 +11,10 @@ import json
 import logging
 import time
 from collections import deque
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, NamedTuple, Protocol
+from typing import Any, Protocol
 
 import litellm
 import openai  # LiteLLM's errors are subclasses of these
@@ -76,16 +76,6 @@ class LLMCall(BaseModel):
     cached: bool
 
 
-# Gets everything the model has written so far. After a failed try it starts from the beginning
-OnText = Callable[[str], Awaitable[None]]
-
-
-class Reply(NamedTuple):
-    text: str
-    input_tokens: int
-    output_tokens: int
-
-
 class LLM(Protocol):
     async def complete[T: BaseModel](
         self,
@@ -94,7 +84,6 @@ class LLM(Protocol):
         output: type[T],
         log: list[LLMCall],
         check: Callable[[T], None] | None = None,
-        on_text: OnText | None = None,
     ) -> T: ...
 
 
@@ -153,26 +142,6 @@ class Throttle:
         return round((time.monotonic() - start) * 1000, 1)
 
 
-async def read_stream(request: dict[str, Any], on_text: OnText) -> Reply:
-    text, usage = "", None
-    try:
-        # The library's timeout starts again with every piece, this one is for the whole answer
-        async with asyncio.timeout(request["timeout"]):
-            pieces = await litellm.acompletion(
-                **request, stream=True, stream_options={"include_usage": True}
-            )
-            async for piece in pieces:
-                usage = getattr(piece, "usage", None) or usage
-                if piece.choices and (new := piece.choices[0].delta.content):
-                    text += new
-                    await on_text(text)
-    except TimeoutError as error:
-        raise litellm.exceptions.Timeout(
-            "The answer took too long", model=request["model"], llm_provider=""
-        ) from error
-    return Reply(text, usage.prompt_tokens if usage else 0, usage.completion_tokens if usage else 0)
-
-
 class LiteLLMClient:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
@@ -190,15 +159,11 @@ class LiteLLMClient:
         output: type[T],
         log: list[LLMCall],
         check: Callable[[T], None] | None = None,
-        on_text: OnText | None = None,
     ) -> T:
-        """`check` may raise ValueError for rules that the type alone cannot express.
-
-        With `on_text` the answer is streamed. The returned value is the same.
-        """
+        """`check` may raise ValueError for rules that the type alone cannot express."""
         problem = ""
         for _ in range(2):  # invalid output gets one more chance, then fails clearly
-            text = await self._send(step, prompt + problem, output, log, on_text)
+            text = await self._send(step, prompt + problem, output, log)
             try:
                 value = output.model_validate_json(text)
                 if check:
@@ -212,30 +177,24 @@ class LiteLLMClient:
         raise LLMError(f"{step}: the model sent invalid output twice")
 
     async def _send(
-        self,
-        step: str,
-        prompt: str,
-        output: type[BaseModel],
-        log: list[LLMCall],
-        on_text: OnText | None,
+        self, step: str, prompt: str, output: type[BaseModel], log: list[LLMCall]
     ) -> str:
         s = self._settings
         saved = self._saved(s.llm_model, prompt, output)
         if s.llm_cache and saved.exists():
             content = json.loads(saved.read_text(encoding="utf-8"))
             log.append(LLMCall(**content["call"] | {"step": step, "cached": True}))
-            if on_text:
-                await on_text(content["text"])
             return str(content["text"])
 
         tries: list[Try] = []
-        reply, waited_ms = await self._ask_models(prompt, output, tries, on_text)
+        response, waited_ms = await self._ask_models(prompt, output, tries)
+        text = response.choices[0].message.content or ""
         failed = [t.problem for t in tries if t.problem]
         call = LLMCall(
             step=step,
             model=tries[-1].model,
-            input_tokens=reply.input_tokens,
-            output_tokens=reply.output_tokens,
+            input_tokens=response.usage.prompt_tokens,
+            output_tokens=response.usage.completion_tokens,
             latency_ms=tries[-1].latency_ms,
             waited_ms=waited_ms,
             retries=len(failed),
@@ -248,8 +207,8 @@ class LiteLLMClient:
             self._cache.mkdir(parents=True, exist_ok=True)
             # Saved under the model that really answered
             saved = self._saved(call.model, prompt, output)
-            saved.write_text(json.dumps({"text": reply.text, "call": call.model_dump()}))
-        return reply.text
+            saved.write_text(json.dumps({"text": text, "call": call.model_dump()}))
+        return text
 
     def _saved(self, model: str, prompt: str, output: type[BaseModel]) -> Path:
         schema = json.dumps(output.model_json_schema(), sort_keys=True)
@@ -257,8 +216,8 @@ class LiteLLMClient:
         return self._cache / f"{key}.json"
 
     async def _ask_models(
-        self, prompt: str, output: type[BaseModel], tries: list[Try], on_text: OnText | None
-    ) -> tuple[Reply, float]:
+        self, prompt: str, output: type[BaseModel], tries: list[Try]
+    ) -> tuple[Any, float]:
         """The main model first, then the backup. Every try is written down in `tries`."""
         s = self._settings
         models = [s.llm_model] + ([s.llm_fallback_model] if s.llm_fallback_model else [])
@@ -268,10 +227,8 @@ class LiteLLMClient:
         for model in models:
             is_last = model == models[-1]
             try:
-                reply, waited = await self._ask_model(
-                    model, prompt, output, tries, on_text, is_last
-                )
-                return reply, waited_ms + waited
+                response, waited = await self._ask_model(model, prompt, output, tries, is_last)
+                return response, waited_ms + waited
             except OwnLimitReached:  # it protects the budget, so no backup may go around it
                 raise
             except ProviderUnavailable as problem:
@@ -283,14 +240,8 @@ class LiteLLMClient:
         raise AssertionError("unreachable")
 
     async def _ask_model(
-        self,
-        model: str,
-        prompt: str,
-        output: type[BaseModel],
-        tries: list[Try],
-        on_text: OnText | None,
-        is_last: bool,
-    ) -> tuple[Reply, float]:
+        self, model: str, prompt: str, output: type[BaseModel], tries: list[Try], is_last: bool
+    ) -> tuple[Any, float]:
         s = self._settings
         api_key = s.api_key(model)
         if not api_key:
@@ -302,20 +253,15 @@ class LiteLLMClient:
             start = time.perf_counter()
             problem = ""
             try:
-                request = {
-                    "model": model,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "response_format": output,
-                    "timeout": s.llm_timeout_seconds,
-                    "num_retries": 0,  # we count and log every try ourselves
-                    "api_key": api_key,
-                }
-                if on_text:
-                    return await read_stream(request, on_text), waited_ms
-                response = await litellm.acompletion(**request)
-                usage = response.usage
-                text = response.choices[0].message.content or ""
-                return Reply(text, usage.prompt_tokens, usage.completion_tokens), waited_ms
+                response = await litellm.acompletion(
+                    model=model,
+                    messages=[{"role": "user", "content": prompt}],
+                    response_format=output,
+                    timeout=s.llm_timeout_seconds,
+                    num_retries=0,  # we count and log every try ourselves
+                    api_key=api_key,
+                )
+                return response, waited_ms
             except openai.APIError as error:
                 problem = type(error).__name__
                 if not isinstance(error, TEMPORARY):  # wrong key, wrong model name, ...

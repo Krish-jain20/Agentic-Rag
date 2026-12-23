@@ -183,3 +183,9 @@ Record choices and things that did not work. This is interview material.
 - An answer is found again only if the question, the conversation and the content of the search index are the same. It is kept for one hour, for at most 200 questions, in memory. The website says that the answer was saved and when.
 - The test questions never use saved answers.
 - Rule, written before the measurement, on 5 real questions: keep streaming if the first words arrive at least 20% earlier than the finished answer for the middle question. Keep saved answers if a repeated question takes less than 100 ms and gives the same answer.
+- Measured effect (`2026-12-23-ce4749c-u9-speed.json`, 5 questions asked over HTTP without the response cache):
+  - Streaming: the first words came 13.5% earlier for the middle question. That is under our 20%, so streaming was **removed**. The code is in Git, commit `ce4749c`. Why so little: the answers are short claims, the model sends them almost at once, and most of the waiting happens before the first word (plan, search and the start of the model).
+  - Saved answers: a repeated question takes 6.6 ms instead of 5.6 s for the middle question, at most 8.7 ms, with the same answer and no model call. **Kept.**
+- One honest detail: the first run stopped at the fifth question, because it reached our own limit of calls in a minute. The times of the first four questions were copied from its printed output, and the file says so. The measurement now keeps finished questions.
+- The visitor still sees every step live, because that part of the streaming is from BASE.
+- What would change our mind: long answers, where the text itself takes several seconds to write.

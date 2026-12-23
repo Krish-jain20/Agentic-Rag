@@ -7,9 +7,9 @@ import type { Region } from "@/lib/archive/layout";
 import { findsOf, useMarks } from "@/lib/archive/use-marks";
 import { describe, graphState, planOf } from "@/lib/graph";
 import { totalSeconds, withoutQueue } from "@/lib/timing";
-import type { Example, Turn } from "@/lib/types";
+import type { Example, Run, Turn } from "@/lib/types";
 import { useRun } from "@/lib/use-run";
-import { answerText, day, passagesIn } from "@/lib/words";
+import { answerText, clock, day, passagesIn } from "@/lib/words";
 import { AgentGraph } from "./agent-graph";
 import { AnswerSheet } from "./answer-sheet";
 import { Evidence } from "./evidence";
@@ -23,6 +23,12 @@ const region = (w: number, h: number): Region => ({ x: w * 0.5, y: h * 0.55, w: 
 /** A code such as PGW-4031 must not break into two lines. */
 const keepCodesWhole = (text: string) =>
   text.split(/(\b[A-Z]+-[\w-]+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));
+
+function howAnswered(run: Run): string {
+  if (run.saved_at) return `Saved answer, first given at ${clock(run.saved_at)}.`;
+  if (run.calls.some((c) => c.cached)) return "Answered with saved model answers, so the time is not real.";
+  return `Answered in ${totalSeconds(withoutQueue(run)).toFixed(1)} seconds with ${run.calls.length} model calls.`;
+}
 
 export function AskDesk({ examples }: { examples: Example[] }) {
   const { desk, ask, play, cancel } = useRun();
@@ -66,7 +72,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
       ? "Stopped"
       : run
         ? outcome === "answered"
-          ? `Answered ${run.calls.some((c) => c.cached) ? "with saved model answers, so the time is not real." : `in ${totalSeconds(withoutQueue(run)).toFixed(1)} seconds with ${run.calls.length} model calls.`} Select a claim to see its proof.`
+          ? `${howAnswered(run)} Select a claim to see its proof.`
           : "Stopped, because no document proves an answer."
         : describe(events?.at(-1));
 

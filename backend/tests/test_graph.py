@@ -70,8 +70,7 @@ async def test_listener_sees_every_step_start_and_end() -> None:
     events: list[tuple[str, str]] = []
 
     async def listen(kind: str, name: str, _: dict[str, Any]) -> None:
-        if kind != "draft":
-            events.append((kind, name))
+        events.append((kind, name))
 
     llm = FakeLLM(plan("retrieval"), ANSWER)
     system = KnowledgeSystem(

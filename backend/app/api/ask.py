@@ -1,7 +1,6 @@
 """POST /ask answers one question and streams what the system is doing, as server-sent events.
 
 event: step    {"kind": "start" | "end", "name": "search", "detail": {...}}
-event: draft   {"claims": [...]}  the unfinished answer, not checked yet
 event: run     the complete run, once. With "saved_at" when the same question was answered before
 event: problem {"kind": "limit_reached" | "unavailable" | "failed", "message": "..."}
 """
@@ -105,10 +104,7 @@ async def ask(
         queue: asyncio.Queue[str | None] = asyncio.Queue()
 
         async def listen(kind: str, name: str, detail: dict[str, Any]) -> None:
-            if kind == "draft":
-                await queue.put(event("draft", detail))
-            else:
-                await queue.put(event("step", {"kind": kind, "name": name, "detail": detail}))
+            await queue.put(event("step", {"kind": kind, "name": name, "detail": detail}))
 
         async def answer() -> dict[str, Any]:
             index = await index_version()

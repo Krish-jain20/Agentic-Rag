@@ -45,7 +45,7 @@ eval-trace:    ## Time, calls and tokens for each step of saved answers. Example
 eval-fallback: ## One question while the main model never answers. Needs 2 model calls
 	$(TOOLS) python -m evals.runners.fallback --version $(VERSION)
 
-eval-speed:    ## First words, full answer and repeated answer, asked over HTTP. About 11 model calls
+eval-speed:    ## New question and repeated question, asked over HTTP. About 11 model calls
 	$(TOOLS) python -m evals.runners.speed --version $(VERSION)
 
 eval-smoke:    ## 10 fixed questions with cached answers

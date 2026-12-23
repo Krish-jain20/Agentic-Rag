@@ -52,7 +52,7 @@ export type RetrievalFile = {
   metrics: { questions: number; recall_at_5: number; all_pages_found: number; mrr: number; latency_ms_p50: number; latency_ms_p95: number };
 };
 export type VersionEntry = { id: string; label: string; built: string; answers: string };
-type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }; traces: { label: string; file: string }[]; fallback: string };
+type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }; traces: { label: string; file: string }[]; fallback: string; speed: string };
 
 export type StepNumbers = {
   times_run: number;
@@ -132,6 +132,12 @@ export async function loadFallback() {
     after: short(after),
     stretches: stretches(after.steps, after.run.calls, after.main_model),
   };
+}
+
+export async function loadSpeed() {
+  const { speed: name } = await json<Index>("website.json");
+  const { questions } = await json<{ questions: { id: string; question: string; finished_ms: number; repeated_ms: number }[] }>("results", name);
+  return { name, rows: questions.map(({ id, question, finished_ms, repeated_ms }) => ({ id, question, first: finished_ms, again: repeated_ms })) };
 }
 
 export async function loadTraces() {
