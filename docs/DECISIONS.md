@@ -98,3 +98,9 @@ Record choices and things that did not work. This is interview material.
 - Rule, written before the measurement: keep it if recall@5 rises and no question loses a page it had before. If the result is mixed, look at every changed question and say so.
 - Measured effect: recall@5 0.8214 to 0.9107, all pages found for 25 instead of 23 of 28 questions, MRR 0.6321 to 0.7893, no question lost a page. Kept. Two questions more is a small number, so this is a good sign and not a proof.
 - What would change our mind: a much larger test set where exact words pull in wrong pages.
+
+**2026-12-23, U2: a small cross-encoder sorts the results again**
+- Problem: the right passage is often found, but not on the first place (MRR 0.79 after U1).
+- Options: `ms-marco-MiniLM-L6-v2` (91 MB, Apache 2.0), `mxbai-rerank-xsmall-v1` (142 MB, Apache 2.0), `bge-reranker-base` (1.1 GB, MIT).
+- Choice and why: the smallest. It must read 20 passages for every question on a CPU. The owner allowed the download.
+- Rule, written before the measurement: keep it if MRR rises, recall@5 does not fall, and p95 of the search stays under one second.

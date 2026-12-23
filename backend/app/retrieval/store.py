@@ -11,7 +11,6 @@ from typing import Protocol
 from pydantic import BaseModel
 from qdrant_client import AsyncQdrantClient, models
 
-from app.config import Settings
 from app.ingestion.chunking import Chunk
 from app.retrieval.embedder import Embedder
 
@@ -129,11 +128,3 @@ class HybridRetriever:
             with_payload=True,
         )
         return to_passages(result.points)
-
-
-def build_retriever(settings: Settings, client: AsyncQdrantClient, embedder: Embedder) -> Retriever:
-    if settings.search == "dense":
-        return DenseRetriever(client, settings.collection, embedder)
-    return HybridRetriever(
-        client, settings.collection, embedder, settings.search_depth, settings.rrf_k
-    )

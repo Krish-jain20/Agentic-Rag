@@ -4,8 +4,8 @@ RUN pip install --no-cache-dir uv && useradd --create-home --uid 1000 appuser
 ENV PATH="/srv/backend/.venv/bin:$PATH"
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
-# The embedding model is part of the image, so a start needs no download
-ENV HF_HOME=/srv/models HF_HUB_DISABLE_XET=1
+# The local models are part of the image, so a start needs no download
+ENV HF_HOME=/srv/models HF_HUB_DISABLE_XET=1 HF_HUB_DOWNLOAD_TIMEOUT=60
 COPY app/__init__.py app/config.py ./app/
 COPY app/retrieval/download.py ./app/retrieval/
 RUN python -m app.retrieval.download

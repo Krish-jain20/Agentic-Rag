@@ -1,6 +1,6 @@
 """Score the search alone: no LLM and no key needed.
 
-Run: make eval-retrieval VERSION=base SEARCH=dense
+Run: make eval-retrieval VERSION=base SEARCH=dense RERANK=false
 Follow-up questions are searched as they are, until the query rewriter arrives in B5.
 """
 
@@ -13,8 +13,8 @@ from typing import Any
 from qdrant_client import AsyncQdrantClient
 
 from app.config import Settings, get_settings
-from app.retrieval.embedder import LocalEmbedder
-from app.retrieval.store import Retriever, build_retriever
+from app.retrieval.build import build_retriever
+from app.retrieval.store import Retriever
 from evals.runners import results
 from evals.runners.dataset import SMOKE_IDS, Case, Source, load, without_sql
 from evals.runners.metrics import percentile, precision_at_k, recall_at_k, reciprocal_rank
@@ -67,10 +67,9 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 async def run(settings: Settings, cases: list[Case]) -> dict[str, Any]:
-    embedder = LocalEmbedder(settings.embedding_model, settings.embedding_revision)
     client = AsyncQdrantClient(url=settings.qdrant_url, timeout=settings.qdrant_timeout_seconds)
     try:
-        retriever = build_retriever(settings, client, embedder)
+        retriever = build_retriever(settings, client)
         await retriever.search("warm up", k=1)  # the first call loads the model
         rows = [await score_case(retriever, case) for case in cases]
     finally:
@@ -94,8 +93,10 @@ def main() -> None:
     if args.smoke:
         return
     config = settings.model_dump(
-        include={"embedding_model", "embedding_revision", "chunk_tokens", "chunk_overlap", "search"}
+        include={"embedding_model", "embedding_revision", "chunk_tokens", "chunk_overlap"}
+        | {"search", "rerank"}
         | ({"search_depth", "rrf_k"} if settings.search == "hybrid" else set())
+        | ({"rerank_model", "rerank_revision", "rerank_depth"} if settings.rerank else set())
     )
     path = results.write(
         f"{args.version}-retrieval",

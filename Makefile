@@ -33,8 +33,8 @@ ingest:        ## Fill Qdrant from data/documents. Needs `make up`
 	$(TOOLS) python -m app.ingestion.run
 
 # Search only: free, no key
-eval-retrieval: ## Example: make eval-retrieval VERSION=base SEARCH=dense
-	$(TOOLS) env SEARCH=$(or $(SEARCH),hybrid) python -m evals.runners.retrieval --version $(VERSION)
+eval-retrieval: ## Example: make eval-retrieval VERSION=base SEARCH=dense RERANK=false
+	$(TOOLS) env SEARCH=$(or $(SEARCH),hybrid) RERANK=$(or $(RERANK),true) python -m evals.runners.retrieval --version $(VERSION)
 
 eval-smoke:    ## 10 fixed questions with cached answers
 	$(TOOLS) python -m evals.runners.answers --smoke

@@ -43,6 +43,12 @@ class Settings(BaseSettings):
     # From the paper by Cormack et al. (2009). A larger number makes the first ranks count less
     rrf_k: int = 60
 
+    # Apache 2.0, 91 MB, reads at most 512 tokens of question and passage together
+    rerank: bool = True
+    rerank_model: str = "cross-encoder/ms-marco-MiniLM-L6-v2"
+    rerank_revision: str = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    rerank_depth: int = 20  # candidates it reads; more finds more and takes longer
+
     sandbox_socket: str = "../.cache/sandbox/sandbox.sock"
     sandbox_timeout_seconds: float = 15  # more than the sandbox's own limit of 5
     code_retries: int = 2
