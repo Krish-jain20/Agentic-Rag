@@ -24,7 +24,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </main>
         <footer className="night bg-night text-paper px-4 py-8 sm:px-[3vw]">
           <p className="mx-auto max-w-[1320px] text-[15px]">
-            Quintal Market is a fictional company and all its documents are synthetic. This site is a portfolio project.
+            Quintal Market is a fictional company and all its documents are synthetic. The order database holds real, anonymised orders by Olist (Kaggle, CC BY-NC-SA 4.0). This site is a portfolio project.
           </p>
         </footer>
       </body>

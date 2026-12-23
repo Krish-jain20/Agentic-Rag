@@ -8,20 +8,21 @@ type Place = [x: number, y: number, width: number];
 type Layout = { box: string; height: number; at: Record<NodeId, Place> };
 
 const WIDE: Layout = {
-  box: "0 0 1220 150",
+  box: "0 0 1220 206",
   height: 44,
   at: {
     question: [54, 34, 106], rewrite: [226, 34, 106], plan: [398, 34, 106], search: [590, 34, 110],
     write_code: [764, 118, 126], run_code: [922, 118, 112], write_answer: [922, 34, 112], check_claims: [1112, 34, 112],
-    refused: [1112, 118, 208],
+    refused: [1112, 118, 208], write_query: [620, 180, 130], run_query: [814, 180, 158],
   },
 };
 const NARROW: Layout = {
-  box: "0 0 343 262",
+  box: "0 0 343 334",
   height: 38,
   at: {
     question: [48, 22, 94], rewrite: [172, 22, 94], plan: [295, 22, 94], search: [295, 94, 94],
-    write_code: [172, 94, 106], run_code: [50, 94, 96], write_answer: [172, 166, 106], check_claims: [295, 166, 94], refused: [172, 240, 196],
+    write_code: [172, 94, 106], run_code: [50, 94, 96], write_answer: [172, 166, 106], check_claims: [295, 166, 94], refused: [172, 312, 196],
+    write_query: [58, 166, 112], run_query: [84, 240, 142],
   },
 };
 

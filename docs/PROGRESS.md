@@ -1,7 +1,7 @@
 # Progress
 
 **Part:** UPGRADES
-**Current step:** U10 done. U8 (attacks) waits for more model calls. Now: U11, SQL agent
+**Current step:** U11 is built, 5 of its 6 questions are measured. Stopped at 400 model calls. Waiting for the owner: sql-06, U8 (attacks) and the final run
 **Status:** BASE is complete and measured. The owner has seen it and chosen the look, so the upgrades have started
 
 ## Results by version
@@ -12,7 +12,7 @@
 | U1, hybrid search | v1_40, 28 questions with a source page | 0.9107 (25/28 with every page found) | 0.7893 | Not measured yet | Not measured yet | search only: 82.4 ms | `evals/results/2026-12-23-a994118-u1-hybrid-retrieval.json` |
 | U2, + reranking | v1_40, 28 questions with a source page | 0.9464 (26/28 with every page found) | 0.8690 | Not measured yet | Not measured yet | search only: 705.0 ms | `evals/results/2026-12-23-576baeb-u2-rerank10-retrieval.json` |
 
-**LLM calls used today (2026-12-23):** 370 of 400. The owner decided to stop at 400: the attack tests (U8) and the final run wait for a new answer
+**LLM calls used today (2026-12-23):** 400 of 400. The owner decided to stop at 400: the attack tests (U8) and the final run wait for a new answer
 
 ## Known problems
 - Git tags `b0`, `b0b`, `b1`, `b2` exist only in the build workspace: pushing a tag was refused. The commits are named B0, B0b, B1, B2.
@@ -47,3 +47,4 @@
 - **U9** (2026-12-23): two parts. Saved answers kept: the exact same question with the same documents is answered in under 10 ms, before 5.6 s for the middle question. Streaming of the unfinished answer removed: the first words came only 13.5% earlier, our rule was 20%.
 - **U10** (2026-12-23): `make gate` runs in CI after every push and compares the search with saved scores. [Pull request 1](https://github.com/Krish-jain20/Agentic-Rag/pull/1) turned the reranker off, and the gate stopped it (closed, never merged). GitHub got the same scores as this workspace. To make a failed check also lock the merge button, the owner must switch on branch protection for `main` in the repository settings.
   - The gate first stopped our own version: equal scores came back in a random order. Fixed, see `docs/DECISIONS.md`.
+- **U11** (2026-12-23, not finished): PostgreSQL with 99,441 real orders, a user who can only read, and an SQL agent in the same plan as the others. All 6 expected answers were worked out again with separate queries and are correct. 5 of 6 SQL questions asked, 5 right by code. `make orders` fills the database, `make test-attacks` attacks it. `/ask` shows the query and marks the rows that prove a claim.

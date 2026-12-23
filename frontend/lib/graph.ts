@@ -11,6 +11,8 @@ export const NODES: Record<NodeId, string> = {
   search: "Search",
   write_code: "Write code",
   run_code: "Sandbox",
+  write_query: "Write query",
+  run_query: "Order database",
   write_answer: "Answer",
   check_claims: "Check",
   refused: "Not enough evidence",
@@ -25,6 +27,11 @@ export const EDGES: Edge[] = [
   ["write_code", "run_code"],
   ["run_code", "write_answer"],
   ["write_answer", "check_claims"],
+  ["plan", "write_query"],
+  ["write_query", "run_query"],
+  ["run_query", "write_answer"],
+  ["write_answer", "write_query"],
+  ["write_query", "refused"],
   ["plan", "refused"],
   ["write_answer", "search"],
   ["write_code", "search"],
@@ -60,15 +67,18 @@ export function graphState(events: StepEvent[], outcome: "answered" | "not_enoug
   return { nodes, path, retries: path.filter((id, i) => id === "run_code" && path[i - 2] === "run_code").length };
 }
 
-/** The parts of a question and the one that is being worked on. Every part starts with a search, and may search once more. */
+/** The parts of a question and the one that is being worked on. A part starts with a search or a query, and may search once more. */
 export function planOf(events: StepEvent[]): { steps: PlanStep[]; current: number; proven: boolean[] } {
   const made = events.find((e) => e.name === "plan" && e.kind === "end");
   // A part ends with its answer, or earlier when the program lacks a value
   const proven: boolean[] = [];
   let part = -1;
   let again = false;
+  let retry = false; // a corrected query belongs to the same part
   for (const { name, kind, detail } of events) {
     if (name === "better_query") again = true;
+    if (name === "write_query" && kind === "start" && !retry) proven[++part] = false;
+    if (name === "run_query" && kind === "end") retry = !!detail.error;
     if (name === "search" && kind === "start") {
       if (!again) proven[++part] = false;
       again = false;
@@ -94,6 +104,8 @@ export function describe(event: StepEvent | undefined): string {
       search: "Searching the documents",
       better_query: "No proof yet. Writing a better search",
       write_code: "Writing a small program",
+      write_query: "Writing a query for the order database",
+      run_query: "Asking the order database, with the right to read only",
       run_code: "Running the program in the sealed sandbox",
       write_answer: "Writing the answer from the passages",
       check_claims: "Comparing every claim with its page",
@@ -108,10 +120,16 @@ export function describe(event: StepEvent | undefined): string {
     const steps = detail.steps as PlanStep[];
     if (!steps.length) return "This is not about company documents";
     if (steps.length > 1) return `Split into ${steps.length} parts`;
-    return steps[0]!.agent === "code" ? "This needs a calculation" : "The answer should be in a document";
+    return { code: "This needs a calculation", sql: "This needs the order database", retrieval: "The answer should be in a document" }[steps[0]!.agent];
   }
   if (name === "better_query") return `Searching again for: ${detail.query}`;
   if (name === "search") return `Found ${(detail.passages as unknown[]).length} passages`;
+  if (name === "write_query") return detail.can_answer === false ? "The order database does not hold this" : "The query is ready";
+  if (name === "run_query") {
+    if (detail.error) return "The query failed";
+    const rows = (detail.rows as unknown[]).length;
+    return rows === 1 ? "The database returned 1 row" : `The database returned ${rows} rows`;
+  }
   if (name === "run_code") return detail.status === "ok" ? "The program finished" : "The program failed, trying again";
   if (name === "check_claims") {
     const open = (detail.verdicts as { supported: boolean }[]).filter((v) => !v.supported).length;

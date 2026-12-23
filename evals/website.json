@@ -18,10 +18,12 @@
     { "label": "+ exact words (hybrid)", "file": "2026-12-23-522ece5-u10-fixed-order-hybrid-retrieval.json" },
     { "label": "+ reranking", "file": "2026-12-23-522ece5-u10-fixed-order-rerank-retrieval.json" }
   ],
-  "examples": {
-    "file": "2026-12-23-d11753f-base-v1.json",
-    "ids": ["similar-02", "calc-04", "follow-01", "version-02", "multi-03", "code-03", "calc-05", "none-02"]
-  },
+  "examples": [
+    { "file": "2026-12-23-d11753f-base-v1.json", "ids": ["similar-02", "calc-04", "follow-01", "version-02"] },
+    { "file": "2026-12-23-f1b2a2b-u11-sql.json", "ids": ["sql-04"] },
+    { "file": "2026-12-23-ca54263-u6-live.json", "ids": ["multi-03"] },
+    { "file": "2026-12-23-d11753f-base-v1.json", "ids": ["code-03", "none-02"] }
+  ],
   "traces": [
     { "label": "Current version", "file": "2026-12-23-ca54263-u6-live-trace.json" },
     { "label": "Base", "file": "2026-12-23-ca54263-base-v1-trace.json" }

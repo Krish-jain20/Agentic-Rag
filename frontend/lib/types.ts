@@ -10,15 +10,19 @@ export type Calculation = {
   attempts: number;
   inputs: { name: string; value: number; file: string; page: number }[];
 };
+/** A query on the order database and what it returned */
+export type QueryRun = { sql: string; columns: string[]; rows: (string | number | boolean | null)[][]; cut: boolean; attempts: number };
 export type Answer = {
   outcome: "answered" | "not_enough_evidence";
   claims: Claim[];
   reason: string;
   calculation: Calculation | null;
+  /** Missing in runs from before the SQL agent (U11) */
+  queries?: QueryRun[];
 };
 /** `route` stands only in runs from before the planner (U5) */
-export type StepName = "rewrite" | "route" | "plan" | "better_query" | "search" | "write_code" | "run_code" | "write_answer" | "check_claims";
-export type PlanStep = { agent: "retrieval" | "code"; question: string };
+export type StepName = "rewrite" | "route" | "plan" | "better_query" | "search" | "write_code" | "run_code" | "write_query" | "run_query" | "write_answer" | "check_claims";
+export type PlanStep = { agent: "retrieval" | "code" | "sql"; question: string };
 export type Step = { name: StepName; started_ms: number; duration_ms: number; detail: Record<string, unknown> };
 export type Turn = { role: "user" | "assistant"; text: string };
 /** One request to one model. No problem means that it answered. */

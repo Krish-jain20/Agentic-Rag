@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { PlanStep } from "@/lib/types";
 
-const AGENT = { retrieval: "Read", code: "Calculate" } as const;
+const AGENT = { retrieval: "Read", code: "Calculate", sql: "Ask the database" } as const;
 
 /** The parts of a question that needs more than one. The marker lies on the part in work and moves on with it. */
 export function PlanList({ steps, current, proven, done }: { steps: PlanStep[]; current: number; proven: boolean[]; done: boolean }) {

@@ -2,7 +2,7 @@ from typing import Any
 
 import pytest
 
-from app.agents.models import Answer
+from app.agents.models import Answer, Claim, QueryRun
 from app.agents.recorder import Recorder
 from app.agents.sql_agent import run_sql_agent
 from app.agents.verifier import verify
@@ -90,9 +90,25 @@ async def test_the_claim_check_reads_the_rows(
     assert verdicts[0].supported == supported
 
 
-async def test_words_alone_from_the_result_are_not_confirmed() -> None:
-    """No page can prove it, so the check must not crash and must not say yes."""
-    rows = QueryResult(columns=["state"], rows=[["SP"]])
-    answer = await ask(FakeLLM(query(), final(("Most orders came from SP.", []))), FakeOrders(rows))
-    verdicts = await verify(FakeEntailment(1.0), 0.5, "q", answer, [])
-    assert not verdicts[0].supported
+@pytest.mark.parametrize(
+    ("text", "supported"),
+    [
+        ("Most orders came from SP.", True),
+        ("The best category was health & beauty.", True),
+        ("Most orders came from RJ, and not from SP: 5.", False),  # 5 is in no row
+    ],
+)
+async def test_a_name_from_the_rows_counts_as_proof(text: str, supported: bool) -> None:
+    rows = QueryResult(columns=["state", "category"], rows=[["SP", "health_beauty"]])
+    checked = Answer(
+        outcome="answered",
+        claims=[Claim(text=text, citations=[])],
+        queries=[QueryRun(sql="", attempts=1, columns=rows.columns, rows=rows.rows, cut=False)],
+    )
+    assert (await verify(FakeEntailment(0.0), 0.5, "q", checked, []))[0].supported == supported
+
+
+async def test_a_claim_without_page_and_without_row_is_not_confirmed() -> None:
+    """Nothing can prove it, so the check must not crash and must not say yes."""
+    checked = Answer(outcome="answered", claims=[Claim(text="All is well.", citations=[])])
+    assert not (await verify(FakeEntailment(1.0), 0.5, "q", checked, []))[0].supported

@@ -52,7 +52,7 @@ export type RetrievalFile = {
   metrics: { questions: number; recall_at_5: number; all_pages_found: number; mrr: number; latency_ms_p50: number; latency_ms_p95: number };
 };
 export type VersionEntry = { id: string; label: string; built: string; answers: string };
-type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }; traces: { label: string; file: string }[]; fallback: string; speed: string };
+type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }[]; traces: { label: string; file: string }[]; fallback: string; speed: string };
 
 export type StepNumbers = {
   times_run: number;
@@ -97,11 +97,16 @@ export async function loadProof() {
 
 export async function loadExamples(): Promise<Example[]> {
   const { examples } = await json<Index>("website.json");
-  const file = await json<AnswerFile>("results", examples.file);
-  return examples.ids.flatMap((id) => {
-    const row = file.questions.find((q) => q.id === id);
-    return row ? [{ id, created: file.created, history: row.history, run: row.run }] : [];
-  });
+  const groups = await Promise.all(
+    examples.map(async ({ file: name, ids }) => {
+      const file = await json<AnswerFile>("results", name);
+      return ids.flatMap((id) => {
+        const row = file.questions.find((q) => q.id === id);
+        return row ? [{ id, created: file.created, history: row.history, run: row.run }] : [];
+      });
+    }),
+  );
+  return groups.flat();
 }
 
 type FallbackRun = {

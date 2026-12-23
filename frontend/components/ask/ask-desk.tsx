@@ -145,7 +145,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
           <AnimatePresence>
             {run && (
               <motion.div key={`${active?.source} ${run.question}`} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className={`relative ${answered ? "" : "pt-[380px] sm:pt-[560px]"}`}>
-                <Evidence passages={passages} claims={claims} marks={marks} near={near} selected={selected} archive={archive} places={places} onMoved={onMoved} />
+                <Evidence passages={passages} claims={claims} queries={run.answer?.queries ?? []} marks={marks} near={near} selected={selected} archive={archive} places={places} onMoved={onMoved} />
               </motion.div>
             )}
           </AnimatePresence>

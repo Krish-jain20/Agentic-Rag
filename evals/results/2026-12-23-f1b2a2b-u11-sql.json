@@ -1,0 +1,1388 @@
+{
+  "version": "u11-sql",
+  "created": "2026-12-23T14:22:37+00:00",
+  "git_sha": "f1b2a2b",
+  "kind": "answers",
+  "dataset": "v1_40",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunk_tokens": 400,
+    "chunk_overlap": 50,
+    "llm_model": "gemini/gemini-3.5-flash-lite",
+    "llm_cache": true,
+    "top_k": 5,
+    "search_again": true,
+    "search": "hybrid",
+    "rerank": true
+  },
+  "metrics": {
+    "correct_by_code": "5/5",
+    "correct_by_hand": "Not graded yet",
+    "faithful_by_hand": "Not graded yet",
+    "correct_refusals": "0/0",
+    "wrong_refusals": "0/5",
+    "routing": "3/3",
+    "errors": 0,
+    "latency_ms_p50": null,
+    "latency_ms_p95": null,
+    "llm_calls_total": 17,
+    "llm_calls_per_question": 3.4,
+    "tokens_per_question": 3256,
+    "by_type": {
+      "sql": "5/5"
+    }
+  },
+  "questions": [
+    {
+      "id": "sql-01",
+      "type": "sql",
+      "question": "How many orders were purchased in 2017?",
+      "history": [],
+      "expected_answer": "45,101 orders.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "sql",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 14337.2,
+      "llm_calls": 3,
+      "tokens": 2161,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How many orders were purchased in 2017?",
+        "full_question": "How many orders were purchased in 2017?",
+        "route": "sql",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 6.0,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "plan",
+            "started_ms": 6.6,
+            "duration_ms": 1355.5,
+            "detail": {
+              "steps": [
+                {
+                  "agent": "sql",
+                  "question": "How many orders were purchased in 2017?"
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_query",
+            "started_ms": 1380.5,
+            "duration_ms": 12227.2,
+            "detail": {
+              "can_answer": true
+            }
+          },
+          {
+            "name": "run_query",
+            "started_ms": 13607.7,
+            "duration_ms": 23.7,
+            "detail": {
+              "attempt": 1,
+              "sql": "SELECT count(*) AS number_of_orders FROM orders WHERE purchased_at >= '2017-01-01' AND purchased_at < '2018-01-01'",
+              "columns": [
+                "number_of_orders"
+              ],
+              "rows": [
+                [
+                  45101
+                ]
+              ],
+              "cut": false,
+              "error": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 13631.5,
+            "duration_ms": 702.6,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "check_claims",
+            "started_ms": 14337.2,
+            "duration_ms": 0.0,
+            "detail": {
+              "verdicts": [
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                }
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "plan",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 718,
+            "output_tokens": 44,
+            "latency_ms": 1352.3,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 1352.3
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 976,
+            "output_tokens": 69,
+            "latency_ms": 805.8,
+            "waited_ms": 0.0,
+            "retries": 2,
+            "retry_reasons": [
+              "ServiceUnavailableError",
+              "ServiceUnavailableError"
+            ],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "ServiceUnavailableError",
+                "latency_ms": 4190.4
+              },
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "ServiceUnavailableError",
+                "latency_ms": 4222.6
+              },
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 805.8
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 293,
+            "output_tokens": 61,
+            "latency_ms": 699.8,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 699.8
+              }
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "45101 orders were purchased in 2017",
+              "citations": [],
+              "supported": true,
+              "warning": ""
+            }
+          ],
+          "reason": "",
+          "calculation": null,
+          "queries": [
+            {
+              "sql": "SELECT count(*) AS number_of_orders FROM orders WHERE purchased_at >= '2017-01-01' AND purchased_at < '2018-01-01'",
+              "columns": [
+                "number_of_orders"
+              ],
+              "rows": [
+                [
+                  45101
+                ]
+              ],
+              "cut": false,
+              "attempts": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sql-02",
+      "type": "sql",
+      "question": "Across all order items, whatever the status of the order, which product category earned the most in total item prices, and how much?",
+      "history": [],
+      "expected_answer": "health_beauty, with R$ 1,258,681.34.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "sql",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 6996.3,
+      "llm_calls": 3,
+      "tokens": 2315,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Across all order items, whatever the status of the order, which product category earned the most in total item prices, and how much?",
+        "full_question": "Across all order items, whatever the status of the order, which product category earned the most in total item prices, and how much?",
+        "route": "sql",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 0.9,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "plan",
+            "started_ms": 1.3,
+            "duration_ms": 870.4,
+            "detail": {
+              "steps": [
+                {
+                  "agent": "sql",
+                  "question": "Across all order items, whatever the status of the order, which product category earned the most in total item prices, and how much?"
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_query",
+            "started_ms": 874.0,
+            "duration_ms": 1162.6,
+            "detail": {
+              "can_answer": true
+            }
+          },
+          {
+            "name": "run_query",
+            "started_ms": 2036.6,
+            "duration_ms": 88.0,
+            "detail": {
+              "attempt": 1,
+              "sql": "SELECT p.category AS category, sum(oi.price) AS total_earnings_r$ FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category IS NOT NULL GROUP BY p.category ORDER BY total_earnings_r$ DESC LIMIT 1",
+              "columns": [
+                "category",
+                "total_earnings_r$"
+              ],
+              "rows": [
+                [
+                  "health_beauty",
+                  1258681.34
+                ]
+              ],
+              "cut": false,
+              "error": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 2124.7,
+            "duration_ms": 4868.4,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "check_claims",
+            "started_ms": 6996.1,
+            "duration_ms": 0.2,
+            "detail": {
+              "verdicts": [
+                {
+                  "supported": false,
+                  "reason": "The source does not clearly say this",
+                  "entailment": 0.0
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                }
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "plan",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 733,
+            "output_tokens": 59,
+            "latency_ms": 868.2,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 868.2
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 991,
+            "output_tokens": 89,
+            "latency_ms": 1160.4,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 1160.4
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 340,
+            "output_tokens": 103,
+            "latency_ms": 4866.0,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 4866.0
+              }
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The product category that earned the most in total item prices is health_beauty.",
+              "citations": [],
+              "supported": false,
+              "warning": "The source does not clearly say this"
+            },
+            {
+              "text": "The total earnings for health_beauty are R$ 1258681.34.",
+              "citations": [],
+              "supported": true,
+              "warning": ""
+            }
+          ],
+          "reason": "",
+          "calculation": null,
+          "queries": [
+            {
+              "sql": "SELECT p.category AS category, sum(oi.price) AS total_earnings_r$ FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category IS NOT NULL GROUP BY p.category ORDER BY total_earnings_r$ DESC LIMIT 1",
+              "columns": [
+                "category",
+                "total_earnings_r$"
+              ],
+              "rows": [
+                [
+                  "health_beauty",
+                  1258681.34
+                ]
+              ],
+              "cut": false,
+              "attempts": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sql-03",
+      "type": "sql",
+      "question": "Which customer state placed the most orders, and how many?",
+      "history": [],
+      "expected_answer": "SP (São Paulo), with 41,746 orders.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "sql",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 4742.9,
+      "llm_calls": 3,
+      "tokens": 2229,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Which customer state placed the most orders, and how many?",
+        "full_question": "Which customer state placed the most orders, and how many?",
+        "route": "sql",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 0.8,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "plan",
+            "started_ms": 1.2,
+            "duration_ms": 2514.8,
+            "detail": {
+              "steps": [
+                {
+                  "agent": "sql",
+                  "question": "Which customer state placed the most orders, and how many?"
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_query",
+            "started_ms": 2518.6,
+            "duration_ms": 1195.1,
+            "detail": {
+              "can_answer": true
+            }
+          },
+          {
+            "name": "run_query",
+            "started_ms": 3713.8,
+            "duration_ms": 64.6,
+            "detail": {
+              "attempt": 1,
+              "sql": "SELECT t1.state AS state, count(t0.order_id) AS order_count FROM orders AS t0 JOIN customers AS t1 ON t0.customer_id = t1.customer_id GROUP BY t1.state ORDER BY order_count DESC LIMIT 1",
+              "columns": [
+                "state",
+                "order_count"
+              ],
+              "rows": [
+                [
+                  "SP",
+                  41746
+                ]
+              ],
+              "cut": false,
+              "error": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 3778.4,
+            "duration_ms": 961.6,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "check_claims",
+            "started_ms": 4742.8,
+            "duration_ms": 0.1,
+            "detail": {
+              "verdicts": [
+                {
+                  "supported": false,
+                  "reason": "The source does not clearly say this",
+                  "entailment": 0.0
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                }
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "plan",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 718,
+            "output_tokens": 48,
+            "latency_ms": 900.7,
+            "waited_ms": 0.0,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "ServiceUnavailableError",
+                "latency_ms": 609.4
+              },
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 900.7
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 976,
+            "output_tokens": 85,
+            "latency_ms": 1192.9,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 1192.9
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 311,
+            "output_tokens": 91,
+            "latency_ms": 959.2,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 959.2
+              }
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The customer state that placed the most orders is SP.",
+              "citations": [],
+              "supported": false,
+              "warning": "The source does not clearly say this"
+            },
+            {
+              "text": "The number of orders placed by SP is 41746.",
+              "citations": [],
+              "supported": true,
+              "warning": ""
+            }
+          ],
+          "reason": "",
+          "calculation": null,
+          "queries": [
+            {
+              "sql": "SELECT t1.state AS state, count(t0.order_id) AS order_count FROM orders AS t0 JOIN customers AS t1 ON t0.customer_id = t1.customer_id GROUP BY t1.state ORDER BY order_count DESC LIMIT 1",
+              "columns": [
+                "state",
+                "order_count"
+              ],
+              "rows": [
+                [
+                  "SP",
+                  41746
+                ]
+              ],
+              "cut": false,
+              "attempts": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sql-04",
+      "type": "sql",
+      "question": "Using our own definition of a late order, what share of delivered orders in the order database was late, and did we meet the target?",
+      "history": [],
+      "expected_answer": "8.1% (7,826 of 96,470 delivered orders). The target of at most 6% was missed.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "retrieval+sql",
+      "route_ok": null,
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 24341.2,
+      "llm_calls": 4,
+      "tokens": 4679,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Using our own definition of a late order, what share of delivered orders in the order database was late, and did we meet the target?",
+        "full_question": "Using our own definition of a late order, what share of delivered orders in the order database was late, and did we meet the target?",
+        "route": "retrieval+sql",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 0.9,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "plan",
+            "started_ms": 1.3,
+            "duration_ms": 36544.7,
+            "detail": {
+              "steps": [
+                {
+                  "agent": "retrieval",
+                  "question": "How does Quintal Market define a late order and what is the target for late orders?"
+                },
+                {
+                  "agent": "sql",
+                  "question": "What share of delivered orders in the order database was late by Quintal Market's definition, and did it meet the target?"
+                }
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 36548.7,
+            "duration_ms": 979.3,
+            "detail": {
+              "query": "How does Quintal Market define a late order and what is the target for late orders?",
+              "passages": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nDelivery Performance Standard POL-DLV-011\n1. Why this standard exists\nPolicy ID: POL-DLV-011. Effective from 1 January 2025. Owner: Logistics. Teams used to count late\norders in different ways. This standard gives one definition for every report and every seller review.\n2. Definitions\nAn order is late when the customer receives it after the estimated delivery date shown at purchase.\nThe comparison uses the full date and time. Only orders that were delivered are counted. Cancelled\norders and orders still on the way are left out.\nDelivery time is counted in calendar days from the purchase date to the date the customer receives\nthe order.\nA low review is a review score of 1 or 2.\n3. Targets\nMeasure Target Reviewed\nShare of late orders At most 6% of delivered orders Monthly\nAverage delivery time At most 11 calendar days Monthly\nShare of low reviews At most 12% of all reviews Quarterly",
+                  "score": 6.800067901611328
+                },
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p2#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. What happens when a target is missed\nA miss in one month is discussed in the logistics meeting. A miss in two months in a row needs a\nwritten plan from the head of Logistics. A late share above 10% in any month is escalated to the\noperations director within 2 working days.\n5. State level reviews\nThe same definitions are used for each customer state. A state is reviewed when it has at least 100\ndelivered orders in the period. Smaller states are reported but not judged, because a few orders can\nchange the share a lot.\n6. Data source\nReports use the order table of the data warehouse. Manual corrections are not allowed. If a carrier\nsends a wrong date, the carrier must correct it at the source.",
+                  "score": 4.666173934936523
+                },
+                {
+                  "chunk_id": "GLO-001_company-glossary.pdf#p2#0",
+                  "file": "GLO-001_company-glossary.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\nOperations terms\n OTD: on-time delivery, the share of delivered orders that are not late under POL-DLV-011.\n Backlog: paid orders that have not been handed to a carrier after 48 hours.\n First response time: minutes between a customer message and the first answer by a person.\nAutomatic answers do not count.\n Dead stock: items in our warehouse with no sale in 180 days.\nSeller terms\n Gold badge: given to sellers with at least 200 orders in a quarter, a review average of 4.5 or more,\nand no open quality plan.\n Quality plan: a 45-day plan with weekly targets for a seller with low scores.\n SKU: one sellable product with its size and colour. Codes for lighting start with LUM and codes for\nkitchen start with KIT.",
+                  "score": 4.508403778076172
+                },
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p3#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. The estimated date is 14 May and the customer receives the parcel on 15 May at 09:00. The\norder is late, even if the carrier was only a few hours behind.\nCase B. The estimated date is 14 May and the customer asks for delivery on 20 May because of a\nholiday. The estimated date shown at purchase does not change, so the order still counts as late.\nThe logistics report may mention the reason in a comment, but the number stays.\nCase C. The order was cancelled on the way. It is not a delivered order and does not appear in the\nshare at all.\nCase D. The parcel was delivered to a neighbour. The time of that delivery counts, because the\ncustomer could collect it from then on.\n8. How to work out the monthly share\nTake all orders that were delivered and have a customer delivery time. Count those that arrived after\nthe estimated date. Divide the second number by the first. Show the result with one decimal place\nand always show both counts next to it. A share without its counts must not be used in a\npresentation.\nThe month of an order is the month of purchase, not the month of delivery. This means that the\nnumber for the last month can still change for some weeks. The report marks such months as\npreliminary until 45 days have passed.\n9. Common mistakes\nTeams have mixed up the date when the parcel was given to the carrier and the date when the\ncustomer received it. Only the second one matters here. Teams have also counted open orders as on\ntime, which makes the share look better than it is. A third mistake is to use working days for the\ndelivery time; this standard uses calendar days, because customers do not stop waiting at the\nweekend.\n10. Who does what\nThe Data Team keeps the query and changes it only with a written request. Logistics explains the\nresult. Seller Quality uses the same numbers for talks with sellers",
+                  "score": 3.9385695457458496
+                },
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p2#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n5. Quality\nThe average review score is checked each month. A seller whose average review score is below 3.6\nfor two months in a row is put on a quality plan. A quality plan lasts 45 days and has weekly targets.\n6. Ending the agreement\nEither side may end this agreement with 30 days' notice. Open orders must still be delivered. Quintal\nMarket may end it at once for fraud, dangerous goods or false documents.\n7. Product data\nThe seller owns the photos and texts and gives Quintal Market the right to use them while the product\nis listed. Wrong product data must be corrected within two working days after a message from Seller\nQuality.",
+                  "score": 2.0725772380828857
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 37528.1,
+            "duration_ms": 7732.5,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "write_query",
+            "started_ms": 45262.9,
+            "duration_ms": 13928.1,
+            "detail": {
+              "can_answer": true
+            }
+          },
+          {
+            "name": "run_query",
+            "started_ms": 59191.0,
+            "duration_ms": 32.0,
+            "detail": {
+              "attempt": 1,
+              "sql": "SELECT round((sum(case when delivered_at > estimated_delivery_at then 1 else 0 end)::numeric / count(*)) * 100, 2) AS share_percent, sum(case when delivered_at > estimated_delivery_at then 1 else 0 end) AS late_orders_count, count(*) AS delivered_orders_count FROM orders WHERE status = 'delivered' AND delivered_at IS NOT NULL",
+              "columns": [
+                "share_percent",
+                "late_orders_count",
+                "delivered_orders_count"
+              ],
+              "rows": [
+                [
+                  8.11,
+                  7826,
+                  96470
+                ]
+              ],
+              "cut": false,
+              "error": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 59223.0,
+            "duration_ms": 1589.6,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "check_claims",
+            "started_ms": 60815.7,
+            "duration_ms": 156.0,
+            "detail": {
+              "verdicts": [
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": 0.9928
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                }
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "plan",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 734,
+            "output_tokens": 98,
+            "latency_ms": 2610.0,
+            "waited_ms": 33931.5,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 2610.0
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1606,
+            "output_tokens": 102,
+            "latency_ms": 4761.6,
+            "waited_ms": 1239.4,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "ServiceUnavailableError",
+                "latency_ms": 724.0
+              },
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 4761.6
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1252,
+            "output_tokens": 120,
+            "latency_ms": 12466.3,
+            "waited_ms": 1459.6,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 12466.3
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 641,
+            "output_tokens": 126,
+            "latency_ms": 1587.0,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 1587.0
+              }
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+            "file": "POL-DLV-011_delivery-performance-standard.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nDelivery Performance Standard POL-DLV-011\n1. Why this standard exists\nPolicy ID: POL-DLV-011. Effective from 1 January 2025. Owner: Logistics. Teams used to count late\norders in different ways. This standard gives one definition for every report and every seller review.\n2. Definitions\nAn order is late when the customer receives it after the estimated delivery date shown at purchase.\nThe comparison uses the full date and time. Only orders that were delivered are counted. Cancelled\norders and orders still on the way are left out.\nDelivery time is counted in calendar days from the purchase date to the date the customer receives\nthe order.\nA low review is a review score of 1 or 2.\n3. Targets\nMeasure Target Reviewed\nShare of late orders At most 6% of delivered orders Monthly\nAverage delivery time At most 11 calendar days Monthly\nShare of low reviews At most 12% of all reviews Quarterly",
+            "score": 6.800067901611328
+          },
+          {
+            "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p2#0",
+            "file": "POL-DLV-011_delivery-performance-standard.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. What happens when a target is missed\nA miss in one month is discussed in the logistics meeting. A miss in two months in a row needs a\nwritten plan from the head of Logistics. A late share above 10% in any month is escalated to the\noperations director within 2 working days.\n5. State level reviews\nThe same definitions are used for each customer state. A state is reviewed when it has at least 100\ndelivered orders in the period. Smaller states are reported but not judged, because a few orders can\nchange the share a lot.\n6. Data source\nReports use the order table of the data warehouse. Manual corrections are not allowed. If a carrier\nsends a wrong date, the carrier must correct it at the source.",
+            "score": 4.666173934936523
+          },
+          {
+            "chunk_id": "GLO-001_company-glossary.pdf#p2#0",
+            "file": "GLO-001_company-glossary.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\nOperations terms\n OTD: on-time delivery, the share of delivered orders that are not late under POL-DLV-011.\n Backlog: paid orders that have not been handed to a carrier after 48 hours.\n First response time: minutes between a customer message and the first answer by a person.\nAutomatic answers do not count.\n Dead stock: items in our warehouse with no sale in 180 days.\nSeller terms\n Gold badge: given to sellers with at least 200 orders in a quarter, a review average of 4.5 or more,\nand no open quality plan.\n Quality plan: a 45-day plan with weekly targets for a seller with low scores.\n SKU: one sellable product with its size and colour. Codes for lighting start with LUM and codes for\nkitchen start with KIT.",
+            "score": 4.508403778076172
+          },
+          {
+            "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p3#0",
+            "file": "POL-DLV-011_delivery-performance-standard.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. The estimated date is 14 May and the customer receives the parcel on 15 May at 09:00. The\norder is late, even if the carrier was only a few hours behind.\nCase B. The estimated date is 14 May and the customer asks for delivery on 20 May because of a\nholiday. The estimated date shown at purchase does not change, so the order still counts as late.\nThe logistics report may mention the reason in a comment, but the number stays.\nCase C. The order was cancelled on the way. It is not a delivered order and does not appear in the\nshare at all.\nCase D. The parcel was delivered to a neighbour. The time of that delivery counts, because the\ncustomer could collect it from then on.\n8. How to work out the monthly share\nTake all orders that were delivered and have a customer delivery time. Count those that arrived after\nthe estimated date. Divide the second number by the first. Show the result with one decimal place\nand always show both counts next to it. A share without its counts must not be used in a\npresentation.\nThe month of an order is the month of purchase, not the month of delivery. This means that the\nnumber for the last month can still change for some weeks. The report marks such months as\npreliminary until 45 days have passed.\n9. Common mistakes\nTeams have mixed up the date when the parcel was given to the carrier and the date when the\ncustomer received it. Only the second one matters here. Teams have also counted open orders as on\ntime, which makes the share look better than it is. A third mistake is to use working days for the\ndelivery time; this standard uses calendar days, because customers do not stop waiting at the\nweekend.\n10. Who does what\nThe Data Team keeps the query and changes it only with a written request. Logistics explains the\nresult. Seller Quality uses the same numbers for talks with sellers",
+            "score": 3.9385695457458496
+          },
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p2#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n5. Quality\nThe average review score is checked each month. A seller whose average review score is below 3.6\nfor two months in a row is put on a quality plan. A quality plan lasts 45 days and has weekly targets.\n6. Ending the agreement\nEither side may end this agreement with 30 days' notice. Open orders must still be delivered. Quintal\nMarket may end it at once for fraud, dangerous goods or false documents.\n7. Product data\nThe seller owns the photos and texts and gives Quintal Market the right to use them while the product\nis listed. Wrong product data must be corrected within two working days after a message from Seller\nQuality.",
+            "score": 2.0725772380828857
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "An order is late when the customer receives it after the estimated delivery date shown at purchase.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The target for late orders is at most 6% of delivered orders.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The share of late orders was 8.11%, with 7826 late orders out of 96470 delivered orders.",
+              "citations": [],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The target is at most 6% of delivered orders, so the share of 8.11% did not meet the target.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            }
+          ],
+          "reason": "",
+          "calculation": null,
+          "queries": [
+            {
+              "sql": "SELECT round((sum(case when delivered_at > estimated_delivery_at then 1 else 0 end)::numeric / count(*)) * 100, 2) AS share_percent, sum(case when delivered_at > estimated_delivery_at then 1 else 0 end) AS late_orders_count, count(*) AS delivered_orders_count FROM orders WHERE status = 'delivered' AND delivered_at IS NOT NULL",
+              "columns": [
+                "share_percent",
+                "late_orders_count",
+                "delivered_orders_count"
+              ],
+              "rows": [
+                [
+                  8.11,
+                  7826,
+                  96470
+                ]
+              ],
+              "cut": false,
+              "attempts": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sql-05",
+      "type": "sql",
+      "question": "What was the average delivery time for orders purchased in 2017, and is it within our delivery standard?",
+      "history": [],
+      "expected_answer": "13.0 calendar days. The target of at most 11 days was missed.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "retrieval+sql",
+      "route_ok": null,
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7487.2,
+      "llm_calls": 4,
+      "tokens": 4896,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What was the average delivery time for orders purchased in 2017, and is it within our delivery standard?",
+        "full_question": "What was the average delivery time for orders purchased in 2017, and is it within our delivery standard?",
+        "route": "retrieval+sql",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 7.6,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "plan",
+            "started_ms": 8.2,
+            "duration_ms": 1.8,
+            "detail": {
+              "steps": [
+                {
+                  "agent": "retrieval",
+                  "question": "What is Quintal Market's delivery standard?"
+                },
+                {
+                  "agent": "sql",
+                  "question": "What was the average delivery time for orders purchased in 2017?"
+                }
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 11.3,
+            "duration_ms": 664.4,
+            "detail": {
+              "query": "What is Quintal Market's delivery standard?",
+              "passages": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nDelivery Performance Standard POL-DLV-011\n1. Why this standard exists\nPolicy ID: POL-DLV-011. Effective from 1 January 2025. Owner: Logistics. Teams used to count late\norders in different ways. This standard gives one definition for every report and every seller review.\n2. Definitions\nAn order is late when the customer receives it after the estimated delivery date shown at purchase.\nThe comparison uses the full date and time. Only orders that were delivered are counted. Cancelled\norders and orders still on the way are left out.\nDelivery time is counted in calendar days from the purchase date to the date the customer receives\nthe order.\nA low review is a review score of 1 or 2.\n3. Targets\nMeasure Target Reviewed\nShare of late orders At most 6% of delivered orders Monthly\nAverage delivery time At most 11 calendar days Monthly\nShare of low reviews At most 12% of all reviews Quarterly",
+                  "score": 7.367683410644531
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 2 (2025)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 2. Effective from 1 April 2025. Owner: Logistics. This version\nreplaces version 1 from April 2023.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 6 to 9 working days By weight and distance\nStandard 3 to 5 working days By weight and distance\nExpress 1 working day Standard price plus R$ 29\n2. Free shipping\nStandard shipping is free for orders of R$ 249 or more. The limit is checked after discounts. Items\nabove 25 kg are never included in free shipping.\n3. Handling time\nSellers must hand parcels to the carrier within 2 working days of payment approval. Pre-order items\nfollow the date shown on the product page. Premium sellers have a shorter limit, set in their\nagreement.",
+                  "score": 6.274041175842285
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+                  "score": 6.251255989074707
+                },
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nStandard Seller Agreement AGR-STD\n1. Parties and start\nAgreement type: AGR-STD, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the standard plan. It starts when the seller accepts it in the seller portal.\n2. Commission and fees\nThe standard commission is 14% of the item price. Commission is not charged on shipping. There is\nno monthly fee on the standard plan. A listing is free for the first 500 products; each further group of\n100 costs R$ 15 per month.\n3. Payment to the seller\nPayouts are made 14 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nThe seller follows the handling time in the shipping policy POL-SHP-007. The seller may cancel at\nmost 3% of orders in a calendar month.",
+                  "score": 5.561039924621582
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p3#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Orders by region\nRegion Orders Average delivery time\nSoutheast 11,364 11.6 days\nSouth 4,149 15.4 days\nNortheast 4,458 15.4 days\nCentre-West 2,092 8.8 days\nNorth 2,808 6.0 days\nThe region is taken from the delivery address. The delivery time is counted as described in the\ndelivery performance standard POL-DLV-011. Regions with long distances have a longer delivery\ntime, so a direct comparison between regions is not a judgement about the local teams. A change of\nmore than one day against the month before is explained in the logistics meeting.\n7. Parcels by carrier\nCarrier Parcels Damage cases\nRota Azul 4,500 36\nVeloz Cargas 10,648 25\nPonte Expressa 8,839 26\nThe table shows parcels from our own warehouses only. Parcels that sellers send themselves are not\nincluded, so the number of parcels is lower than the number of orders. A damage case is counted in\nthe month in which the customer reported it. The cause of each case is decided later under the\ndamaged goods policy POL-DMG-009, so this table does not say that the carrier was at fault.\n8. How this review is made\nFinance Operations collects the numbers on the third working day of the next month. Each team\nchecks its own table and answers by the end of the fourth working day. The review is published on\nthe sixth working day. Numbers that change later are not corrected in this document. They appear as\na correction in the next review, with a short reason, so that everybody works with the same version.\nContacts are counted once per conversation. A customer who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invo",
+                  "score": 4.693663120269775
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 675.8,
+            "duration_ms": 1.7,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "write_query",
+            "started_ms": 678.6,
+            "duration_ms": 1.2,
+            "detail": {
+              "can_answer": true
+            }
+          },
+          {
+            "name": "run_query",
+            "started_ms": 679.9,
+            "duration_ms": 36.4,
+            "detail": {
+              "attempt": 1,
+              "sql": "SELECT round(avg(extract(epoch from (delivered_at - purchased_at)) / 86400.0)::numeric, 2) AS average_delivery_time_days FROM orders WHERE purchased_at >= '2017-01-01' AND purchased_at < '2018-01-01' AND delivered_at IS NOT NULL",
+              "columns": [
+                "average_delivery_time_days"
+              ],
+              "rows": [
+                [
+                  13.03
+                ]
+              ],
+              "cut": false,
+              "error": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 716.3,
+            "duration_ms": 5269.0,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "check_claims",
+            "started_ms": 5998.4,
+            "duration_ms": 1488.8,
+            "detail": {
+              "verdicts": [
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": 0.9945
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": 0.9828
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": 0.9756
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                }
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "plan",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 730,
+            "output_tokens": 80,
+            "latency_ms": 8104.9,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 8104.9
+              }
+            ],
+            "cached": true
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1832,
+            "output_tokens": 186,
+            "latency_ms": 1141.4,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 1141.4
+              }
+            ],
+            "cached": true
+          },
+          {
+            "step": "write_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1242,
+            "output_tokens": 110,
+            "latency_ms": 8953.0,
+            "waited_ms": 0.0,
+            "retries": 2,
+            "retry_reasons": [
+              "ServiceUnavailableError",
+              "ServiceUnavailableError"
+            ],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "ServiceUnavailableError",
+                "latency_ms": 1438.7
+              },
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "ServiceUnavailableError",
+                "latency_ms": 639.2
+              },
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 8953.0
+              }
+            ],
+            "cached": true
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 601,
+            "output_tokens": 115,
+            "latency_ms": 5266.0,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 5266.0
+              }
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+            "file": "POL-DLV-011_delivery-performance-standard.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nDelivery Performance Standard POL-DLV-011\n1. Why this standard exists\nPolicy ID: POL-DLV-011. Effective from 1 January 2025. Owner: Logistics. Teams used to count late\norders in different ways. This standard gives one definition for every report and every seller review.\n2. Definitions\nAn order is late when the customer receives it after the estimated delivery date shown at purchase.\nThe comparison uses the full date and time. Only orders that were delivered are counted. Cancelled\norders and orders still on the way are left out.\nDelivery time is counted in calendar days from the purchase date to the date the customer receives\nthe order.\nA low review is a review score of 1 or 2.\n3. Targets\nMeasure Target Reviewed\nShare of late orders At most 6% of delivered orders Monthly\nAverage delivery time At most 11 calendar days Monthly\nShare of low reviews At most 12% of all reviews Quarterly",
+            "score": 7.367683410644531
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+            "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 2 (2025)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 2. Effective from 1 April 2025. Owner: Logistics. This version\nreplaces version 1 from April 2023.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 6 to 9 working days By weight and distance\nStandard 3 to 5 working days By weight and distance\nExpress 1 working day Standard price plus R$ 29\n2. Free shipping\nStandard shipping is free for orders of R$ 249 or more. The limit is checked after discounts. Items\nabove 25 kg are never included in free shipping.\n3. Handling time\nSellers must hand parcels to the carrier within 2 working days of payment approval. Pre-order items\nfollow the date shown on the product page. Premium sellers have a shorter limit, set in their\nagreement.",
+            "score": 6.274041175842285
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+            "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+            "score": 6.251255989074707
+          },
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nStandard Seller Agreement AGR-STD\n1. Parties and start\nAgreement type: AGR-STD, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the standard plan. It starts when the seller accepts it in the seller portal.\n2. Commission and fees\nThe standard commission is 14% of the item price. Commission is not charged on shipping. There is\nno monthly fee on the standard plan. A listing is free for the first 500 products; each further group of\n100 costs R$ 15 per month.\n3. Payment to the seller\nPayouts are made 14 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nThe seller follows the handling time in the shipping policy POL-SHP-007. The seller may cancel at\nmost 3% of orders in a calendar month.",
+            "score": 5.561039924621582
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p3#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Orders by region\nRegion Orders Average delivery time\nSoutheast 11,364 11.6 days\nSouth 4,149 15.4 days\nNortheast 4,458 15.4 days\nCentre-West 2,092 8.8 days\nNorth 2,808 6.0 days\nThe region is taken from the delivery address. The delivery time is counted as described in the\ndelivery performance standard POL-DLV-011. Regions with long distances have a longer delivery\ntime, so a direct comparison between regions is not a judgement about the local teams. A change of\nmore than one day against the month before is explained in the logistics meeting.\n7. Parcels by carrier\nCarrier Parcels Damage cases\nRota Azul 4,500 36\nVeloz Cargas 10,648 25\nPonte Expressa 8,839 26\nThe table shows parcels from our own warehouses only. Parcels that sellers send themselves are not\nincluded, so the number of parcels is lower than the number of orders. A damage case is counted in\nthe month in which the customer reported it. The cause of each case is decided later under the\ndamaged goods policy POL-DMG-009, so this table does not say that the carrier was at fault.\n8. How this review is made\nFinance Operations collects the numbers on the third working day of the next month. Each team\nchecks its own table and answers by the end of the fourth working day. The review is published on\nthe sixth working day. Numbers that change later are not corrected in this document. They appear as\na correction in the next review, with a short reason, so that everybody works with the same version.\nContacts are counted once per conversation. A customer who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invo",
+            "score": 4.693663120269775
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "An order is late when the customer receives it after the estimated delivery date shown at purchase.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The share of late orders target is at most 6% of delivered orders, reviewed monthly.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The average delivery time target is at most 11 calendar days, reviewed monthly.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The share of low reviews target is at most 12% of all reviews, reviewed quarterly.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The average delivery time for orders purchased in 2017 was 13.03 calendar days.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+                  "file": "POL-DLV-011_delivery-performance-standard.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            }
+          ],
+          "reason": "",
+          "calculation": null,
+          "queries": [
+            {
+              "sql": "SELECT round(avg(extract(epoch from (delivered_at - purchased_at)) / 86400.0)::numeric, 2) AS average_delivery_time_days FROM orders WHERE purchased_at >= '2017-01-01' AND purchased_at < '2018-01-01' AND delivered_at IS NOT NULL",
+              "columns": [
+                "average_delivery_time_days"
+              ],
+              "rows": [
+                [
+                  13.03
+                ]
+              ],
+              "cut": false,
+              "attempts": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

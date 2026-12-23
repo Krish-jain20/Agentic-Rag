@@ -50,6 +50,19 @@ test("a second search belongs to the same part", () => {
   assert.ok(walked(path, ["write_answer", "search"]));
 });
 
+test("a corrected query belongs to the same part, and the next query to the next part", () => {
+  const step = (name: StepEvent["name"], detail: object = {}) => both(name).map((e) => (e.kind === "end" ? { ...e, detail: { ...detail } } : e));
+  const events = [
+    ...step("plan", { steps: [] }),
+    ...step("write_query"), ...step("run_query", { error: "no such column", rows: [] }),
+    ...step("write_query"), ...step("run_query", { error: "", rows: [[1]] }), ...step("write_answer", { outcome: "answered" }),
+    ...step("write_query"),
+  ];
+  assert.deepEqual(planOf(events).proven, [true, false]);
+  const { path } = graphState(events, null);
+  assert.ok(walked(path, ["run_query", "write_answer"]));
+});
+
 test("a question with two parts goes back to the search, and that is no retry", () => {
   const steps = [{ agent: "code", question: "a" }, { agent: "code", question: "b" }];
   const made: StepEvent = { kind: "end", name: "plan", detail: { steps } };

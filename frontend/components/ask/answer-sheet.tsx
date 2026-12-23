@@ -100,14 +100,14 @@ function ClaimButton(props: { claim: Claim; index: number; selected: boolean; on
       )}
       <span className="relative block text-xl leading-snug font-medium tracking-[-0.01em]">{props.claim.text}</span>
       <span className="relative mt-1.5 block text-[15px] break-words">
-        {props.claim.citations.map((c) => `${shortName(c.file)}, page ${c.page}`).join(" · ")}
+        {props.claim.citations.map((c) => `${shortName(c.file)}, page ${c.page}`).join(" · ") || "Order database"}
       </span>
       {typeof props.claim.supported === "boolean" && (
         <span className={`relative mt-1 flex items-start gap-1.5 text-[15px] font-semibold ${props.claim.supported ? "text-ok" : "text-weak"}`}>
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" className="mt-[3px] shrink-0">
             <path d={props.claim.supported ? "M3 8.5l3.2 3L13 4.5" : "M8 2.5v7M8 12.6v.6"} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          {props.claim.supported ? "Confirmed by its source" : `Please check: ${lower(props.claim.warning)}`}
+          {props.claim.supported ? (props.claim.citations.length ? "Confirmed by its source" : "Matches the query result") : `Please check: ${lower(props.claim.warning)}`}
         </span>
       )}
     </button>

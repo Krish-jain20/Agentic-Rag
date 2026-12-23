@@ -91,3 +91,8 @@ The same question with the same documents now gets its saved answer in under 10 
 After every push, GitHub runs all test questions through the search and stops the change if the scores fall below the saved ones. A test pull request that only turned the reranker off passed every unit test, but the gate stopped it. The gate also found a real mistake in my own version: passages with equal scores came back in a random order, so one question passed or failed by chance.
 
 **Interview question:** Your test score changed although you changed nothing. Where do you look?
+
+## U11: SQL agent
+The model writes one SELECT for a database with about 100,000 real orders, and after an error it may correct it twice. Safety does not depend on the prompt: PostgreSQL itself gives this user only the right to read seven tables, for at most 5 seconds. When a question uses "our own definition", the planner first lets the reading agent find it, and the SQL agent gets that page.
+
+**Interview question:** The model writes `DROP TABLE orders`. Which walls does this query hit, and which one would be enough alone?

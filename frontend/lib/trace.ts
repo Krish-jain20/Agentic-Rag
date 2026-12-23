@@ -23,6 +23,8 @@ export const STEP_NAMES: Record<StepName, string> = {
   better_query: "Better search",
   write_code: "Write code",
   run_code: "Sandbox",
+  write_query: "Write query",
+  run_query: "Order database",
   write_answer: "Answer",
   check_claims: "Check",
 };

@@ -78,6 +78,14 @@ def windows(text: str) -> list[str]:
     ]
 
 
+def names_in_rows(answer: Answer) -> set[str]:
+    """Texts that the order database returned, for example a state or a category."""
+    values = [v for q in answer.queries for row in q.rows for v in row]
+    return {
+        w for v in values if isinstance(v, str) for w in words(v.replace("_", " ")) if len(w) > 1
+    }
+
+
 def squash(text: str) -> str:
     return " ".join(text.lower().split()).rstrip(".")
 
@@ -114,6 +122,8 @@ async def verify(
             verdicts.append(Verdict(supported=False, reason=f"{listed} is not in the source"))
         elif numbers(claim.text) & numbers(output) - numbers(question):
             verdicts.append(Verdict(supported=True))
+        elif not claim.citations and names_in_rows(answer) & words(claim.text.replace("_", " ")):
+            verdicts.append(Verdict(supported=True))  # like the numbers: the query returned it
         elif any(squash(claim.text) in squash(p.text) for p in cited):
             verdicts.append(Verdict(supported=True))  # word for word, so nothing is left to judge
         else:

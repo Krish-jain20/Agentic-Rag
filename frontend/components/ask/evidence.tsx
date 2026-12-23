@@ -6,7 +6,8 @@ import type { ArchiveHandle } from "@/components/archive/archive";
 import { pageIndex, TALL } from "@/lib/archive/layout";
 import { type Box, pageAsset } from "@/lib/archive/marks";
 import { shortName } from "@/lib/evidence";
-import type { Claim, Passage } from "@/lib/types";
+import type { Claim, Passage, QueryRun } from "@/lib/types";
+import { QueryCard } from "./query-card";
 import type { Places } from "./strips";
 
 const LAY = { type: "spring", stiffness: 260, damping: 32 } as const;
@@ -48,6 +49,7 @@ function Leftover({ passage, order, quiet, archive, places }: { passage: Passage
 export function Evidence(props: {
   passages: Passage[];
   claims: Claim[];
+  queries: QueryRun[];
   marks: Record<string, Box[]>;
   near: Record<string, Box[]>; // the proof of any claim, so a page always opens at a useful place
   selected: number | null;
@@ -61,8 +63,12 @@ export function Evidence(props: {
   const firstOfPage = (p: Passage, i: number, all: Passage[]) => all.findIndex((o) => o.file === p.file && o.page === p.page) === i;
   const pages = used.filter(firstOfPage);
   const unused = props.passages.filter((p) => !cited.has(p.chunk_id)).filter(firstOfPage);
+  const proven = pages.length + props.queries.length > 0;
   return (
     <>
+      {props.queries.map((query, i) => (
+        <QueryCard key={i} query={query} claim={props.selected === null ? undefined : props.claims[props.selected]?.text} onMoved={props.onMoved} />
+      ))}
       {pages.length > 0 && (
         <ul className="grid gap-5" aria-label="Pages behind the answer">
           {pages.map((passage, i) => {
@@ -76,11 +82,11 @@ export function Evidence(props: {
         </ul>
       )}
       {unused.length > 0 && (
-        <section className={pages.length ? "mt-7" : "card text-ink p-5"}>
-          <h2 className="text-lg">{pages.length ? "Also read, not used" : "Closest passages. None proves an answer"}</h2>
+        <section className={proven ? "mt-7" : "card text-ink p-5"}>
+          <h2 className="text-lg">{proven ? "Also read, not used" : "Closest passages. None proves an answer"}</h2>
           <ul className="mt-2 flex flex-wrap gap-2">
             {unused.map((p, i) => (
-              <Leftover key={p.chunk_id} passage={p} order={pages.length + i} quiet={!pages.length} archive={props.archive} places={props.places} />
+              <Leftover key={p.chunk_id} passage={p} order={pages.length + i} quiet={!proven} archive={props.archive} places={props.places} />
             ))}
           </ul>
         </section>

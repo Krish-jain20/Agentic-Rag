@@ -5,9 +5,12 @@ import { between, cut, cutAt, drawer, PAGES, proof, ranked, STRIPS, tiles } from
 import { type Line, linesOf, proofUnits, spotOf } from "./marks.ts";
 import type { Run } from "../types.ts";
 
-const site = JSON.parse(readFileSync("../evals/website.json", "utf8")).examples as { file: string; ids: string[] };
-const saved = JSON.parse(readFileSync(`../evals/results/${site.file}`, "utf8")).questions as { id: string; run: Run }[];
-const runs = saved.filter((q) => site.ids.includes(q.id)).map((q) => q.run);
+type Saved = { id: string; run: Run }[];
+const groups = JSON.parse(readFileSync("../evals/website.json", "utf8")).examples as { file: string; ids: string[] }[];
+const runs = groups.flatMap(({ file, ids }) => {
+  const saved = JSON.parse(readFileSync(`../evals/results/${file}`, "utf8")).questions as Saved;
+  return saved.filter((q) => ids.includes(q.id)).map((q) => q.run);
+});
 const region = { x: 0, y: 0, w: 700, h: 700 };
 
 test("the pieces are exactly the passages of the real pages", () => {
