@@ -23,6 +23,11 @@ class Settings(BaseSettings):
     chunk_tokens: int = 400
     chunk_overlap: int = 50
 
+    # Apache 2.0, 283 MB. Says if one text follows from another
+    nli_model: str = "cross-encoder/nli-deberta-v3-xsmall"
+    nli_revision: str = "a150876415327c80daeff35ca6f68f5ed8cf5c24"
+    nli_limit: float = 0.5  # more likely true than not. Not tuned on our questions
+
     # Any LiteLLM model name works: groq/..., anthropic/..., openai/...
     llm_model: str = "gemini/gemini-3.5-flash-lite"
     llm_timeout_seconds: float = 30

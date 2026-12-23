@@ -1,4 +1,4 @@
-.PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-smoke eval site-pages
+.PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-claims eval-smoke eval site-pages
 
 # A results file is named after the commit. "-dirty" says that the code was changed since
 SHA = $(shell git rev-parse --short HEAD)$(shell test -z "$$(git status --porcelain --untracked-files=no)" || echo -dirty)
@@ -35,6 +35,9 @@ ingest:        ## Fill Qdrant from data/documents. Needs `make up`
 # Search only: free, no key
 eval-retrieval: ## Example: make eval-retrieval VERSION=base SEARCH=dense RERANK=false
 	$(TOOLS) env SEARCH=$(or $(SEARCH),hybrid) RERANK=$(or $(RERANK),true) python -m evals.runners.retrieval --version $(VERSION)
+
+eval-claims:   ## Test the claim check on saved answers. Example: make eval-claims FILE=... VERSION=u4
+	$(TOOLS) python -m evals.runners.claims --file $(FILE) --version $(VERSION)
 
 eval-smoke:    ## 10 fixed questions with cached answers
 	$(TOOLS) python -m evals.runners.answers --smoke

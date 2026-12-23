@@ -117,3 +117,10 @@ Record choices and things that did not work. This is interview material.
 - Why: after U1 and U2 the first search already finds every needed page, except in multi-01. That question asks two things at once, and the new query mixed them again. Splitting the question is the work of the planner (U5). fact-04, which this step was meant to rescue, was already fixed by U1.
 - **Removed.** The code is in Git, commit `9fa13f6`. We did not change the prompt until multi-01 passed, because that would be tuning on the test.
 - What would change our mind: a larger collection where the first search misses pages more often.
+
+**2026-12-23, U4: every claim is checked against its source**
+- Problem: a claim can name a page that does not say it.
+- Options: ask the LLM again (costs calls, and it would check its own work); a local NLI model; code only.
+- Choice and why: code first, then NLI. Code checks that every number of a claim stands in its source, the question or the program output. `nli-deberta-v3-xsmall` (283 MB, Apache 2.0) then says if the text follows from the source. The owner allowed the download. A claim that repeats a number printed by the program needs only the number check, because a table does not "say" a sum.
+- What happens to an unsupported claim: it stays visible with a warning. Removing it silently would hide a mistake of the checker or of the writer.
+- Rule, written before the measurement: keep it if it catches at least half of the claims with a wrong page and half of those with a wrong number, and warns wrongly on at most 1 of 10 saved claims that are true.

@@ -9,6 +9,7 @@ if __name__ == "__main__":
     for model, revision in [
         (settings.embedding_model, settings.embedding_revision),
         (settings.rerank_model, settings.rerank_revision),
+        (settings.nli_model, settings.nli_revision),
     ]:
         # The files left out are the same weights in other formats
         snapshot_download(
