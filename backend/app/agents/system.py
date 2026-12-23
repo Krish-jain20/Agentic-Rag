@@ -35,7 +35,7 @@ class KnowledgeSystem:
             {"recursion_limit": MAX_GRAPH_STEPS},
         )
         recorder.run.full_question = state["question"]
-        recorder.run.route = state["route"]
+        recorder.run.route = state["plan"].route
         recorder.run.answer = state["answer"]
         return recorder.run
 

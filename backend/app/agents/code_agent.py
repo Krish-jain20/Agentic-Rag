@@ -7,6 +7,7 @@
 """
 
 import re
+from collections.abc import Sequence
 
 from pydantic import BaseModel, Field
 
@@ -119,8 +120,9 @@ async def run_code_agent(
     k: int,
     retries: int,
     recorder: Recorder,
+    known: Sequence[Passage] = (),
 ) -> Answer:
-    passages = await find_passages(retriever, question, k, recorder)
+    passages = await find_passages(retriever, question, k, recorder, known)
     if not passages:
         return Answer(outcome="not_enough_evidence", reason="No passage was found.")
     result = await calculate(llm, sandbox, question, passages, recorder, retries)

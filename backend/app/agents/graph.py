@@ -1,9 +1,7 @@
 """The order of work as a LangGraph graph.
 
-    rewrite -> route -> retrieval_agent | code_agent -> check_claims
-                     -> out_of_scope
-
-U5 replaces `route` with a planner that can combine agents.
+rewrite -> plan -> (retrieval_agent | code_agent) for each step -> combine -> check_claims
+                -> out_of_scope
 """
 
 from typing import Any, TypedDict
@@ -12,23 +10,25 @@ from langgraph.graph import END, START, StateGraph
 
 from app.agents.code_agent import run_code_agent
 from app.agents.models import Answer, Turn
+from app.agents.planner import MAX_PLAN_STEPS, Plan, combine, make_plan, rewrite_question
 from app.agents.recorder import Recorder
 from app.agents.retrieval_agent import run_retrieval_agent
-from app.agents.router import Route, choose_route, rewrite_question
 from app.agents.verifier import Entailment, verify
 from app.config import Settings
 from app.llm.client import LLM
-from app.retrieval.store import Retriever
+from app.retrieval.store import Passage, Retriever
 from app.sandbox.client import Sandbox
 
-MAX_GRAPH_STEPS = 10  # the longest path has 4 steps; more means a mistake in the graph
+# rewrite, plan, the steps, combine, check_claims. More means a mistake in the graph
+MAX_GRAPH_STEPS = MAX_PLAN_STEPS + 5
 
 
 class State(TypedDict, total=False):
     question: str
     history: list[Turn]
     recorder: Recorder
-    route: Route
+    plan: Plan
+    parts: list[Answer]  # one for each finished step
     answer: Answer
 
 
@@ -42,28 +42,43 @@ def build_graph(
             )
         }
 
-    async def route(state: State) -> State:
-        return {"route": await choose_route(llm, state["question"], state["recorder"])}
+    async def plan(state: State) -> State:
+        return {"plan": await make_plan(llm, state["question"], state["recorder"]), "parts": []}
+
+    def cited(state: State) -> list[Passage]:
+        """What earlier steps proved. A later step may build on it."""
+        ids = {c.chunk_id for part in state["parts"] for q in part.claims for c in q.citations}
+        return [p for p in state["recorder"].run.passages if p.chunk_id in ids]
 
     async def retrieval_agent(state: State) -> State:
-        return {
-            "answer": await run_retrieval_agent(
-                llm, retriever, state["question"], settings.top_k, state["recorder"]
-            )
-        }
+        step = state["plan"].steps[len(state["parts"])]
+        part = await run_retrieval_agent(
+            llm, retriever, step.question, settings.top_k, state["recorder"], cited(state)
+        )
+        return {"parts": [*state["parts"], part]}
 
     async def code_agent(state: State) -> State:
-        return {
-            "answer": await run_code_agent(
-                llm,
-                retriever,
-                sandbox,
-                state["question"],
-                settings.top_k,
-                settings.code_retries,
-                state["recorder"],
-            )
-        }
+        step = state["plan"].steps[len(state["parts"])]
+        part = await run_code_agent(
+            llm,
+            retriever,
+            sandbox,
+            step.question,
+            settings.top_k,
+            settings.code_retries,
+            state["recorder"],
+            cited(state),
+        )
+        return {"parts": [*state["parts"], part]}
+
+    async def combine_parts(state: State) -> State:
+        return {"answer": combine(state["parts"])}
+
+    def next_node(state: State) -> str:
+        steps, done = state["plan"].steps, len(state["parts"])
+        if not steps:
+            return "out_of_scope"
+        return f"{steps[done].agent}_agent" if done < len(steps) else "combine"
 
     async def check_claims(state: State) -> State:
         """An unsupported claim is not removed. It gets a warning that the reader sees."""
@@ -87,20 +102,19 @@ def build_graph(
 
     graph = StateGraph(State)
     graph.add_node("rewrite", rewrite)
-    graph.add_node("route", route)
+    graph.add_node("plan", plan)
     graph.add_node("retrieval_agent", retrieval_agent)
     graph.add_node("code_agent", code_agent)
+    graph.add_node("combine", combine_parts)
     graph.add_node("check_claims", check_claims)
     graph.add_node("out_of_scope", out_of_scope)
     graph.add_edge(START, "rewrite")
-    graph.add_edge("rewrite", "route")
-    graph.add_conditional_edges(
-        "route",
-        lambda state: state["route"],
-        {"retrieval": "retrieval_agent", "code": "code_agent", "out_of_scope": "out_of_scope"},
-    )
-    graph.add_edge("retrieval_agent", "check_claims")
-    graph.add_edge("code_agent", "check_claims")
+    graph.add_edge("rewrite", "plan")
+    for node in ("plan", "retrieval_agent", "code_agent"):
+        graph.add_conditional_edges(
+            node, next_node, ["retrieval_agent", "code_agent", "combine", "out_of_scope"]
+        )
+    graph.add_edge("combine", "check_claims")
     graph.add_edge("check_claims", END)
     graph.add_edge("out_of_scope", END)
     return graph.compile()

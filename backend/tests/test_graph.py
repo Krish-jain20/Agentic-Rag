@@ -22,6 +22,10 @@ PROGRAM = {
 }
 
 
+def plan(*agents: str) -> dict[str, Any]:
+    return {"steps": [{"agent": a, "question": f"part {n}"} for n, a in enumerate(agents, 1)]}
+
+
 async def ask(
     *outputs: dict[str, Any], history: list[Turn] | None = None, sure: float = 1.0
 ) -> tuple[Run, FakeRetriever, FakeLLM]:
@@ -33,35 +37,33 @@ async def ask(
 
 async def test_follow_up_is_rewritten_before_the_search() -> None:
     full = "What is the meal limit per day in a capital city?"
-    run, retriever, _ = await ask(
-        {"question": full}, {"route": "retrieval"}, ANSWER, history=HISTORY
-    )
+    run, retriever, _ = await ask({"question": full}, plan("retrieval"), ANSWER, history=HISTORY)
     assert retriever.queries == [full]
     assert (run.question, run.full_question) == ("What about meals?", full)
 
 
 async def test_question_without_history_needs_no_rewrite_call() -> None:
-    run, retriever, llm = await ask({"route": "retrieval"}, ANSWER)
+    run, retriever, llm = await ask(plan("retrieval"), ANSWER)
     assert retriever.queries == ["What about meals?"]
-    assert [step for step, _ in llm.prompts] == ["route", "write_answer"]
+    assert [step for step, _ in llm.prompts] == ["plan", "write_answer"]
     assert run.answer and run.answer.outcome == "answered"
 
 
 async def test_code_route_runs_the_program() -> None:
-    run, _, _ = await ask({"route": "code"}, PROGRAM, ANSWER)
+    run, _, _ = await ask(plan("code"), PROGRAM, ANSWER)
     assert run.route == "code"
     assert run.answer and run.answer.calculation
 
 
 async def test_out_of_scope_stops_without_a_search() -> None:
-    run, retriever, _ = await ask({"route": "out_of_scope"})
+    run, retriever, _ = await ask(plan())
     assert run.answer and run.answer.outcome == "not_enough_evidence"
     assert retriever.queries == []
 
 
-async def test_unknown_route_is_rejected() -> None:
-    with pytest.raises(ValueError, match="route"):
-        await ask({"route": "sales"})
+async def test_unknown_agent_is_rejected() -> None:
+    with pytest.raises(ValueError, match="agent"):
+        await ask(plan("sales"))
 
 
 async def test_listener_sees_every_step_start_and_end() -> None:
@@ -70,7 +72,7 @@ async def test_listener_sees_every_step_start_and_end() -> None:
     async def listen(kind: str, name: str, _: dict[str, Any]) -> None:
         events.append((kind, name))
 
-    llm = FakeLLM({"route": "retrieval"}, ANSWER)
+    llm = FakeLLM(plan("retrieval"), ANSWER)
     system = KnowledgeSystem(
         llm,
         FakeRetriever([passage(1, "Meals R$ 130")]),
@@ -79,14 +81,48 @@ async def test_listener_sees_every_step_start_and_end() -> None:
         Settings(),
     )
     await system.ask("q", listener=listen)
-    steps = ["rewrite", "route", "search", "write_answer", "check_claims"]
+    steps = ["rewrite", "plan", "search", "write_answer", "check_claims"]
     assert events == [(kind, name) for name in steps for kind in ("start", "end")]
 
 
 @pytest.mark.parametrize("sure", [0.9, 0.1])
 async def test_unsupported_claim_stays_but_gets_a_warning(sure: float) -> None:
-    run, _, _ = await ask({"route": "retrieval"}, ANSWER, sure=sure)
+    run, _, _ = await ask(plan("retrieval"), ANSWER, sure=sure)
     assert run.answer
     claim = run.answer.claims[0]
     assert (claim.text, claim.supported) == ("R$ 130.", sure > 0.5)
     assert bool(claim.warning) == (sure < 0.5)
+
+
+async def test_single_step_keeps_the_whole_question() -> None:
+    _, retriever, _ = await ask(plan("retrieval"), ANSWER)
+    assert retriever.queries == ["What about meals?"]  # not the "part 1" of the plan
+
+
+async def test_two_agents_answer_one_question_together() -> None:
+    second = ANSWER | {"claims": [{"text": "It is 130 in total.", "passages": [1]}]}
+    run, retriever, llm = await ask(plan("retrieval", "code"), ANSWER, PROGRAM, second)
+    assert retriever.queries == ["part 1", "part 2"]
+    assert run.route == "code+retrieval"
+    assert run.answer and run.answer.calculation
+    assert [c.text for c in run.answer.claims] == ["R$ 130.", "It is 130 in total."]
+    assert len(run.passages) == 1  # found twice, kept once
+    assert len(llm.prompts) == 4
+
+
+async def test_part_without_proof_is_named_and_the_rest_is_answered() -> None:
+    lacking = {"enough_evidence": False, "claims": [], "missing": "No rule for taxis."}
+    run, _, _ = await ask(plan("retrieval", "retrieval"), ANSWER, lacking)
+    assert run.answer
+    assert (run.answer.outcome, run.answer.reason) == ("answered", "No rule for taxis.")
+    assert len(run.answer.claims) == 1
+
+
+async def test_more_than_five_steps_are_rejected() -> None:
+    with pytest.raises(ValueError, match="too many"):
+        await ask(plan(*["retrieval"] * 6))
+
+
+async def test_five_steps_fit_into_the_graph() -> None:
+    run, _, _ = await ask(plan(*["retrieval"] * 5), *[ANSWER] * 5)
+    assert run.answer and run.answer.outcome == "answered"

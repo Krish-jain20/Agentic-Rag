@@ -130,3 +130,10 @@ Record choices and things that did not work. This is interview material.
 - The 3 flags: two results in multi-03 that the model worked out in its head, so they really stand in no source, and one wrong warning in version-01.
 - Known weakness: 12 of 32 wrong numbers pass. In 6 of them the test only damaged the year of a calculated answer. The others are real misses, for example a limit of R$ 95 instead of R$ 130 from the same page. "Confirmed" is a help for the reader and not a proof. The wrong copies are made by code, so real mistakes may look different.
 - What would change our mind: more wrong warnings than caught mistakes in real use.
+
+**2026-12-23, U5: a planner instead of the router**
+- Problem: the router picks one agent, so a question that needs reading and calculating fails.
+- Options: let the model call tools in a free loop; a plan made once, then carried out.
+- Choice and why: one typed plan with at most 5 steps. It replaces the router call, so a simple question costs no extra call, and the number of calls has a limit. A later step gets the passages that earlier steps cited, never their text, so every number is still checked against a document. The parts are put together by code, without another model call. If one part has no proof, the others are answered and the gap is named.
+- Before (`2026-12-23-9e7b2f5-u5-before.json`): 0 of 3 multi-part questions.
+- Rule, written before the measurement: keep it if at least 2 of the 3 multi-part questions become right and none of the other smoke questions turns wrong.
