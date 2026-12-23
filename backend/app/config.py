@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     rrf_k: int = 60
 
     # Apache 2.0, 91 MB, reads at most 512 tokens of question and passage together
-    rerank: bool = True
+    rerank: bool = False
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L6-v2"
     rerank_revision: str = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
     rerank_depth: int = 10  # candidates it reads; 20 took longer than one second, see DECISIONS.md
