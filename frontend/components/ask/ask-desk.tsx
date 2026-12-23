@@ -5,7 +5,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { Archive, type ArchiveHandle } from "@/components/archive/archive";
 import type { Region } from "@/lib/archive/layout";
 import { findsOf, useMarks } from "@/lib/archive/use-marks";
-import { describe, graphState } from "@/lib/graph";
+import { describe, graphState, planOf } from "@/lib/graph";
 import { totalSeconds, withoutQueue } from "@/lib/timing";
 import type { Example, Turn } from "@/lib/types";
 import { useRun } from "@/lib/use-run";
@@ -14,6 +14,7 @@ import { AgentGraph } from "./agent-graph";
 import { AnswerSheet } from "./answer-sheet";
 import { Evidence } from "./evidence";
 import { MessageBox } from "./message-box";
+import { PlanList } from "./plan-list";
 import { Strips } from "./strips";
 import { Wires } from "./wires";
 
@@ -38,6 +39,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
   const events = active?.events;
   const outcome = run?.answer?.outcome ?? null;
   const graph = useMemo(() => graphState(events ?? [], outcome), [events, outcome]);
+  const plan = useMemo(() => planOf(events ?? []), [events]);
   const passages = useMemo(() => passagesIn(events), [events]);
   const claims = run?.answer?.claims ?? [];
   const selected = claims.length === 0 ? null : chosen === "first" ? 0 : chosen;
@@ -82,6 +84,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
     <div className="mx-auto max-w-[1320px] px-4 pt-6 pb-20 sm:px-[3vw] min-[87.5rem]:px-0">
       <section aria-label="What the system is doing" className="night bg-night text-paper rounded-card p-4 sm:p-6">
         <AgentGraph state={graph} />
+        {plan.steps.length > 1 && <PlanList key={active?.question} steps={plan.steps} current={plan.current} proven={plan.proven} done={!!run} />}
         <div className="mt-4 flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2">
           <p role="status" className="min-w-0 flex-1 basis-72 text-lg">{status}</p>
           {example && (

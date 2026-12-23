@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { graphState, walked } from "./graph.ts";
+import { graphState, planOf, walked } from "./graph.ts";
 import type { StepEvent, StepName } from "./types.ts";
 
 const both = (...names: StepName[]): StepEvent[] =>
@@ -14,7 +14,7 @@ test("nothing is lit before the first event", () => {
 
 test("the running step is active and finished steps are done", () => {
   const { nodes } = graphState([...both("rewrite", "route"), { kind: "start", name: "search", detail: {} }], null);
-  assert.equal(nodes.route, "done");
+  assert.equal(nodes.plan, "done");
   assert.equal(nodes.search, "active");
   assert.equal(nodes.write_code, "waiting");
 });
@@ -37,5 +37,19 @@ test("the claim check is part of the path, and older runs without it still work"
 
 test("an out-of-scope question goes from the router to the refusal", () => {
   const { path } = graphState(both("rewrite", "route"), "not_enough_evidence");
-  assert.ok(walked(path, ["route", "refused"]));
+  assert.ok(walked(path, ["plan", "refused"]));
+});
+
+test("a question with two parts goes back to the search, and that is no retry", () => {
+  const steps = [{ agent: "code", question: "a" }, { agent: "code", question: "b" }];
+  const made: StepEvent = { kind: "end", name: "plan", detail: { steps } };
+  const part = both("search", "write_code", "run_code", "write_answer");
+  const events = [made, ...part, ...part];
+  const { path, retries } = graphState(events, "answered");
+  assert.ok(walked(path, ["write_answer", "search"]));
+  assert.equal(retries, 0);
+  assert.deepEqual(planOf([made]), { steps, current: 0, proven: [] });
+  const answered: StepEvent = { kind: "end", name: "write_answer", detail: { outcome: "answered" } };
+  assert.deepEqual(planOf([made, ...both("search"), answered, ...both("search", "write_code")]).proven, [true, false]);
+  assert.equal(planOf(events).current, 1);
 });

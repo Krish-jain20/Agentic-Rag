@@ -1,7 +1,7 @@
 # Progress
 
 **Part:** UPGRADES
-**Current step:** U4 done. Next: U5, planner
+**Current step:** U5 done. Next: try U3 once more now that the planner asks one thing at a time, then U6
 **Status:** BASE is complete and measured. The owner has seen it and chosen the look, so the upgrades have started
 
 ## Results by version
@@ -12,7 +12,7 @@
 | U1, hybrid search | v1_40, 28 questions with a source page | 0.9107 (25/28 with every page found) | 0.7893 | Not measured yet | Not measured yet | search only: 82.4 ms | `evals/results/2026-12-23-a994118-u1-hybrid-retrieval.json` |
 | U2, + reranking | v1_40, 28 questions with a source page | 0.9464 (26/28 with every page found) | 0.8690 | Not measured yet | Not measured yet | search only: 705.0 ms | `evals/results/2026-12-23-576baeb-u2-rerank10-retrieval.json` |
 
-**LLM calls used today (2026-12-23):** 234 of 400
+**LLM calls used today (2026-12-23):** 332 of 400
 
 ## Known problems
 - Git tags `b0`, `b0b`, `b1`, `b2` exist only in the build workspace: pushing a tag was refused. The commits are named B0, B0b, B1, B2.
@@ -40,3 +40,4 @@
 - **U3** (2026-12-23): one more search when the passages prove nothing. Built, tested, measured on 8 questions: 0 rescued, 10 more model calls. Removed, see `docs/DECISIONS.md`.
 - **U4** (2026-12-23): claim check with a local NLI model, connected and shown next to every claim. Wrong pages caught 29/29, wrong numbers 20/32, one wrong warning on 37 saved claims, 281.9 ms for one claim (`2026-12-23-0d81762-u4-fast-claims.json`). The first version broke the rule and was corrected, see `docs/DECISIONS.md`.
 - Seen while testing U4: multi-03 was right in the base run and is refused now, although all its passages are still found. The model overlooks the 11% in the third passage. It is measured again in U5 with the other multi-part questions. Every passage that proved a base answer is still among the first five after U1 and U2.
+- **U5** (2026-12-23): planner instead of the router. Multi-part questions: 2/3 right, before 0/3 (`2026-12-23-357bc63-u5-second.json` and `2026-12-23-9e7b2f5-u5-before.json`). The 9 other smoke questions stay right. calc-01 is split into two parts although one is enough, which costs two more calls and nothing else.

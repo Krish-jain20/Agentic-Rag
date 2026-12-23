@@ -68,6 +68,12 @@ export function AnswerSheet(props: { run: Run; selected: number | null; onSelect
           </li>
         ))}
       </ul>
+      {answer.reason && (
+        <p className="border-paper-edge mt-2 border-t px-4 py-3 text-lg">
+          <strong className="text-weak block text-[15px] font-semibold">One part has no proof</strong>
+          {answer.reason}
+        </p>
+      )}
       {answer.calculation && (
         <>
           <Numbers calculation={answer.calculation} />

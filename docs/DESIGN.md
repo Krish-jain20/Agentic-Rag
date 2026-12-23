@@ -26,7 +26,7 @@ Corners: 16 px cards, 10 px controls, round navigation. Two soft shadows, near a
 | Where | What moves | How |
 |---|---|---|
 | `/` | The drawer fills, a real run starts, then scrolling moves every passage from scene to scene. A blade moves down over the pages and opens each one where its passages are cut. By night for the search | One canvas. Scroll sets the target, each piece follows with its own small delay. The blade moves with time |
-| `/ask` | A sheet of paper runs along the real agent path. Found pages rise in the drawer and land as a pile of named strips. When the answer arrives, the strips travel across and open into the real pages. The marker is pulled over the printed line, then a line joins claim and proof. In a calculation, each number flies from its printed place into the answer | Anime.js for path and lines, Motion for strips, pages and numbers |
+| `/ask` | A sheet of paper runs along the real agent path. A question with several parts first shows its plan, and the marker moves from part to part. Found pages rise in the drawer and land as a pile of named strips. When the answer arrives, the strips travel across and open into the real pages. The marker is pulled over the printed line, then a line joins claim and proof. In a calculation, each number flies from its printed place into the answer | Anime.js for path and lines, Motion for strips, pages and numbers |
 | `/proof` | One segment per question fills. Tiles turn when the version changes and travel when the order changes | Motion |
 | Drawer | Pages near the pointer rise like cards under a finger, with the file name | Canvas |
 

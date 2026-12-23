@@ -1,13 +1,13 @@
-import type { StepEvent, StepName } from "./types.ts";
+import type { PlanStep, StepEvent, StepName } from "./types.ts";
 
-export type NodeId = "question" | StepName | "refused";
+export type NodeId = "question" | Exclude<StepName, "route"> | "refused";
 export type NodeState = "waiting" | "active" | "done" | "skipped";
 export type Edge = readonly [NodeId, NodeId];
 
 export const NODES: Record<NodeId, string> = {
   question: "Question",
   rewrite: "Rewrite",
-  route: "Router",
+  plan: "Planner",
   search: "Search",
   write_code: "Write code",
   run_code: "Sandbox",
@@ -18,14 +18,16 @@ export const NODES: Record<NodeId, string> = {
 
 export const EDGES: Edge[] = [
   ["question", "rewrite"],
-  ["rewrite", "route"],
-  ["route", "search"],
+  ["rewrite", "plan"],
+  ["plan", "search"],
   ["search", "write_answer"],
   ["search", "write_code"],
   ["write_code", "run_code"],
   ["run_code", "write_answer"],
   ["write_answer", "check_claims"],
-  ["route", "refused"],
+  ["plan", "refused"],
+  ["write_answer", "search"],
+  ["write_code", "search"],
   ["write_code", "refused"],
   ["write_answer", "refused"],
 ];
@@ -41,8 +43,9 @@ export function graphState(events: StepEvent[], outcome: "answered" | "not_enoug
     path.push("question");
   }
   for (const event of events) {
-    nodes[event.name] = event.kind === "start" ? "active" : "done";
-    if (event.kind === "start" && path.at(-1) !== event.name) path.push(event.name);
+    const node = event.name === "route" ? "plan" : event.name; // the planner took the place of the router
+    nodes[node] = event.kind === "start" ? "active" : "done";
+    if (event.kind === "start" && path.at(-1) !== node) path.push(node);
   }
   if (outcome === "not_enough_evidence") {
     nodes.refused = "done";
@@ -51,7 +54,21 @@ export function graphState(events: StepEvent[], outcome: "answered" | "not_enoug
   if (outcome) {
     for (const id of Object.keys(nodes) as NodeId[]) if (nodes[id] === "waiting") nodes[id] = "skipped";
   }
-  return { nodes, path, retries: Math.max(0, path.filter((id) => id === "run_code").length - 1) };
+  return { nodes, path, retries: path.filter((id, i) => id === "run_code" && path[i - 2] === "run_code").length };
+}
+
+/** The parts of a question and the one that is being worked on. Every part starts with a search. */
+export function planOf(events: StepEvent[]): { steps: PlanStep[]; current: number; proven: boolean[] } {
+  const made = events.find((e) => e.name === "plan" && e.kind === "end");
+  const searches = events.filter((e) => e.name === "search" && e.kind === "start").length;
+  // A part ends with its answer, or earlier when the program lacks a value
+  const proven: boolean[] = [];
+  let part = -1;
+  for (const { name, kind, detail } of events) {
+    if (name === "search" && kind === "start") proven[++part] = false;
+    if (name === "write_answer" && kind === "end") proven[part] = detail.outcome === "answered";
+  }
+  return { steps: (made?.detail.steps as PlanStep[] | undefined) ?? [], current: Math.max(0, searches - 1), proven };
 }
 
 export function walked(path: NodeId[], [from, to]: Edge): boolean {
@@ -66,6 +83,7 @@ export function describe(event: StepEvent | undefined): string {
     return {
       rewrite: "Checking if the question depends on the conversation",
       route: "Choosing who should answer",
+      plan: "Planning who should answer",
       search: "Searching the documents",
       write_code: "Writing a small program",
       run_code: "Running the program in the sealed sandbox",
@@ -77,6 +95,12 @@ export function describe(event: StepEvent | undefined): string {
   if (name === "route") {
     if (detail.route === "out_of_scope") return "This is not about company documents";
     return detail.route === "code" ? "This needs a calculation" : "The answer should be in a document";
+  }
+  if (name === "plan") {
+    const steps = detail.steps as PlanStep[];
+    if (!steps.length) return "This is not about company documents";
+    if (steps.length > 1) return `Split into ${steps.length} parts`;
+    return steps[0]!.agent === "code" ? "This needs a calculation" : "The answer should be in a document";
   }
   if (name === "search") return `Found ${(detail.passages as unknown[]).length} passages`;
   if (name === "run_code") return detail.status === "ok" ? "The program finished" : "The program failed, trying again";

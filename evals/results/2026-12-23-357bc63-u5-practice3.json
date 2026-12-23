@@ -1,0 +1,376 @@
+{
+  "version": "u5-practice3",
+  "created": "2026-12-23T13:13:36+00:00",
+  "git_sha": "357bc63",
+  "kind": "answers",
+  "dataset": "practice_multi",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunk_tokens": 400,
+    "chunk_overlap": 50,
+    "llm_model": "gemini/gemini-3.5-flash-lite",
+    "llm_cache": true,
+    "top_k": 5,
+    "search": "hybrid",
+    "rerank": true
+  },
+  "metrics": {
+    "correct_by_code": "1/1",
+    "correct_by_hand": "Not graded yet",
+    "faithful_by_hand": "Not graded yet",
+    "correct_refusals": "0/0",
+    "wrong_refusals": "0/1",
+    "routing": "0/0",
+    "errors": 0,
+    "latency_ms_p50": null,
+    "latency_ms_p95": null,
+    "llm_calls_total": 4,
+    "llm_calls_per_question": 4.0,
+    "tokens_per_question": 7691,
+    "by_type": {
+      "practice": "1/1"
+    }
+  },
+  "questions": [
+    {
+      "id": "practice-01",
+      "type": "practice",
+      "question": "How does the glossary define the refund rate, and what was it for textiles in March 2025?",
+      "history": [],
+      "expected_answer": "Refunded value divided by GMV of the same month. For textiles in March 2025: 4.32% (29,027 / 671,283).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "code+retrieval",
+      "route_ok": null,
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 6214.5,
+      "llm_calls": 4,
+      "tokens": 7691,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How does the glossary define the refund rate, and what was it for textiles in March 2025?",
+        "full_question": "How does the glossary define the refund rate, and what was it for textiles in March 2025?",
+        "route": "code+retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 6.2,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "plan",
+            "started_ms": 6.9,
+            "duration_ms": 1.2,
+            "detail": {
+              "steps": [
+                {
+                  "agent": "retrieval",
+                  "question": "How does the glossary define the refund rate?"
+                },
+                {
+                  "agent": "code",
+                  "question": "What was the refund rate for textiles in March 2025?"
+                }
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 9.3,
+            "duration_ms": 575.6,
+            "detail": {
+              "query": "How does the glossary define the refund rate?",
+              "passages": [
+                {
+                  "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+                  "file": "GLO-001_company-glossary.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCompany Glossary GLO-001\nHow to use this glossary\nDocument ID: GLO-001. Last review: May 2025. Owner: Data Team. Use these meanings in reports,\ndashboards and messages. If a team needs another meaning, it must give the measure another\nname.\nMoney terms\n GMV: the total value of items ordered, before discounts, refunds and cancellations. Shipping is not\nincluded.\n Net revenue: commission plus seller fees plus sales of our own items, after refunds.\n AOV: average order value, which is GMV divided by the number of orders.\n Refund rate: refunded value divided by GMV of the same month.\n Take rate: net revenue divided by GMV.\nCustomer terms\n Active customer: a customer with at least one order in the last 12 months.\n Repeat customer: a customer with two or more delivered orders in the last 180 days.\n NPS: share of promoters minus share of detractors, from the survey sent 10 days after delivery.",
+                  "score": 1.9137701988220215
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.7967543601989746
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.5322095155715942
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.3682158589363098
+                },
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.3261784017086029
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 585.1,
+            "duration_ms": 1.3,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 587.6,
+            "duration_ms": 493.9,
+            "detail": {
+              "query": "What was the refund rate for textiles in March 2025?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 5.790853500366211
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 3.4471518993377686
+                },
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 3.4377551078796387
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 3.297822952270508
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 2.243229389190674
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 1081.5,
+            "duration_ms": 4055.3,
+            "detail": {
+              "enough_evidence": true
+            }
+          },
+          {
+            "name": "run_code",
+            "started_ms": 5136.8,
+            "duration_ms": 38.8,
+            "detail": {
+              "attempt": 1,
+              "code": "gmv_textiles_march = 671283\nrefunded_textiles_march = 29027\n\nrefund_rate = (refunded_textiles_march / gmv_textiles_march) * 100\nprint(f\"refund_rate_textiles_march = {refund_rate:.2f}%\")\n",
+              "status": "ok",
+              "stdout": "refund_rate_textiles_march = 4.32%\n",
+              "stderr": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 5175.7,
+            "duration_ms": 783.7,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "check_claims",
+            "started_ms": 5962.5,
+            "duration_ms": 252.0,
+            "detail": {
+              "verdicts": [
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": 0.9894
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                }
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "plan",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 525,
+            "output_tokens": 78,
+            "latency_ms": 6631.3,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1962,
+            "output_tokens": 67,
+            "latency_ms": 4070.7,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2436,
+            "output_tokens": 164,
+            "latency_ms": 4052.6,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2391,
+            "output_tokens": 68,
+            "latency_ms": 781.8,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+            "file": "GLO-001_company-glossary.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCompany Glossary GLO-001\nHow to use this glossary\nDocument ID: GLO-001. Last review: May 2025. Owner: Data Team. Use these meanings in reports,\ndashboards and messages. If a team needs another meaning, it must give the measure another\nname.\nMoney terms\n GMV: the total value of items ordered, before discounts, refunds and cancellations. Shipping is not\nincluded.\n Net revenue: commission plus seller fees plus sales of our own items, after refunds.\n AOV: average order value, which is GMV divided by the number of orders.\n Refund rate: refunded value divided by GMV of the same month.\n Take rate: net revenue divided by GMV.\nCustomer terms\n Active customer: a customer with at least one order in the last 12 months.\n Repeat customer: a customer with two or more delivered orders in the last 180 days.\n NPS: share of promoters minus share of detractors, from the survey sent 10 days after delivery.",
+            "score": 1.9137701988220215
+          },
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.7967543601989746
+          },
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.5322095155715942
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.3682158589363098
+          },
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.3261784017086029
+          },
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 3.4471518993377686
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The refund rate is defined as the refunded value divided by the GMV of the same month.",
+              "citations": [
+                {
+                  "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+                  "file": "GLO-001_company-glossary.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The refund rate for textiles in March 2025 was 4.32%.",
+              "citations": [
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            }
+          ],
+          "reason": "",
+          "calculation": {
+            "code": "gmv_textiles_march = 671283\nrefunded_textiles_march = 29027\n\nrefund_rate = (refunded_textiles_march / gmv_textiles_march) * 100\nprint(f\"refund_rate_textiles_march = {refund_rate:.2f}%\")\n",
+            "output": "refund_rate_textiles_march = 4.32%",
+            "attempts": 1,
+            "inputs": [
+              {
+                "name": "gmv_textiles_march",
+                "value": 671283.0,
+                "file": "REV-2025-03_monthly-review-march.pdf",
+                "page": 1
+              },
+              {
+                "name": "refunded_textiles_march",
+                "value": 29027.0,
+                "file": "REV-2025-03_monthly-review-march.pdf",
+                "page": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
