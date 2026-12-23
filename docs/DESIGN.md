@@ -25,13 +25,15 @@ Corners: 16 px cards, 10 px controls, round navigation. Two soft shadows, near a
 ## Motion
 | Where | What moves | How |
 |---|---|---|
-| `/` | The drawer fills, a real run starts, then scrolling moves every passage from scene to scene. By night for the search | One canvas. Scroll sets the target, each piece follows with its own small delay |
-| `/ask` | A sheet of paper runs along the real agent path. Found pages rise in the drawer, fly out and land. The marker is pulled over the printed line, then a line joins claim and proof | Anime.js for path and lines, Motion for pages |
+| `/` | The drawer fills, a real run starts, then scrolling moves every passage from scene to scene. A blade moves down over the pages and opens each one where its passages are cut. By night for the search | One canvas. Scroll sets the target, each piece follows with its own small delay. The blade moves with time |
+| `/ask` | A sheet of paper runs along the real agent path. Found pages rise in the drawer and land as a pile of named strips. When the answer arrives, the strips travel across and open into the real pages. The marker is pulled over the printed line, then a line joins claim and proof. In a calculation, each number flies from its printed place into the answer | Anime.js for path and lines, Motion for strips, pages and numbers |
 | `/proof` | One segment per question fills. Tiles turn when the version changes and travel when the order changes | Motion |
 | Drawer | Pages near the pointer rise like cards under a finger, with the file name | Canvas |
 
 - Feedback 150 ms, state changes about 300 ms, a flying page 850 ms. Curve `cubic-bezier(.22,.9,.24,1)`; springs without bounce.
 - Things travel and keep their identity. They do not fade in on scroll.
+- The strips and the blade come from the first design, whose movement the owner liked. The flying numbers are new.
+- A number flies only when it is printed exactly once on its page. If it stands there twice, it simply appears.
 - Nothing loops, except the ring on the step that is running now.
 - Reduced motion: every scene jumps to its finished state. The first run does not start by itself.
 

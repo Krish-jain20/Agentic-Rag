@@ -2,7 +2,7 @@
 
 import { type RefObject, useEffect, useImperativeHandle, useRef } from "react";
 import {
-  between, type Camera, cut, drawer, type Finds, foundRow, type Layout, map, PAGES, type Pose, proof,
+  between, type Camera, cut, cutAt, drawer, type Finds, foundRow, type Layout, map, PAGES, type Pose, proof,
   questionOnMap, ranked, type Region, rowOf, STRIPS, TALL, tiles, TILES,
 } from "@/lib/archive/layout";
 import { type Box, pageAsset } from "@/lib/archive/marks";
@@ -76,6 +76,8 @@ export function Archive(props: ArchiveProps) {
     const pointer = { x: 0, y: 0, inside: false, dx: 0, dy: 0 };
     let [width, height, frame, last, scene, visible, touched] = [0, 0, 0, 0, latest.current.scene.current, true, -1];
     let hovered = -1;
+    let blade = 0; // 0 before the cut, 1 when every page is cut. Moves with time, not with the scroll
+    const bladeAt = (r: Region) => r.y - r.h / 2 + r.h * (blade * 1.12 - 0.08);
     let layouts: { key: string; list: (() => Layout)[]; made: (Layout | undefined)[] } = { key: "", list: [], made: [] };
     const born = performance.now();
 
@@ -87,7 +89,7 @@ export function Archive(props: ArchiveProps) {
         const r = region(width, height);
         layouts = {
           key,
-          list: [() => drawer(r, live), () => cut(r), () => map(r, full), () => ranked(r, full), () => proof(r, full), () => tiles(r)],
+          list: [() => drawer(r, live), () => cut(r), () => map(r, full), () => ranked(r, full), () => proof(r, full), () => tiles(r), () => cut(r, true)],
           made: [],
         };
       }
@@ -203,8 +205,13 @@ export function Archive(props: ArchiveProps) {
       scene = calm ? Math.round(wanted) : scene + (wanted - scene) * (1 - Math.exp(-step * 9));
       if (Math.abs(wanted - scene) < 0.0005) scene = wanted;
       const from = Math.min(4, Math.max(0, Math.floor(scene)));
-      const target = between(layoutAt(from), layoutAt(from + 1), scene - from);
       const r = latest.current.region(width, height);
+      if (calm || scene > 1.25) blade = 1;
+      else if (scene < 0.6) blade = 0;
+      else if (scene > 0.97) blade = Math.min(1, blade + step / 1.7);
+      const cutting = blade > 0 && blade < 1;
+      const at = (index: number) => (index === 1 && blade < 1 ? cutAt(layoutAt(6), layoutAt(1), bladeAt(r)) : layoutAt(index));
+      const target = between(at(from), at(from + 1), scene - from);
       const { night } = latest.current;
       if (night) document.documentElement.style.setProperty("--night", `${Math.round(night(scene) * 100)}%`);
       const inDrawer = Math.max(0, 1 - scene * 3);
@@ -216,7 +223,7 @@ export function Archive(props: ArchiveProps) {
       camera.yaw += (aim.yaw - camera.yaw) * follow;
       camera.pitch += (aim.pitch - camera.pitch) * follow;
 
-      let moving = Math.abs(aim.yaw - camera.yaw) + Math.abs(aim.pitch - camera.pitch) > 0.0004 || scene !== wanted;
+      let moving = Math.abs(aim.yaw - camera.yaw) + Math.abs(aim.pitch - camera.pitch) > 0.0004 || scene !== wanted || cutting;
       const entering = !calm && time - born < 1900;
       target.poses.forEach((goal, i) => {
         const s = STRIPS[i]!;
@@ -298,6 +305,29 @@ export function Archive(props: ArchiveProps) {
           g.fill();
           g.fillStyle = PAPER;
           g.fillText(text, x + 12, y + 17);
+        }
+      }
+      if (blade > 0 && blade < 1) {
+        const y = bladeAt(r);
+        const [left, right] = [r.x - r.w / 2 - 14, r.x + r.w / 2 + 14];
+        g.globalAlpha = 1;
+        g.lineCap = "round";
+        for (const [color, thick] of [[INK, 5.5], [MARK, 3]] as const) {
+          g.strokeStyle = color;
+          g.lineWidth = thick;
+          g.beginPath();
+          g.moveTo(left, y);
+          g.lineTo(right, y);
+          g.stroke();
+        }
+        g.lineWidth = 2;
+        g.strokeStyle = INK;
+        g.fillStyle = MARK;
+        for (const x of [left, right]) {
+          g.beginPath();
+          g.arc(x, y, 6, 0, 7);
+          g.fill();
+          g.stroke();
         }
       }
       // The question lands on the map, and its rings reach the five passages

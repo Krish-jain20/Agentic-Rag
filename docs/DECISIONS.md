@@ -85,3 +85,7 @@ Record choices and things that did not work. This is interview material.
 - Problem: the owner wanted more colour sets to choose from than the four above.
 - Options shown on the real pages: twelve sets, among them teal and coral, cherry and gold, denim and lemon.
 - Choice and why: black, white and yellow. Yellow on white paper is what a real highlighter looks like, so the marked line is seen first.
+
+**2026-12-23, Movements of both designs together**
+- Problem: the owner liked the movement of the first design as well as the new one.
+- Choice and why: the pile of named strips and the blade came back, because each shows a real step (what the search found, where a page is cut). The green look and the wide typeface did not.

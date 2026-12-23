@@ -32,4 +32,4 @@
   - multi-01 and multi-02: they need reading and calculating together (U5)
 - Seen while testing: "How many days do customers have to return furniture?" is refused, because the search does not bring page 1 of the returns policy. This question is not in the test set and nothing was tuned for it.
 - unslop has not been run: its GitHub repository could not be reached from the build workspace.
-- **New design** (2026-12-23): home page, `/ask` and `/proof` rebuilt around the real document pages, see `docs/DESIGN.md`. Colours black, white and yellow and the typeface Google Sans Flex, chosen by the owner. No score, prompt or question changed.
+- **New design** (2026-12-23): home page, `/ask` and `/proof` rebuilt around the real document pages, see `docs/DESIGN.md`. Colours black, white and yellow and the typeface Google Sans Flex, chosen by the owner. The strips and the blade of the first design were added again at their request. No score, prompt or question changed.

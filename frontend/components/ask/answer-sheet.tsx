@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { shortName } from "@/lib/evidence";
 import type { Calculation, Claim, Run } from "@/lib/types";
+import { Numbers } from "./numbers";
 
 const GLIDE = [0.22, 0.9, 0.24, 1] as const;
 
@@ -67,7 +68,12 @@ export function AnswerSheet(props: { run: Run; selected: number | null; onSelect
           </li>
         ))}
       </ul>
-      {answer.calculation && <CalculationBlock calculation={answer.calculation} />}
+      {answer.calculation && (
+        <>
+          <Numbers calculation={answer.calculation} />
+          <CalculationBlock calculation={answer.calculation} />
+        </>
+      )}
     </motion.section>
   );
 }

@@ -46,10 +46,13 @@ export function supports(unit: string, claim: string): boolean {
   return have.filter((w) => wanted.has(w)).length >= have.length / 2;
 }
 
+/** Every number printed in a text, with the place of its first digit. */
+export const numbersIn = (text: string) =>
+  [...text.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => ({ value: Number(m[0].replaceAll(",", "")), at: m.index }));
+
 /** Units that hold one of the values a calculation used. These are exact, not a guess. */
 export function unitsWithValues(units: string[], values: number[]): number[] {
-  const holds = (unit: string, value: number) =>
-    (unit.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).some((n) => Number(n.replaceAll(",", "")) === value);
+  const holds = (unit: string, value: number) => numbersIn(unit).some((n) => n.value === value);
   // The same small number can stand in many rows, so each value marks only its best row
   return [...new Set(values.flatMap((value) => {
     const rows = units.flatMap((unit, i) => (holds(unit, value) ? [i] : []));

@@ -81,7 +81,8 @@ export function drawer(r: Region, { found, used }: Finds): Layout {
   };
 }
 
-export function cut(r: Region): Layout {
+/** The pages side by side. `whole` shows them before the cut. */
+export function cut(r: Region, whole = false): Layout {
   const columns = r.w > r.h * 1.1 ? 14 : 11;
   const rows = Math.ceil(PAGES.length / columns);
   const step = Math.min(r.w / columns, r.h / rows / 1.52);
@@ -92,10 +93,23 @@ export function cut(r: Region): Layout {
       const width = step * 0.8;
       return pose({
         x: r.x + (column - (columns - 1) / 2) * step,
-        y: r.y + (row - (rows - 1) / 2) * step * 1.52 + offset(s, width, step * 0.17),
-        roll: s.of > 1 ? (s.nth ? 0.05 : -0.05) : 0,
+        y: r.y + (row - (rows - 1) / 2) * step * 1.52 + offset(s, width, whole ? 0 : step * 0.17),
+        roll: s.of > 1 && !whole ? (s.nth ? 0.05 : -0.05) : 0,
         width,
       });
+    }),
+  };
+}
+
+/** The blade moves down once. A page opens when the blade has passed its last cut. */
+export function cutAt(whole: Layout, open: Layout, blade: number): Layout {
+  return {
+    camera: whole.camera,
+    poses: whole.poses.map((p, i) => {
+      const s = STRIPS[i]!;
+      const last = STRIPS[i + s.of - 1 - s.nth]!;
+      const middle = p.y - offset(s, p.width);
+      return blade > middle + (last.top - 0.5) * p.width * TALL ? open.poses[i]! : p;
     }),
   };
 }

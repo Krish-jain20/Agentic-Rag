@@ -14,6 +14,7 @@ import { AgentGraph } from "./agent-graph";
 import { AnswerSheet } from "./answer-sheet";
 import { Evidence } from "./evidence";
 import { MessageBox } from "./message-box";
+import { Strips } from "./strips";
 import { Wires } from "./wires";
 
 const region = (w: number, h: number): Region => ({ x: w * 0.5, y: h * 0.55, w: w * 0.85, h: h * 0.84 });
@@ -29,6 +30,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
   const area = useRef<HTMLDivElement>(null);
   const scene = useRef(0);
   const archive = useRef<ArchiveHandle>(null);
+  const places = useRef(new Map<string, DOMRect>());
   const onMoved = useCallback(() => setMoved((n) => n + 1), []);
 
   const active = desk.phase === "idle" ? null : desk;
@@ -97,7 +99,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
       </section>
 
       <div ref={area} className="relative mt-8 grid items-start gap-x-20 gap-y-8 lg:grid-cols-[5fr_6fr]">
-        <div>
+        <div data-column className="relative min-w-0">
           {active && active.history.length > 0 && (
             <ol className="border-ink-soft/40 mb-5 border-l-2 pl-4 text-[15px]" aria-label="Earlier in this conversation">
               {active.history.map((turn, i) => (
@@ -108,6 +110,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
           <h1 className={active ? "mb-6 text-[clamp(1.7rem,2.9vw,2.6rem)]" : "mb-7 text-[clamp(2.4rem,4.6vw,4.2rem)]"}>
             {active ? keepCodesWhole(active.question) : "What do you need to know?"}
           </h1>
+          {active?.phase === "running" && passages.length > 0 && <Strips passages={passages} archive={archive} places={places} />}
           {run && <AnswerSheet key={`${active?.source} ${run.question}`} run={run} selected={selected} onSelect={setChosen} />}
           {active?.problem && (
             <section role="alert" className="card p-6">
@@ -133,7 +136,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
           <AnimatePresence>
             {run && (
               <motion.div key={`${active?.source} ${run.question}`} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className={`relative ${answered ? "" : "pt-[380px] sm:pt-[560px]"}`}>
-                <Evidence passages={passages} claims={claims} marks={marks} near={near} selected={selected} archive={archive} onMoved={onMoved} />
+                <Evidence passages={passages} claims={claims} marks={marks} near={near} selected={selected} archive={archive} places={places} onMoved={onMoved} />
               </motion.div>
             )}
           </AnimatePresence>

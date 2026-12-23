@@ -1,5 +1,5 @@
 /** Finds the printed lines of a page that hold the proof, so the marker lies on the real text. */
-import { closestUnit, supports, toUnits, unitsWithValues } from "../evidence.ts";
+import { closestUnit, numbersIn, supports, toUnits, unitsWithValues } from "../evidence.ts";
 import type { Answer, Passage } from "../types.ts";
 
 export type Line = [left: number, top: number, right: number, bottom: number, text: string];
@@ -30,6 +30,14 @@ export function linesOf(unit: string, lines: Line[]): Box[] {
     const end = overlap(wanted, line);
     return end >= 8 ? box(0, end) : [];
   });
+}
+
+/** The printed place of a number on its page. Null when it stands there twice, because then we cannot know which one was read. */
+export function spotOf(value: number, lines: Line[]): { x: number; y: number } | null {
+  const spots = lines.flatMap(([left, top, right, , text]) =>
+    numbersIn(text).filter((n) => n.value === value).map((n) => ({ x: left + (right - left) * (n.at / text.length), y: top })),
+  );
+  return spots.length === 1 ? spots[0]! : null;
 }
 
 /** The sentences or table rows of one passage behind a claim. All claims when none is named. */
