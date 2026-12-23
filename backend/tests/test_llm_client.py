@@ -6,10 +6,17 @@ from typing import Any
 
 import litellm
 import pytest
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr
 
 from app.config import Settings
-from app.llm.client import DailyLimitReached, LiteLLMClient, LLMCall, LLMError, load_prompt
+from app.llm.client import (
+    DailyLimitReached,
+    LiteLLMClient,
+    LLMCall,
+    LLMError,
+    ProviderUnavailable,
+    load_prompt,
+)
 
 
 class City(BaseModel):
@@ -41,7 +48,8 @@ def busy(text: str = "slow down") -> Exception:
 
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
-    return Settings(_env_file=None, cache_dir=str(tmp_path), llm_requests_per_day=3)  # type: ignore[call-arg]
+    base = Settings(_env_file=None, cache_dir=str(tmp_path), llm_requests_per_day=3)  # type: ignore[call-arg]
+    return base.model_copy(update={"gemini_api_key": SecretStr("k")})
 
 
 def install(monkeypatch: pytest.MonkeyPatch, *results: str | Exception) -> FakeProvider:
@@ -120,3 +128,24 @@ def test_key_follows_the_provider_and_stays_hidden() -> None:
 def test_document_text_cannot_fill_a_prompt_field() -> None:
     prompt = load_prompt("answer", question="the real question", passages="{{question}}")
     assert prompt.count("the real question") == 1
+
+
+async def test_missing_key_fails_at_once_and_uses_no_budget(
+    monkeypatch: pytest.MonkeyPatch, settings: Settings
+) -> None:
+    provider = install(monkeypatch)
+    client = LiteLLMClient(settings.model_copy(update={"gemini_api_key": None}))
+    with pytest.raises(ProviderUnavailable, match="No API key"):
+        await client.complete("s", "p", City, [])
+    assert provider.requests == []
+    assert client._counter.today() == 0
+
+
+async def test_refused_request_is_not_retried(
+    monkeypatch: pytest.MonkeyPatch, settings: Settings
+) -> None:
+    wrong_key = litellm.exceptions.AuthenticationError("no", llm_provider="gemini", model="m")
+    provider = install(monkeypatch, wrong_key)
+    with pytest.raises(ProviderUnavailable, match="AuthenticationError"):
+        await LiteLLMClient(settings).complete("s", "p", City, [])
+    assert len(provider.requests) == 1

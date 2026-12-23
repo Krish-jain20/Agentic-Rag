@@ -18,7 +18,7 @@ from qdrant_client import AsyncQdrantClient
 from app.agents.models import Answer, Run
 from app.agents.system import KnowledgeSystem, build_system
 from app.config import Settings, get_settings
-from app.llm.client import DailyLimitReached, LLMError
+from app.llm.client import LLMError, ProviderUnavailable
 from evals.runners import results
 from evals.runners.dataset import SMOKE_IDS, Case, Source, load, without_sql
 from evals.runners.grading import grade
@@ -29,7 +29,7 @@ async def ask_case(system: KnowledgeSystem, case: Case) -> dict[str, Any]:
     error = None
     try:
         run = await system.ask(case.question)
-    except DailyLimitReached:
+    except ProviderUnavailable:  # not the system's mistake: stop instead of grading it
         raise
     except LLMError as problem:  # a failed answer is a result too, not a reason to skip
         error, run = str(problem), Run(question=case.question)
@@ -135,8 +135,8 @@ def main() -> None:
         progress = Path(settings.cache_dir) / "eval" / f"{results.git_sha()}-{args.version}.jsonl"
     try:
         rows = asyncio.run(run_cases(settings, cases, progress))
-    except DailyLimitReached as limit:
-        raise SystemExit(f"Stopped: {limit}. Run the same command after the reset") from limit
+    except ProviderUnavailable as problem:
+        raise SystemExit(f"Stopped: {problem}. Run the same command again later") from problem
     metrics = summarise(rows)
     for key, value in metrics.items():
         print(f"{key}: {value}")

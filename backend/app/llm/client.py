@@ -15,9 +15,12 @@ from pathlib import Path
 from typing import Any, Protocol
 
 import litellm
+import openai  # LiteLLM's errors are subclasses of these
 from pydantic import BaseModel, ValidationError
 
 from app.config import Settings
+
+litellm.suppress_debug_info = True  # its hints hide our own error message
 
 PROMPTS = Path(__file__).parent / "prompts"
 
@@ -36,7 +39,11 @@ class LLMError(Exception):
     """The model could not give a usable answer."""
 
 
-class DailyLimitReached(LLMError):
+class ProviderUnavailable(LLMError):
+    """The provider cannot be reached or refuses us. Says nothing about the question."""
+
+
+class DailyLimitReached(ProviderUnavailable):
     """No calls left today. Save progress and continue tomorrow."""
 
 
@@ -177,6 +184,9 @@ class LiteLLMClient:
 
     async def _with_retry(self, prompt: str, output: type[BaseModel]) -> tuple[Any, int, float]:
         s = self._settings
+        api_key = s.api_key()
+        if not api_key:
+            raise ProviderUnavailable(f"No API key in .env for {s.llm_model}")
         for attempt in range(s.llm_retries + 1):
             await self._throttle.wait()
             self._counter.add()
@@ -188,13 +198,16 @@ class LiteLLMClient:
                     response_format=output,
                     timeout=s.llm_timeout_seconds,
                     num_retries=0,  # we count and log every try ourselves
-                    api_key=s.api_key(),
+                    api_key=api_key,
                 )
                 return response, attempt, round((time.perf_counter() - start) * 1000, 1)
             except TEMPORARY as error:
                 if "PerDay" in str(error):
                     raise DailyLimitReached("The provider's daily limit is used up") from error
                 if attempt == s.llm_retries:
-                    raise LLMError(f"No answer after {attempt + 1} tries") from error
+                    kind = type(error).__name__
+                    raise ProviderUnavailable(f"{kind} after {attempt + 1} tries") from error
                 await asyncio.sleep(2.0**attempt)
+            except openai.APIError as error:  # wrong key, wrong model name, ...
+                raise ProviderUnavailable(f"Request refused: {type(error).__name__}") from error
         raise AssertionError("unreachable")
