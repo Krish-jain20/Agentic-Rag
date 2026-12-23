@@ -16,7 +16,7 @@
   "retrieval": [
     { "label": "Meaning only (dense)", "file": "2026-12-23-c52b813-base-retrieval.json" },
     { "label": "+ exact words (hybrid)", "file": "2026-12-23-a994118-u1-hybrid-retrieval.json" },
-    { "label": "+ reranking", "file": null }
+    { "label": "+ reranking", "file": "2026-12-23-576baeb-u2-rerank10-retrieval.json" }
   ],
   "examples": {
     "file": "2026-12-23-d11753f-base-v1.json",

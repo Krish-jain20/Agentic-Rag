@@ -51,3 +51,8 @@ The website draws 112 real passages on one canvas, and every scene is only a new
 Search by meaning is weak at exact names and codes, so a second search counts the exact words with BM25, where rare words weigh more. The two searches give scores that cannot be compared, so only the ranks are merged: a passage gets 1 / (60 + rank) from each list. On our questions this found every needed page for 25 instead of 23 of 28.
 
 **Interview question:** Why do you merge ranks instead of adding the two scores?
+
+## U2: Reranking
+The first search compares numbers that were made for the question and the passage separately, so it is fast but rough. A cross-encoder reads the question and one passage together, which is more exact but slow, so it only sorts the 10 best candidates. The right page moved up (MRR 0.79 to 0.87), and every search became about half a second slower.
+
+**Interview question:** Why do you not use the cross-encoder for all passages?

@@ -104,3 +104,5 @@ Record choices and things that did not work. This is interview material.
 - Options: `ms-marco-MiniLM-L6-v2` (91 MB, Apache 2.0), `mxbai-rerank-xsmall-v1` (142 MB, Apache 2.0), `bge-reranker-base` (1.1 GB, MIT).
 - Choice and why: the smallest. It must read 20 passages for every question on a CPU. The owner allowed the download.
 - Rule, written before the measurement: keep it if MRR rises, recall@5 does not fall, and p95 of the search stays under one second.
+- Measured effect: MRR 0.7893 to 0.8690, recall@5 0.9107 to 0.9464. With 20 candidates p95 was 1259 ms, over the limit. The limit stayed, the number of candidates went down to 10: same scores, p95 705 ms. Kept.
+- What would change our mind: a server with fewer CPU cores, where the extra half second becomes several seconds.
