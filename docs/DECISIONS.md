@@ -9,3 +9,19 @@ Record choices and things that did not work. This is interview material.
 - Choice and why:
 - Measured effect (link to results file):
 - What would change our mind:
+
+## Log
+
+**2026-12-23, Embedding model**
+- Problem: we need vectors on a CPU, for free.
+- Options: bge-small-en-v1.5, all-MiniLM-L6-v2, a hosted API.
+- Choice and why: `BAAI/bge-small-en-v1.5`, pinned to one revision. MIT licence, 384 numbers per vector, and it reads 512 tokens. MiniLM is cut at 256 tokens, so our 400-token chunks would lose text without a warning. Ingestion stops if a chunk is longer than the model can read.
+- Measured effect: not measured yet, comes with the first eval run.
+- What would change our mind: a multilingual corpus, or low recall that hybrid search does not fix.
+
+**2026-12-23, PDF libraries**
+- Choice and why: `pypdf` to read (BSD) and `reportlab` to write the synthetic PDFs (BSD, development only). PyMuPDF is faster but AGPL, which does not suit a public portfolio project. The brief did not name a PDF library.
+
+**2026-12-23, Documents made longer**
+- Problem: in the first version every page was shorter than one chunk, so nothing was cut and similar pages were rare. Search would have looked better than it is.
+- Choice and why: every document got a dense third page with worked cases and procedures. 57 chunks became 112. This was done before any question or score existed.

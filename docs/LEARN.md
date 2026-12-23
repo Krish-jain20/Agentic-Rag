@@ -11,3 +11,8 @@ I built a small FastAPI service and a Qdrant database that start together with o
 I chose a cutting mat as the visual world, because the system really does cut documents into strips and sort them. The yellow marker always means "the system is looking here", so colour carries information. Each big animation is one timeline that can be paused and scrubbed, which makes it an explanation instead of decoration.
 
 **Interview question:** How do you make an animation honest when it shows what a RAG system did?
+
+## B1: Documents, chunks and vectors
+I wrote a generator that makes 28 PDFs with planted facts, so I always know the right answer and the right page. Each page is cut into chunks of at most 400 tokens that never cross a page, which keeps every citation exact. A small local model turns each chunk into a vector, and Qdrant finds the chunks closest to a question.
+
+**Interview question:** What goes wrong without any error message when a chunk is longer than the embedding model can read?
