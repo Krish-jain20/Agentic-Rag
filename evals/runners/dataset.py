@@ -39,6 +39,8 @@ class Case(BaseModel):
     sources: list[Source]
     facts: list[str]
     numbers: list[ExpectedNumber]
+    # For answers in words. Every group needs at least one of its phrases in the answer
+    must_include: list[list[str]]
     note: str | None
 
 

@@ -1,6 +1,6 @@
 # The 40 test questions
 
-Please check each question and its expected answer. All documents are synthetic. For the SQL questions, the answers were worked out from your Olist files.
+Checked by Claude on 2026-12-23. The owner delegated this check and has not reviewed the questions. All documents are synthetic. For the SQL questions, the answers were worked out from your Olist files.
 
 ## Single fact
 
@@ -117,7 +117,7 @@ Expected: Not enough evidence. Out of scope: not a question about company docume
 **sql-01: How many orders were purchased in 2017?**  
 Expected: 45,101 orders.  
 
-**sql-02: Which product category earned the most in total item prices, and how much?**  
+**sql-02: Across all order items, whatever the status of the order, which product category earned the most in total item prices, and how much?**  
 Expected: health_beauty, with R$ 1,258,681.34.  
 
 **sql-03: Which customer state placed the most orders, and how many?**  

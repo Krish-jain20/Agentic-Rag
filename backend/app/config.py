@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,6 +21,28 @@ class Settings(BaseSettings):
     embedding_revision: str = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
     chunk_tokens: int = 400
     chunk_overlap: int = 50
+
+    # Any LiteLLM model name works: groq/..., anthropic/..., openai/...
+    llm_model: str = "gemini/gemini-3.5-flash-lite"
+    llm_timeout_seconds: float = 30
+    llm_retries: int = 2
+    llm_requests_per_minute: int = 12
+    llm_requests_per_day: int = 400
+    llm_cache: bool = True  # turned off for final results and latency tests
+    cache_dir: str = "../.cache"
+
+    gemini_api_key: SecretStr | None = None
+    groq_api_key: SecretStr | None = None
+    anthropic_api_key: SecretStr | None = None
+    openai_api_key: SecretStr | None = None
+
+    top_k: int = 5
+
+    def api_key(self) -> str | None:
+        """The key that belongs to the provider named in llm_model."""
+        provider = self.llm_model.partition("/")[0]
+        key: SecretStr | None = getattr(self, f"{provider}_api_key", None)
+        return key.get_secret_value() if key else None
 
 
 @lru_cache

@@ -22,8 +22,8 @@ ingest:        ## Fill Qdrant from data/documents. Needs `make up`
 eval-retrieval: ## Example: make eval-retrieval VERSION=base
 	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.retrieval --version $(VERSION)
 
-eval-smoke:    ## 10 fixed questions. Answers are added in B3
-	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.retrieval --version smoke --smoke
+eval-smoke:    ## 10 fixed questions with cached answers
+	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.answers --smoke
 
-eval:
-	@echo "Not built yet: end-to-end scoring arrives in B3" && exit 1
+eval:          ## All questions, cache off. Example: make eval VERSION=base-v1
+	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.answers --version $(VERSION)

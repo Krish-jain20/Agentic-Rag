@@ -21,3 +21,8 @@ I wrote a generator that makes 28 PDFs with planted facts, so I always know the 
 I wrote 40 questions with the right answer and the exact page, before building any agent. A test reads the PDFs again and proves that each answer is really there. The first score measures the search alone, so later I can tell whether a wrong answer comes from the search or from the model.
 
 **Interview question:** Your answer is wrong. How do you find out whether retrieval or generation caused it?
+
+## B3: Retrieval agent
+The agent gets five numbered passages and must list the passage numbers behind every claim. Code then turns these numbers into file and page, so the model can never invent a source: a number that does not exist is rejected. When the passages do not contain the answer, the agent says so, and I count both correct and wrong refusals.
+
+**Interview question:** Why should you measure wrong refusals as well as correct refusals?

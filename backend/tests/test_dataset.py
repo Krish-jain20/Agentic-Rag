@@ -46,6 +46,8 @@ def test_case_is_complete_and_its_evidence_is_on_the_named_page(case: Case) -> N
     assert bool(case.history) == (case.type == "follow_up")
     if case.expected_behaviour == "answer" and case.route != "sql":
         assert case.sources
+    if case.expected_behaviour == "answer":
+        assert case.numbers or case.must_include  # every answer can be checked by code
     for fact_id in case.facts:
         fact = FACTS[fact_id]
         assert (fact["file"], fact["page"]) in {(s.file, s.page) for s in case.sources}

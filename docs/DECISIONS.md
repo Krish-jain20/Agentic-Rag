@@ -29,3 +29,15 @@ Record choices and things that did not work. This is interview material.
 **2026-12-23, CPU build of PyTorch**
 - Problem: the normal Linux package of PyTorch brings GPU libraries that we never use, so CI and the Docker image become several GB larger.
 - Choice and why: `uv` takes `torch` from PyTorch's own CPU index. Everything else still comes from PyPI. The smoke search scores were the same before and after the change.
+
+**2026-12-23, Who checked the 40 questions**
+- The owner delegated the check to Claude. Claude looked for the same answer on pages that are not listed as a source (none in conflict) and read each question for a second meaning.
+- One question changed, before any answer existed: sql-02 now says that all order items count, whatever the order status. Without this, "earned" could leave out cancelled orders and give another number.
+- Each answer in words got a short list of phrases that must appear, also before any answer existed. This gives an automatic check for all 34 questions. It is reported next to the owner's hand grading, not instead of it.
+
+**2026-12-23, How citations are made**
+- Options: let the model write "file, page" as text, or let it return passage numbers.
+- Choice and why: passage numbers in a typed answer. Code looks up the file and page. The model cannot misspell or invent a source, and U4 can check each claim against exactly these passages.
+
+**2026-12-23, Model**
+- `gemini-3.5-flash-lite`, listed as stable in Google's documentation. The real daily limit of the key must be checked in AI Studio by the owner. Our own limit is 400 calls a day.

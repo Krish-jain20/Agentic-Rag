@@ -11,3 +11,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Local working files
+.cache/
+runs/
+docker-compose.override.yml

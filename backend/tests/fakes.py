@@ -1,0 +1,51 @@
+"""Stand-ins for the model and the search. Unit tests need no key and no network."""
+
+from collections.abc import Callable
+from typing import Any
+
+from pydantic import BaseModel
+
+from app.llm.client import LLMCall
+from app.retrieval.store import Passage
+
+
+def passage(n: int, text: str = "some text", file: str = "a.pdf") -> Passage:
+    return Passage(chunk_id=f"{file}#p{n}#0", file=file, page=n, text=text, score=1 / n)
+
+
+class FakeLLM:
+    """Returns prepared outputs in order and keeps the prompts it received."""
+
+    def __init__(self, *outputs: dict[str, Any]) -> None:
+        self.outputs = list(outputs)
+        self.prompts: list[tuple[str, str]] = []
+
+    async def complete[T: BaseModel](
+        self,
+        step: str,
+        prompt: str,
+        output: type[T],
+        log: list[LLMCall],
+        check: Callable[[T], None] | None = None,
+    ) -> T:
+        self.prompts.append((step, prompt))
+        log.append(
+            LLMCall(
+                step=step, model="fake", input_tokens=1, output_tokens=1,
+                latency_ms=0, retries=0, cached=False,
+            )
+        )  # fmt: skip
+        value = output.model_validate(self.outputs.pop(0))
+        if check:
+            check(value)
+        return value
+
+
+class FakeRetriever:
+    def __init__(self, passages: list[Passage]) -> None:
+        self.passages = passages
+        self.queries: list[str] = []
+
+    async def search(self, query: str, k: int) -> list[Passage]:
+        self.queries.append(query)
+        return self.passages[:k]

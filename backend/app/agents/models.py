@@ -1,0 +1,50 @@
+"""What the agents pass to each other."""
+
+from typing import Any, Literal
+
+from pydantic import BaseModel
+
+from app.llm.client import LLMCall
+from app.retrieval.store import Passage
+
+Outcome = Literal["answered", "not_enough_evidence"]
+
+
+class Citation(BaseModel):
+    chunk_id: str
+    file: str
+    page: int
+
+
+class Claim(BaseModel):
+    text: str
+    citations: list[Citation]
+
+
+class Answer(BaseModel):
+    outcome: Outcome
+    claims: list[Claim] = []
+    reason: str = ""  # why there is not enough evidence
+
+    @property
+    def text(self) -> str:
+        return " ".join(c.text for c in self.claims) or self.reason
+
+
+class Step(BaseModel):
+    """One thing the system really did, with its time. The website replays these."""
+
+    name: str
+    started_ms: float
+    duration_ms: float
+    detail: dict[str, Any]
+
+
+class Run(BaseModel):
+    """Everything about one question. Saved for the evals and the website."""
+
+    question: str
+    steps: list[Step] = []
+    calls: list[LLMCall] = []
+    passages: list[Passage] = []
+    answer: Answer | None = None

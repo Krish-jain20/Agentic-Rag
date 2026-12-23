@@ -1,8 +1,8 @@
 # Progress
 
 **Part:** BASE
-**Current step:** B2
-**Status:** B2 built. **Waiting for the owner to check the 40 questions** (`evals/datasets/v1_40_review.md`). Next: B3
+**Current step:** B4
+**Status:** B2 built. Questions checked by Claude (delegated by the owner). B3 built, B4 next
 
 ## Results by version
 | Version | Dataset | recall@5 | MRR | Correct | Faithful | p95 latency | Results file |
@@ -20,3 +20,4 @@
 - **B0b** (2026-12-23): `/ask` and `/pipeline` scenes in `docs/design/`, checked at 375 and 1440 px. Design saved in `docs/DESIGN.md`. unslop has not been run yet.
 - **B1** (2026-12-23): 28 synthetic PDFs (85 pages) from `data/generator/`, same bytes on every build. 255 planted facts, each found on its page by reading the finished PDF. 112 chunks, 54 to 400 tokens, dense vectors in Qdrant. 10 random chunks compared with their PDF page: all word for word, right file and page. Report: `data/chunk_report.json`.
 - **B2** (2026-12-23): 40 questions in `evals/datasets/v1_40.jsonl`. `test_dataset.py` finds the evidence on the named PDF page for every question and works out the table answers again from the PDFs. SQL answers were worked out once from the Olist CSV files and will be checked again in U11. Follow-up questions are searched without rewriting until B5, so their search score is low on purpose.
+- **B3** (2026-12-23): retrieval agent answers with file and page for every claim and refuses when evidence is missing. LLM layer with cache, daily and per-minute limits, retry and a log of every call. The eval runner grades with code and continues after a stop. Development run (cached): see `evals/results/*-dev-b3.json`.
