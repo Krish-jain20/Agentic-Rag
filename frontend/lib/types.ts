@@ -2,7 +2,8 @@
 
 export type Passage = { chunk_id: string; file: string; page: number; text: string; score: number };
 export type Citation = { chunk_id: string; file: string; page: number };
-export type Claim = { text: string; citations: Citation[] };
+/** `supported` is missing in runs from before the claim check (U4) */
+export type Claim = { text: string; citations: Citation[]; supported?: boolean | null; warning?: string };
 export type Calculation = {
   code: string;
   output: string;
@@ -15,7 +16,7 @@ export type Answer = {
   reason: string;
   calculation: Calculation | null;
 };
-export type StepName = "rewrite" | "route" | "search" | "write_code" | "run_code" | "write_answer";
+export type StepName = "rewrite" | "route" | "search" | "write_code" | "run_code" | "write_answer" | "check_claims";
 export type Step = { name: StepName; started_ms: number; duration_ms: number; detail: Record<string, unknown> };
 export type Turn = { role: "user" | "assistant"; text: string };
 export type Run = {

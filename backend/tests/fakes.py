@@ -1,6 +1,6 @@
 """Stand-ins for the model and the search. Unit tests need no key and no network."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from pydantic import BaseModel
@@ -60,3 +60,11 @@ class FakeSandbox:
     async def run(self, code: str) -> SandboxResult:
         self.programs.append(code)
         return self.results.pop(0)
+
+
+class FakeEntailment:
+    def __init__(self, sure: float = 1.0) -> None:
+        self.sure = sure
+
+    async def entails(self, pairs: Sequence[tuple[str, str]]) -> list[float]:
+        return [self.sure] * len(pairs)

@@ -24,6 +24,8 @@ class Citation(BaseModel):
 class Claim(BaseModel):
     text: str
     citations: list[Citation]
+    supported: bool | None = None  # what the claim check found. None: not checked
+    warning: str = ""
 
 
 class CodeInput(BaseModel):

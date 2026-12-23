@@ -21,6 +21,7 @@ from app.retrieval.store import Passage
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 SENTENCE_END = re.compile(r"(?<=[^\d\s][.!?])\s+(?=[A-Z])")
 WINDOW = 3  # up to this many sentences are read together, so "it" and "this" keep their meaning
+READ = 6  # groups of sentences the model reads for each claim; all of them took seconds
 FULL_LINE = 72  # a shorter line is a heading, a table row or the end of a paragraph
 
 
@@ -53,6 +54,10 @@ def numbers(text: str) -> set[float]:
     return {float(n.replace(",", "")) for n in NUMBER.findall(text)}
 
 
+def words(text: str) -> set[str]:
+    return set(re.findall(r"[^\W_]+", text.lower()))
+
+
 def windows(text: str) -> list[str]:
     """Every sentence alone and with its neighbours. Lines cut at the page width are joined."""
     units: list[str] = []
@@ -70,6 +75,12 @@ def windows(text: str) -> list[str]:
         for size in range(1, min(WINDOW, len(units)) + 1)
         for i in range(len(units) - size + 1)
     ]
+
+
+def closest(parts: list[str], claim: str) -> list[str]:
+    """The parts that share the most words with the claim. Shorter parts win a tie."""
+    wanted = words(claim)
+    return sorted(parts, key=lambda p: (-len(words(p) & wanted), len(p)))[:READ]
 
 
 def title(passage: Passage) -> str:
@@ -98,6 +109,7 @@ async def verify(
         else:
             verdicts.append(None)
             parts = [f"{title(p)}. {part}" for p in cited for part in windows(p.text)]
+            parts = closest(parts, claim.text)
             pairs += [(part, claim.text) for part in parts]
             owner += [index] * len(parts)
     scores = await model.entails(pairs)

@@ -28,6 +28,13 @@ test("a retry is counted and unused agents are marked as skipped", () => {
   assert.ok(!walked(path, ["search", "write_answer"]));
 });
 
+test("the claim check is part of the path, and older runs without it still work", () => {
+  const events = both("rewrite", "route", "search", "write_answer");
+  assert.equal(graphState(events, "answered").nodes.check_claims, "skipped");
+  const { path } = graphState([...events, ...both("check_claims")], "answered");
+  assert.ok(walked(path, ["write_answer", "check_claims"]));
+});
+
 test("an out-of-scope question goes from the router to the refusal", () => {
   const { path } = graphState(both("rewrite", "route"), "not_enough_evidence");
   assert.ok(walked(path, ["route", "refused"]));

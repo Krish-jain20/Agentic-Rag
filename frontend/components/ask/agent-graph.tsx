@@ -12,7 +12,8 @@ const WIDE: Layout = {
   height: 44,
   at: {
     question: [54, 34, 106], rewrite: [226, 34, 106], route: [398, 34, 106], search: [590, 34, 110],
-    write_code: [764, 118, 126], run_code: [926, 118, 112], write_answer: [1112, 34, 120], refused: [1112, 118, 208],
+    write_code: [764, 118, 126], run_code: [922, 118, 112], write_answer: [922, 34, 112], check_claims: [1112, 34, 112],
+    refused: [1112, 118, 208],
   },
 };
 const NARROW: Layout = {
@@ -20,7 +21,7 @@ const NARROW: Layout = {
   height: 38,
   at: {
     question: [48, 22, 94], rewrite: [172, 22, 94], route: [295, 22, 94], search: [295, 94, 94],
-    write_code: [172, 94, 106], run_code: [50, 94, 96], write_answer: [172, 166, 106], refused: [172, 240, 196],
+    write_code: [172, 94, 106], run_code: [50, 94, 96], write_answer: [172, 166, 106], check_claims: [295, 166, 94], refused: [172, 240, 196],
   },
 };
 

@@ -8,7 +8,7 @@ RUN uv sync --frozen --no-dev
 ENV HF_HOME=/srv/models HF_HUB_DISABLE_XET=1 HF_HUB_DOWNLOAD_TIMEOUT=60
 COPY app/__init__.py app/config.py ./app/
 COPY app/retrieval/download.py ./app/retrieval/
-RUN python -m app.retrieval.download
+RUN python -m app.retrieval.download && chmod -R a+rX /srv/models
 ENV HF_HUB_OFFLINE=1
 # Call counter and answer cache. Open to every user, because `make` runs the containers as the host user
 RUN install -d -m 0777 /srv/.cache

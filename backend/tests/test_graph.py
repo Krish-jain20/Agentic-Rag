@@ -6,7 +6,7 @@ from app.agents.models import Run, Turn
 from app.agents.system import KnowledgeSystem
 from app.config import Settings
 from app.sandbox.client import SandboxResult
-from tests.fakes import FakeLLM, FakeRetriever, FakeSandbox, passage
+from tests.fakes import FakeEntailment, FakeLLM, FakeRetriever, FakeSandbox, passage
 
 HISTORY = [Turn(role="user", text="Hotel limit?"), Turn(role="assistant", text="R$ 420.")]
 ANSWER = {
@@ -23,11 +23,11 @@ PROGRAM = {
 
 
 async def ask(
-    *outputs: dict[str, Any], history: list[Turn] | None = None
+    *outputs: dict[str, Any], history: list[Turn] | None = None, sure: float = 1.0
 ) -> tuple[Run, FakeRetriever, FakeLLM]:
     llm, retriever = FakeLLM(*outputs), FakeRetriever([passage(1, "Meals R$ 130")])
     sandbox = FakeSandbox(SandboxResult(status="ok", stdout="130", stderr=""))
-    system = KnowledgeSystem(llm, retriever, sandbox, Settings())
+    system = KnowledgeSystem(llm, retriever, sandbox, FakeEntailment(sure), Settings())
     return await system.ask("What about meals?", history or []), retriever, llm
 
 
@@ -71,7 +71,22 @@ async def test_listener_sees_every_step_start_and_end() -> None:
         events.append((kind, name))
 
     llm = FakeLLM({"route": "retrieval"}, ANSWER)
-    system = KnowledgeSystem(llm, FakeRetriever([passage(1)]), FakeSandbox(), Settings())
+    system = KnowledgeSystem(
+        llm,
+        FakeRetriever([passage(1, "Meals R$ 130")]),
+        FakeSandbox(),
+        FakeEntailment(),
+        Settings(),
+    )
     await system.ask("q", listener=listen)
-    steps = ["rewrite", "route", "search", "write_answer"]
+    steps = ["rewrite", "route", "search", "write_answer", "check_claims"]
     assert events == [(kind, name) for name in steps for kind in ("start", "end")]
+
+
+@pytest.mark.parametrize("sure", [0.9, 0.1])
+async def test_unsupported_claim_stays_but_gets_a_warning(sure: float) -> None:
+    run, _, _ = await ask({"route": "retrieval"}, ANSWER, sure=sure)
+    assert run.answer
+    claim = run.answer.claims[0]
+    assert (claim.text, claim.supported) == ("R$ 130.", sure > 0.5)
+    assert bool(claim.warning) == (sure < 0.5)

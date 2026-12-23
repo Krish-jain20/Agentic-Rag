@@ -1,6 +1,7 @@
 """The order of work as a LangGraph graph.
 
-    rewrite -> route -> retrieval_agent | code_agent | out_of_scope
+    rewrite -> route -> retrieval_agent | code_agent -> check_claims
+                     -> out_of_scope
 
 U5 replaces `route` with a planner that can combine agents.
 """
@@ -14,12 +15,13 @@ from app.agents.models import Answer, Turn
 from app.agents.recorder import Recorder
 from app.agents.retrieval_agent import run_retrieval_agent
 from app.agents.router import Route, choose_route, rewrite_question
+from app.agents.verifier import Entailment, verify
 from app.config import Settings
 from app.llm.client import LLM
 from app.retrieval.store import Retriever
 from app.sandbox.client import Sandbox
 
-MAX_GRAPH_STEPS = 10  # the longest path has 3 steps; more means a mistake in the graph
+MAX_GRAPH_STEPS = 10  # the longest path has 4 steps; more means a mistake in the graph
 
 
 class State(TypedDict, total=False):
@@ -30,7 +32,9 @@ class State(TypedDict, total=False):
     answer: Answer
 
 
-def build_graph(llm: LLM, retriever: Retriever, sandbox: Sandbox, settings: Settings) -> Any:
+def build_graph(
+    llm: LLM, retriever: Retriever, sandbox: Sandbox, entailment: Entailment, settings: Settings
+) -> Any:
     async def rewrite(state: State) -> State:
         return {
             "question": await rewrite_question(
@@ -61,6 +65,22 @@ def build_graph(llm: LLM, retriever: Retriever, sandbox: Sandbox, settings: Sett
             )
         }
 
+    async def check_claims(state: State) -> State:
+        """An unsupported claim is not removed. It gets a warning that the reader sees."""
+        answer, recorder = state["answer"], state["recorder"]
+        if not answer.claims:
+            return {}
+        async with recorder.step("check_claims") as detail:
+            verdicts = await verify(
+                entailment, settings.nli_limit, state["question"], answer, recorder.run.passages
+            )
+            detail["verdicts"] = [v.model_dump() for v in verdicts]
+        claims = [
+            claim.model_copy(update={"supported": v.supported, "warning": v.reason})
+            for claim, v in zip(answer.claims, verdicts, strict=True)
+        ]
+        return {"answer": answer.model_copy(update={"claims": claims})}
+
     async def out_of_scope(state: State) -> State:
         reason = "This question is not about Quintal Market's documents."
         return {"answer": Answer(outcome="not_enough_evidence", reason=reason)}
@@ -70,6 +90,7 @@ def build_graph(llm: LLM, retriever: Retriever, sandbox: Sandbox, settings: Sett
     graph.add_node("route", route)
     graph.add_node("retrieval_agent", retrieval_agent)
     graph.add_node("code_agent", code_agent)
+    graph.add_node("check_claims", check_claims)
     graph.add_node("out_of_scope", out_of_scope)
     graph.add_edge(START, "rewrite")
     graph.add_edge("rewrite", "route")
@@ -78,6 +99,8 @@ def build_graph(llm: LLM, retriever: Retriever, sandbox: Sandbox, settings: Sett
         lambda state: state["route"],
         {"retrieval": "retrieval_agent", "code": "code_agent", "out_of_scope": "out_of_scope"},
     )
-    for last in ("retrieval_agent", "code_agent", "out_of_scope"):
-        graph.add_edge(last, END)
+    graph.add_edge("retrieval_agent", "check_claims")
+    graph.add_edge("code_agent", "check_claims")
+    graph.add_edge("check_claims", END)
+    graph.add_edge("out_of_scope", END)
     return graph.compile()

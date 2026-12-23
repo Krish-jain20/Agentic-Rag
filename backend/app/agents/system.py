@@ -7,6 +7,7 @@ from qdrant_client import AsyncQdrantClient
 from app.agents.graph import MAX_GRAPH_STEPS, build_graph
 from app.agents.models import Run, Turn
 from app.agents.recorder import Listener, Recorder
+from app.agents.verifier import Entailment, LocalEntailment
 from app.config import Settings
 from app.llm.client import LLM, LiteLLMClient
 from app.retrieval.build import build_retriever
@@ -16,9 +17,14 @@ from app.sandbox.client import Sandbox, SocketSandbox
 
 class KnowledgeSystem:
     def __init__(
-        self, llm: LLM, retriever: Retriever, sandbox: Sandbox, settings: Settings
+        self,
+        llm: LLM,
+        retriever: Retriever,
+        sandbox: Sandbox,
+        entailment: Entailment,
+        settings: Settings,
     ) -> None:
-        self._graph = build_graph(llm, retriever, sandbox, settings)
+        self._graph = build_graph(llm, retriever, sandbox, entailment, settings)
 
     async def ask(
         self, question: str, history: Sequence[Turn] = (), listener: Listener | None = None
@@ -39,5 +45,6 @@ def build_system(settings: Settings, client: AsyncQdrantClient) -> KnowledgeSyst
         LiteLLMClient(settings),
         build_retriever(settings, client),
         SocketSandbox(settings.sandbox_socket, settings.sandbox_timeout_seconds),
+        LocalEntailment(settings.nli_model, settings.nli_revision),
         settings,
     )

@@ -12,6 +12,8 @@ import argparse
 import asyncio
 import json
 import re
+import statistics
+import time
 from typing import Any
 
 from app.agents.models import Answer, Citation, Claim, Run
@@ -63,7 +65,9 @@ async def score(model: LocalEntailment, limit: float, saved: list[Any]) -> list[
                 versions["wrong_page"] = wrong_page(run, claim)
             for kind, version in versions.items():
                 if version:
+                    start = time.perf_counter()
                     verdict = await check(model, limit, run, version)
+                    seconds = time.perf_counter() - start
                     rows.append(
                         {
                             "id": question["id"],
@@ -71,6 +75,7 @@ async def score(model: LocalEntailment, limit: float, saved: list[Any]) -> list[
                             "claim": version.text,
                             "source": [f"{c.file} page {c.page}" for c in version.citations],
                             **verdict.model_dump(),
+                            "latency_ms": round(seconds * 1000, 1),
                         }
                     )
     return rows
@@ -94,6 +99,10 @@ def main() -> None:
         "saved_claims_flagged": flagged("original"),
         "wrong_page_caught": flagged("wrong_page"),
         "wrong_number_caught": flagged("wrong_number"),
+        # Only claims that the model read. The number check alone takes no measurable time
+        "latency_ms_per_claim_p50": statistics.median(
+            r["latency_ms"] for r in rows if r["entailment"] is not None
+        ),
     }
     for key, value in metrics.items():
         print(f"{key}: {value}")

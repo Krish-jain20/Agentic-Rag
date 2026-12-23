@@ -12,6 +12,7 @@ export const NODES: Record<NodeId, string> = {
   write_code: "Write code",
   run_code: "Sandbox",
   write_answer: "Answer",
+  check_claims: "Check",
   refused: "Not enough evidence",
 };
 
@@ -23,6 +24,7 @@ export const EDGES: Edge[] = [
   ["search", "write_code"],
   ["write_code", "run_code"],
   ["run_code", "write_answer"],
+  ["write_answer", "check_claims"],
   ["route", "refused"],
   ["write_code", "refused"],
   ["write_answer", "refused"],
@@ -68,6 +70,7 @@ export function describe(event: StepEvent | undefined): string {
       write_code: "Writing a small program",
       run_code: "Running the program in the sealed sandbox",
       write_answer: "Writing the answer from the passages",
+      check_claims: "Comparing every claim with its page",
     }[name];
   }
   if (name === "rewrite") return detail.changed ? `Understood as: ${detail.question}` : "The question is complete as it is";
@@ -77,6 +80,10 @@ export function describe(event: StepEvent | undefined): string {
   }
   if (name === "search") return `Found ${(detail.passages as unknown[]).length} passages`;
   if (name === "run_code") return detail.status === "ok" ? "The program finished" : "The program failed, trying again";
+  if (name === "check_claims") {
+    const open = (detail.verdicts as { supported: boolean }[]).filter((v) => !v.supported).length;
+    return open ? `${open} of the claims could not be confirmed` : "Every claim is confirmed by its page";
+  }
   if (name === "write_code") return "The program is ready";
   return "Done";
 }
