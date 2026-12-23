@@ -13,7 +13,6 @@
 **LLM calls used today:** 0 / 450
 
 ## Known problems
-- PyPI gives the large CUDA build of PyTorch on Linux (6 GB). The small CPU build needs `download.pytorch.org`. To fix before B6, because it makes the Docker image and CI slow.
 - Git tags `b0`, `b0b`, `b1`, `b2` exist only in the build workspace: pushing a tag was refused. The commits are named B0, B0b, B1, B2.
 
 ## Session log

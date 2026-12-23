@@ -25,3 +25,7 @@ Record choices and things that did not work. This is interview material.
 **2026-12-23, Documents made longer**
 - Problem: in the first version every page was shorter than one chunk, so nothing was cut and similar pages were rare. Search would have looked better than it is.
 - Choice and why: every document got a dense third page with worked cases and procedures. 57 chunks became 112. This was done before any question or score existed.
+
+**2026-12-23, CPU build of PyTorch**
+- Problem: the normal Linux package of PyTorch brings GPU libraries that we never use, so CI and the Docker image become several GB larger.
+- Choice and why: `uv` takes `torch` from PyTorch's own CPU index. Everything else still comes from PyPI. The smoke search scores were the same before and after the change.
