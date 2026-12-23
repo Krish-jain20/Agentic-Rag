@@ -6,3 +6,8 @@ Three simple sentences and one interview question per step.
 I built a small FastAPI service and a Qdrant database that start together with one command, `make up`. Docker Compose waits until both are healthy, so later steps never talk to a database that is not ready. CI runs the same lint and test commands as my laptop, so a broken change is caught before it is merged.
 
 **Interview question:** Why does `/health` report Qdrant's state separately instead of failing when Qdrant is down?
+
+## B0b: Design direction
+I chose a cutting mat as the visual world, because the system really does cut documents into strips and sort them. The yellow marker always means "the system is looking here", so colour carries information. Each big animation is one timeline that can be paused and scrubbed, which makes it an explanation instead of decoration.
+
+**Interview question:** How do you make an animation honest when it shows what a RAG system did?
