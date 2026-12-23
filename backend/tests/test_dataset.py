@@ -12,6 +12,7 @@ from evals.runners.dataset import SMOKE_IDS, Case, load
 
 DOCUMENTS = Path(__file__).resolve().parents[2] / "data" / "documents"
 CASES = {c.id: c for c in load()}
+PRACTICE = load("practice_multi")  # for building only, never part of a score
 FACTS = {f["id"]: f for f in yaml.safe_load((DOCUMENTS / "facts.yaml").read_text("utf-8"))["facts"]}
 
 
@@ -40,7 +41,7 @@ def test_counts_match_the_plan() -> None:
     assert set(SMOKE_IDS) <= set(CASES) and len(SMOKE_IDS) == 10
 
 
-@pytest.mark.parametrize("case", CASES.values(), ids=lambda c: c.id)
+@pytest.mark.parametrize("case", [*CASES.values(), *PRACTICE], ids=lambda c: c.id)
 def test_case_is_complete_and_its_evidence_is_on_the_named_page(case: Case) -> None:
     assert (case.expected_behaviour == "abstain") == (case.type == "unanswerable")
     assert bool(case.history) == (case.type == "follow_up")
@@ -52,6 +53,14 @@ def test_case_is_complete_and_its_evidence_is_on_the_named_page(case: Case) -> N
         fact = FACTS[fact_id]
         assert (fact["file"], fact["page"]) in {(s.file, s.page) for s in case.sources}
         assert squash(fact["text"]) in squash(page_text(fact["file"], fact["page"]))
+
+
+def test_practice_questions_are_not_test_questions() -> None:
+    assert not {c.question for c in PRACTICE} & {c.question for c in CASES.values()}
+    _, gmv, refund = row(3, 1, "Textiles")
+    assert PRACTICE[0].numbers[0].value == pytest.approx(100 * refund / gmv, abs=1e-4)
+    share = 100 * 1870 / row(3, 1, "Total")[0]
+    assert PRACTICE[4].numbers[1].value == pytest.approx(share, abs=1e-4)
 
 
 def test_calculated_answers_follow_from_the_pdf_tables() -> None:

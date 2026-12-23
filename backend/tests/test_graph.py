@@ -126,3 +126,17 @@ async def test_more_than_five_steps_are_rejected() -> None:
 async def test_five_steps_fit_into_the_graph() -> None:
     run, _, _ = await ask(plan(*["retrieval"] * 5), *[ANSWER] * 5)
     assert run.answer and run.answer.outcome == "answered"
+
+
+async def test_fact_that_two_steps_repeat_is_shown_once() -> None:
+    def claims(*texts: str) -> dict[str, Any]:
+        return ANSWER | {"claims": [{"text": t, "passages": [1]} for t in texts]}
+
+    first = claims("The meal limit per day is R$ 130.")
+    second = claims("The daily meal limit is R$ 130.", "The hotel limit per day is R$ 420.")
+    run, _, _ = await ask(plan("retrieval", "retrieval"), first, second)
+    assert run.answer
+    assert [c.text for c in run.answer.claims] == [
+        "The meal limit per day is R$ 130.",
+        "The hotel limit per day is R$ 420.",
+    ]

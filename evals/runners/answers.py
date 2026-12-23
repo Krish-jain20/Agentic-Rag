@@ -134,12 +134,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="smoke")
     parser.add_argument("--type", help="only questions of this type")
+    parser.add_argument("--dataset", default="v1_40", help="practice_multi is never a score")
     parser.add_argument("--ids", help="only these questions, separated by commas")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--cache", action="store_true", help="development run: reuse answers")
     args = parser.parse_args()
     settings = get_settings().model_copy(update={"llm_cache": args.smoke or args.cache})
-    cases = without_sql(load())
+    cases = without_sql(load(args.dataset))
     if args.smoke:
         cases = [c for c in cases if c.id in SMOKE_IDS]
     if args.type:
@@ -164,7 +165,7 @@ def main() -> None:
             "chunk_tokens", "chunk_overlap", "top_k", "search", "rerank",
         }
     )  # fmt: skip
-    content = {"kind": "answers", "dataset": "v1_40", "config": config, "metrics": metrics}
+    content = {"kind": "answers", "dataset": args.dataset, "config": config, "metrics": metrics}
     print(f"\nSaved {results.write(args.version, content | {'questions': rows})}")
 
 

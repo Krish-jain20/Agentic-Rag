@@ -4,8 +4,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.agents.models import Answer, CodeResult, Turn
+from app.agents.models import Answer, Claim, CodeResult, Turn
 from app.agents.recorder import Recorder
+from app.agents.verifier import numbers, words
 from app.llm.client import LLM, load_prompt
 
 MAX_PLAN_STEPS = 5
@@ -65,12 +66,21 @@ async def make_plan(llm: LLM, question: str, recorder: Recorder) -> Plan:
     return plan
 
 
+def same_fact(one: Claim, other: Claim) -> bool:
+    """Two steps often state one fact in slightly different words: same numbers, mostly same words."""
+    a, b = words(one.text), words(other.text)
+    return numbers(one.text) == numbers(other.text) and len(a & b) >= 0.6 * min(len(a), len(b))
+
+
 def combine(answers: list[Answer]) -> Answer:
     """One answer from all steps, without another model call. A part without proof is named."""
     if len(answers) == 1:
         return answers[0]
     missing = " ".join(a.reason for a in answers if a.outcome != "answered")
-    claims = {c.text: c for a in answers for c in a.claims}  # two steps may state the same fact
+    claims: list[Claim] = []
+    for claim in (c for a in answers for c in a.claims):
+        if not any(same_fact(claim, earlier) for earlier in claims):
+            claims.append(claim)
     if not claims:
         return Answer(outcome="not_enough_evidence", reason=missing)
     done = [a.calculation for a in answers if a.calculation]
@@ -80,6 +90,4 @@ def combine(answers: list[Answer]) -> Answer:
         attempts=max(c.attempts for c in done),
         inputs=[i for c in done for i in c.inputs],
     ) if done else None  # fmt: skip
-    return Answer(
-        outcome="answered", claims=list(claims.values()), reason=missing, calculation=calculation
-    )
+    return Answer(outcome="answered", claims=claims, reason=missing, calculation=calculation)

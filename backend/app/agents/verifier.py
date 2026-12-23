@@ -77,6 +77,10 @@ def windows(text: str) -> list[str]:
     ]
 
 
+def squash(text: str) -> str:
+    return " ".join(text.lower().split()).rstrip(".")
+
+
 def closest(parts: list[str], claim: str) -> list[str]:
     """The parts that share the most words with the claim. Shorter parts win a tie."""
     wanted = words(claim)
@@ -106,6 +110,8 @@ async def verify(
             verdicts.append(Verdict(supported=False, reason=f"{listed} is not in the source"))
         elif numbers(claim.text) & numbers(output) - numbers(question):
             verdicts.append(Verdict(supported=True))
+        elif any(squash(claim.text) in squash(p.text) for p in cited):
+            verdicts.append(Verdict(supported=True))  # word for word, so nothing is left to judge
         else:
             verdicts.append(None)
             parts = [f"{title(p)}. {part}" for p in cited for part in windows(p.text)]

@@ -94,3 +94,9 @@ def test_only_the_closest_parts_are_read() -> None:
     parts = [f"Rule {n} about parcels." for n in range(20)] + ["Lamps are fragile."]
     chosen = closest(parts, "Lamps are very fragile.")
     assert (chosen[0], len(chosen)) == ("Lamps are fragile.", READ)
+
+
+async def test_claim_that_stands_word_for_word_needs_no_model() -> None:
+    model = SameWords()
+    verdict = (await verify(model, 2.0, "?", answer(("lamps are  fragile", 1)), PASSAGES))[0]
+    assert (verdict.supported, model.asked) == (True, 0)
