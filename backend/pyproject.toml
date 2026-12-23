@@ -15,6 +15,7 @@ dependencies = [
     "langgraph>=1.3.6",
     "pyyaml>=6.0.5",
     "torch>=2.16",
+    "psycopg[binary]>=3.2",
 ]
 
 [dependency-groups]
@@ -34,8 +35,11 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["sandbox: attacks the real sandbox container, needs `make up`"]
-addopts = "-m 'not sandbox'"
+markers = [
+    "sandbox: attacks the real sandbox container, needs `make up`",
+    "database: attacks the real PostgreSQL, needs `make up`",
+]
+addopts = "-m 'not sandbox and not database'"
 pythonpath = [".", ".."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

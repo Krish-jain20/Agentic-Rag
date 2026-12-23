@@ -24,7 +24,7 @@ from evals.runners.dataset import SMOKE_IDS, Case, Source, load, without_sql
 from evals.runners.grading import grade
 from evals.runners.metrics import percentile, recall_at_k, reciprocal_rank
 
-SINGLE_ROUTES = ("retrieval", "code", "out_of_scope")
+SINGLE_ROUTES = ("retrieval", "code", "sql", "out_of_scope")
 
 
 async def ask_case(system: KnowledgeSystem, case: Case) -> dict[str, Any]:
@@ -136,13 +136,15 @@ def main() -> None:
     parser.add_argument("--type", help="only questions of this type")
     parser.add_argument("--dataset", default="v1_40", help="practice_multi is never a score")
     parser.add_argument("--ids", help="only these questions, separated by commas")
+    parser.add_argument("--sql", action="store_true", help="only the 6 questions on the orders")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--cache", action="store_true", help="development run: reuse answers")
     args = parser.parse_args()
     # Without the backup model: a score must not mix the answers of two models
     alone = {"llm_fallback_model": "", "llm_retries": 2, "llm_timeout_seconds": 30}
     settings = get_settings().model_copy(update=alone | {"llm_cache": args.smoke or args.cache})
-    cases = without_sql(load(args.dataset))
+    cases = load(args.dataset)
+    cases = [c for c in cases if c.type == "sql"] if args.sql else without_sql(cases)
     if args.smoke:
         cases = [c for c in cases if c.id in SMOKE_IDS]
     if args.type:

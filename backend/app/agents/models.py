@@ -5,6 +5,7 @@ from typing import Any, Literal
 from pydantic import BaseModel
 
 from app.llm.client import LLMCall
+from app.orders.database import Value
 from app.retrieval.store import Passage
 
 Outcome = Literal["answered", "not_enough_evidence"]
@@ -23,7 +24,7 @@ class Citation(BaseModel):
 
 class Claim(BaseModel):
     text: str
-    citations: list[Citation]
+    citations: list[Citation]  # empty when the claim comes from the order database
     supported: bool | None = None  # what the claim check found. None: not checked
     warning: str = ""
 
@@ -42,11 +43,26 @@ class CodeResult(BaseModel):
     inputs: list[CodeInput]
 
 
+class QueryRun(BaseModel):
+    """A query on the order database and what it returned."""
+
+    sql: str
+    columns: list[str]
+    rows: list[list[Value]]
+    cut: bool
+    attempts: int
+
+    @property
+    def output(self) -> str:
+        return "\n".join(" ".join(str(v) for v in row) for row in self.rows)
+
+
 class Answer(BaseModel):
     outcome: Outcome
     claims: list[Claim] = []
     reason: str = ""  # why there is not enough evidence
     calculation: CodeResult | None = None
+    queries: list[QueryRun] = []
 
     @property
     def text(self) -> str:

@@ -6,6 +6,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from app.llm.client import LLMCall
+from app.orders.database import QueryResult
 from app.retrieval.store import Passage
 from app.sandbox.client import SandboxResult
 
@@ -68,3 +69,16 @@ class FakeEntailment:
 
     async def entails(self, pairs: Sequence[tuple[str, str]]) -> list[float]:
         return [self.sure] * len(pairs)
+
+
+class FakeOrders:
+    def __init__(self, *results: QueryResult | Exception) -> None:
+        self.results = list(results)
+        self.queries: list[str] = []
+
+    async def run(self, query: str) -> QueryResult:
+        self.queries.append(query)
+        result = self.results.pop(0)
+        if isinstance(result, Exception):
+            raise result
+        return result

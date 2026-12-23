@@ -5,8 +5,9 @@ import pytest
 from app.agents.models import Run, Turn
 from app.agents.system import KnowledgeSystem
 from app.config import Settings
+from app.orders.database import QueryResult
 from app.sandbox.client import SandboxResult
-from tests.fakes import FakeEntailment, FakeLLM, FakeRetriever, FakeSandbox, passage
+from tests.fakes import FakeEntailment, FakeLLM, FakeOrders, FakeRetriever, FakeSandbox, passage
 
 HISTORY = [Turn(role="user", text="Hotel limit?"), Turn(role="assistant", text="R$ 420.")]
 ANSWER = {
@@ -31,7 +32,8 @@ async def ask(
 ) -> tuple[Run, FakeRetriever, FakeLLM]:
     llm, retriever = FakeLLM(*outputs), FakeRetriever([passage(1, "Meals R$ 130")])
     sandbox = FakeSandbox(SandboxResult(status="ok", stdout="130", stderr=""))
-    system = KnowledgeSystem(llm, retriever, sandbox, FakeEntailment(sure), Settings())
+    orders = FakeOrders(QueryResult(columns=["days"], rows=[[13.0]]))
+    system = KnowledgeSystem(llm, retriever, sandbox, FakeEntailment(sure), orders, Settings())
     return await system.ask("What about meals?", history or []), retriever, llm
 
 
@@ -78,6 +80,7 @@ async def test_listener_sees_every_step_start_and_end() -> None:
         FakeRetriever([passage(1, "Meals R$ 130")]),
         FakeSandbox(),
         FakeEntailment(),
+        FakeOrders(),
         Settings(),
     )
     await system.ask("q", listener=listen)
@@ -141,3 +144,17 @@ async def test_fact_that_two_steps_repeat_is_shown_once() -> None:
         "The meal limit per day is R$ 130.",
         "The hotel limit per day is R$ 420.",
     ]
+
+
+async def test_the_sql_agent_gets_the_definition_that_was_found_before() -> None:
+    query = {"can_answer": True, "sql": "SELECT 13.0 AS days", "missing": ""}
+    final = {
+        "enough_evidence": True,
+        "claims": [{"text": "13 days, the limit is R$ 130.", "passages": [1]}],
+        "missing": "",
+    }
+    run, _, llm = await ask(plan("retrieval", "sql"), ANSWER, query, final)
+    assert run.route == "retrieval+sql"
+    assert "Meals R$ 130" in dict(llm.prompts)["write_query"]
+    assert run.answer and run.answer.queries[0].rows == [[13.0]]
+    assert all(c.supported for c in run.answer.claims)

@@ -65,6 +65,12 @@ class Settings(BaseSettings):
     sandbox_timeout_seconds: float = 15  # more than the sandbox's own limit of 5
     code_retries: int = 2
 
+    # The read-only user. Only `make orders` uses the admin
+    orders_url: SecretStr = SecretStr("postgresql://reader:local@localhost:5432/orders")
+    orders_admin_url: SecretStr | None = None
+    orders_dir: str = "../data/raw"
+    query_retries: int = 2
+
     visitor_per_minute: int = 5
     visitor_per_day: int = 30
     site_token: SecretStr | None = None  # shared with our own website server, see api/ask.py

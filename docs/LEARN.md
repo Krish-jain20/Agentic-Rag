@@ -86,3 +86,8 @@ When the main model fails twice, or does not answer in 10 seconds, the same prom
 The same question with the same documents now gets its saved answer in under 10 ms, and the page says that it was saved. I do not reuse answers for similar questions, because "revenue in April" and "revenue in May" look almost the same to an embedding. I also streamed the answer word by word, but the first words came only 13.5% earlier, because most of the waiting happens before the model starts to write, so I took it out.
 
 **Interview question:** How do you make sure that nobody gets an old answer after the documents changed?
+
+## U10: Quality gate
+After every push, GitHub runs all test questions through the search and stops the change if the scores fall below the saved ones. A test pull request that only turned the reranker off passed every unit test, but the gate stopped it. The gate also found a real mistake in my own version: passages with equal scores came back in a random order, so one question passed or failed by chance.
+
+**Interview question:** Your test score changed although you changed nothing. Where do you look?

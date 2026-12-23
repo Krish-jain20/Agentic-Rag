@@ -1,7 +1,9 @@
 """The order of work as a LangGraph graph.
 
-rewrite -> plan -> (retrieval_agent | code_agent) for each step -> combine -> check_claims
+rewrite -> plan -> one agent for each step -> combine -> check_claims
                 -> out_of_scope
+
+The agents: retrieval_agent, code_agent, sql_agent.
 """
 
 from typing import Any, TypedDict
@@ -13,9 +15,11 @@ from app.agents.models import Answer, Turn
 from app.agents.planner import MAX_PLAN_STEPS, Plan, combine, make_plan, rewrite_question
 from app.agents.recorder import Recorder
 from app.agents.retrieval_agent import run_retrieval_agent
+from app.agents.sql_agent import run_sql_agent
 from app.agents.verifier import Entailment, verify
 from app.config import Settings
 from app.llm.client import LLM
+from app.orders.database import OrderDatabase
 from app.retrieval.store import Passage, Retriever
 from app.sandbox.client import Sandbox
 
@@ -33,7 +37,12 @@ class State(TypedDict, total=False):
 
 
 def build_graph(
-    llm: LLM, retriever: Retriever, sandbox: Sandbox, entailment: Entailment, settings: Settings
+    llm: LLM,
+    retriever: Retriever,
+    sandbox: Sandbox,
+    entailment: Entailment,
+    orders: OrderDatabase,
+    settings: Settings,
 ) -> Any:
     async def rewrite(state: State) -> State:
         return {
@@ -78,6 +87,13 @@ def build_graph(
         )
         return {"parts": [*state["parts"], part]}
 
+    async def sql_agent(state: State) -> State:
+        step = state["plan"].steps[len(state["parts"])]
+        part = await run_sql_agent(
+            llm, orders, step.question, settings.query_retries, state["recorder"], cited(state)
+        )
+        return {"parts": [*state["parts"], part]}
+
     async def combine_parts(state: State) -> State:
         return {"answer": combine(state["parts"])}
 
@@ -112,14 +128,17 @@ def build_graph(
     graph.add_node("plan", plan)
     graph.add_node("retrieval_agent", retrieval_agent)
     graph.add_node("code_agent", code_agent)
+    graph.add_node("sql_agent", sql_agent)
     graph.add_node("combine", combine_parts)
     graph.add_node("check_claims", check_claims)
     graph.add_node("out_of_scope", out_of_scope)
     graph.add_edge(START, "rewrite")
     graph.add_edge("rewrite", "plan")
-    for node in ("plan", "retrieval_agent", "code_agent"):
+    for node in ("plan", "retrieval_agent", "code_agent", "sql_agent"):
         graph.add_conditional_edges(
-            node, next_node, ["retrieval_agent", "code_agent", "combine", "out_of_scope"]
+            node,
+            next_node,
+            ["retrieval_agent", "code_agent", "sql_agent", "combine", "out_of_scope"],
         )
     graph.add_edge("combine", "check_claims")
     graph.add_edge("check_claims", END)

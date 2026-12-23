@@ -47,5 +47,5 @@ def load(name: str = "v1_40") -> list[Case]:
 
 
 def without_sql(cases: list[Case]) -> list[Case]:
-    """The SQL agent arrives in U11. Until then its questions are left out of every score."""
+    """Their score is reported on its own, because the base version could not answer them."""
     return [c for c in cases if c.type != "sql"]

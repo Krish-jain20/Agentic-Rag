@@ -4,7 +4,8 @@
 2. A small local NLI model: does the text of the passage say what the claim says?
 
 A claim that repeats a number printed by the program needs no second check. The inputs of the
-program were already compared with the passages, and a table cannot "say" a sum.
+program were already compared with the passages, and a table cannot "say" a sum. The same is true
+for a number that the order database returned.
 """
 
 import asyncio
@@ -97,7 +98,10 @@ async def verify(
 ) -> list[Verdict]:
     """One verdict for each claim, in the same order."""
     by_id = {p.chunk_id: p for p in passages}
-    output = answer.calculation.output if answer.calculation else ""
+    outputs = [q.output for q in answer.queries]
+    if answer.calculation:
+        outputs.append(answer.calculation.output)
+    output = "\n".join(outputs)
     verdicts: list[Verdict | None] = []
     pairs: list[tuple[str, str]] = []
     owner: list[int] = []
@@ -122,7 +126,7 @@ async def verify(
     result = []
     for index, verdict in enumerate(verdicts):
         if verdict is None:
-            best = max(s for s, o in zip(scores, owner, strict=True) if o == index)
+            best = max((s for s, o in zip(scores, owner, strict=True) if o == index), default=0.0)
             supported = best >= limit
             reason = "" if supported else "The source does not clearly say this"
             verdict = Verdict(supported=supported, reason=reason, entailment=round(best, 4))

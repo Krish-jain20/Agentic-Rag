@@ -1,4 +1,4 @@
-.PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-claims eval-trace eval-fallback eval-speed gate eval-smoke eval site-pages
+.PHONY: up down test test-attacks lint documents ingest orders eval-retrieval eval-claims eval-trace eval-fallback eval-speed gate eval-smoke eval site-pages
 
 # A results file is named after the commit. "-dirty" says that the code was changed since
 SHA = $(shell git rev-parse --short HEAD)$(shell test -z "$$(git status --porcelain --untracked-files=no)" || echo -dirty)
@@ -16,7 +16,7 @@ test:          ## All unit tests. No key and no Docker needed. First: npm ci --p
 	cd backend && uv run pytest -q
 	cd frontend && npm test
 
-test-sandbox:  ## Attack the real sandbox container
+test-attacks:  ## Attack the real sandbox and the real order database. Needs `make up`
 	docker compose --profile test run --build --rm tests
 
 lint:
@@ -31,6 +31,9 @@ site-pages:    ## Pictures, line positions and the map of the pages for the webs
 
 ingest:        ## Fill Qdrant from data/documents. Needs `make up`
 	$(TOOLS) python -m app.ingestion.run
+
+orders:        ## Fill PostgreSQL from the Olist CSV files in data/raw. Needs `make up`
+	$(TOOLS) python -m app.orders.load
 
 # Search only: free, no key
 eval-retrieval: ## Example: make eval-retrieval VERSION=base SEARCH=dense RERANK=false

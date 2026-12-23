@@ -1,7 +1,7 @@
 # Progress
 
 **Part:** UPGRADES
-**Current step:** U9 done. U8 (attacks) waits for more model calls. Next: U10, quality gate in CI
+**Current step:** U10 done. U8 (attacks) waits for more model calls. Now: U11, SQL agent
 **Status:** BASE is complete and measured. The owner has seen it and chosen the look, so the upgrades have started
 
 ## Results by version
@@ -45,3 +45,5 @@
 - **U6** (2026-12-23): `make eval-trace` splits every saved run into time, calls and tokens for each step. All 34 base questions add up. `/reliability` plays a real trace, shows all questions by time and the numbers for each step. The API logs one trace line per question, without the question.
 - **U7** (2026-12-23): a backup model with a timeout, one retry and a switch that lasts 60 seconds. Every try is in the trace. Live test with a silent main model: right answer after 13.2 s, before no answer after 93.1 s. Test questions run without the backup. The local counter shows 4 calls more than Google received, because it also counts requests to the silent server.
 - **U9** (2026-12-23): two parts. Saved answers kept: the exact same question with the same documents is answered in under 10 ms, before 5.6 s for the middle question. Streaming of the unfinished answer removed: the first words came only 13.5% earlier, our rule was 20%.
+- **U10** (2026-12-23): `make gate` runs in CI after every push and compares the search with saved scores. [Pull request 1](https://github.com/Krish-jain20/Agentic-Rag/pull/1) turned the reranker off, and the gate stopped it (closed, never merged). GitHub got the same scores as this workspace. To make a failed check also lock the merge button, the owner must switch on branch protection for `main` in the repository settings.
+  - The gate first stopped our own version: equal scores came back in a random order. Fixed, see `docs/DECISIONS.md`.

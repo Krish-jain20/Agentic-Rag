@@ -201,3 +201,17 @@ Record choices and things that did not work. This is interview material.
 - What the gate found on its first run: it stopped our own current version. follow-04 ("How about textiles?") had lost its page although nothing in the search had changed. The right page stood on place 10 with exactly the same score as another page, and Qdrant returns equal scores in any order. So one of the 28 questions passed or failed by chance, in the U2 measurement too.
 - The fix: our own code now merges the two lists and gives equal scores a fixed order, by name. Scores that differ by less than 0.00001 count as equal, because the word scores change that much after each ingest. Checked with 12 freshly built indexes: the same lists for all 40 questions every time. The merge is no longer done inside Qdrant, as U1 says, but the formula is the same.
 - We chose the order by name before we knew the result. It gives the same scores as U1 and U2 (`2026-12-23-522ece5-u10-fixed-order-hybrid-retrieval.json` and `-rerank-retrieval.json`), and now they can be repeated. The place of that page is still luck: another name could have put it on place 11. So "26 of 28" for the reranker is really "25 or 26". The gain in MRR (0.79 to 0.87) does not depend on it.
+- Measured effect: [pull request 1](https://github.com/Krish-jain20/Agentic-Rag/pull/1) turns the reranker off. All unit tests pass, and the gate stops it: recall@5 0.9107 instead of 0.9464, MRR 0.7893 instead of 0.869. The current version passes with the same scores on GitHub as here. **Kept.**
+
+**2026-12-23, U11: an SQL agent on real orders in PostgreSQL**
+- Problem: questions about about 100,000 orders cannot be answered from documents.
+- Options: fixed queries behind buttons; the model writes SQL freely; the model writes SQL inside hard limits.
+- Choice and why: the third. Fixed queries answer only what we thought of before. The limits do not trust the model or our own code:
+  - The API logs in as `reader`. PostgreSQL itself allows this user only SELECT, on seven tables, read-only, with a limit of 5 seconds. So even a query that passes our code cannot change anything.
+  - Our code puts the query inside `SELECT * FROM (...) LIMIT 51` and sends it as one prepared statement. Two statements or a write are then a syntax error.
+  - After a database error the model gets the message and may correct the query, at most 2 times.
+- The SQL agent works in the same plan as the others. For "our own definition of a late order", the reading agent first finds the definition, and the SQL agent gets that passage.
+- A claim from the database names no page. It shows the query and the rows, and code checks that its numbers stand in the result.
+- New dependencies: PostgreSQL 17 (its own container) and the driver `psycopg` (LGPL). The geolocation table is left out: no question needs its million rows.
+- The Olist data is real and anonymised, from 2016 to 2018, with the licence CC BY-NC-SA 4.0. It is not in the repository. Without it, the system says that the order database is not loaded.
+- Rule, written before the measurement: keep it if at least 4 of the 6 SQL questions are right and every attack on the database fails. The final run must show that the other 34 questions did not get worse, because the planner now has one more choice.

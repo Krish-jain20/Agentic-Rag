@@ -17,7 +17,7 @@ class Rewrite(BaseModel):
 
 
 class PlanStep(BaseModel):
-    agent: Literal["retrieval", "code"]
+    agent: Literal["retrieval", "code", "sql"]
     question: str = Field(min_length=1, description="Complete, can be understood alone")
 
 
@@ -90,4 +90,10 @@ def combine(answers: list[Answer]) -> Answer:
         attempts=max(c.attempts for c in done),
         inputs=[i for c in done for i in c.inputs],
     ) if done else None  # fmt: skip
-    return Answer(outcome="answered", claims=claims, reason=missing, calculation=calculation)
+    return Answer(
+        outcome="answered",
+        claims=claims,
+        reason=missing,
+        calculation=calculation,
+        queries=[q for a in answers for q in a.queries],
+    )
