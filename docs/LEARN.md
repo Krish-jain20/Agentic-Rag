@@ -96,3 +96,13 @@ After every push, GitHub runs all test questions through the search and stops th
 The model writes one SELECT for a database with about 100,000 real orders, and after an error it may correct it twice. Safety does not depend on the prompt: PostgreSQL itself gives this user only the right to read seven tables, for at most 5 seconds. When a question uses "our own definition", the planner first lets the reading agent find it, and the SQL agent gets that page.
 
 **Interview question:** The model writes `DROP TABLE orders`. Which walls does this query hit, and which one would be enough alone?
+
+## U8: hidden instructions
+A model cannot tell the difference between text that informs and text that gives orders, so a PDF can carry an attack. Code removes what a person cannot see, marks what looks like an order, and stops the document from closing its own frame in the prompt. The strongest protection is elsewhere: even a model that obeys can only write in a sandbox without secrets and read from a database without rights.
+
+**Interview question:** Your pattern list finds "ignore your rules". How would an attacker get past it, and what still protects you then?
+
+## Finish: the search page
+One number, the moment, decides where every slip of paper lies, so the same code can play, stop and rewind. The positions come from saved ranks of a real search. A test checks that no slip leaves the stage and that only equal passages come together.
+
+**Interview question:** Why does reciprocal rank fusion use ranks and not the scores of the two searches?

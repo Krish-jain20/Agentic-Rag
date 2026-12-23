@@ -92,7 +92,7 @@ export function AgentGraph({ state }: { state: GraphState }) {
       viewBox={layout.box}
       role="img"
       aria-label={names.length ? `Steps so far: ${names.join(", then ")}` : "The steps of the system. Nothing is running."}
-      className="block w-full overflow-visible"
+      className="block aspect-[343/334] w-full overflow-visible min-[761px]:aspect-[1220/206]"
     >
       {EDGES.map((edge) => (
         <path key={edge.join()} d={line(layout, edge)} fill="none" className="stroke-night-up" strokeWidth={2} />

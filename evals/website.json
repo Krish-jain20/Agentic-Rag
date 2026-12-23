@@ -29,5 +29,16 @@
     { "label": "Base", "file": "2026-12-23-ca54263-base-v1-trace.json" }
   ],
   "fallback": "2026-12-23-072b78c-u7-fallback.json",
-  "speed": "2026-12-23-ce4749c-u9-speed.json"
+  "speed": "2026-12-23-ce4749c-u9-speed.json",
+  "ranks": "2026-12-23-c58f770-pipeline.json",
+  "guard": "2026-12-23-3564e4b-u8-guard.json",
+  "attacks": null,
+  "upgrades": [
+    { "name": "Planner and second search", "asks": "Questions with several parts, right by code", "before": ["2026-12-23-9e7b2f5-u5-before.json", "multi_part"], "after": ["2026-12-23-bc9b35e-u3-again.json", "multi_part"] },
+    { "name": "Second search", "asks": "Questions without an answer, still refused", "before": null, "after": ["2026-12-23-bc9b35e-u3-again.json", "correct_refusals"] },
+    { "name": "Claim check", "asks": "Claims with a wrong page, noticed", "before": null, "after": ["2026-12-23-0d81762-u4-fast-claims.json", "wrong_page_caught"] },
+    { "name": "Claim check", "asks": "Claims with a changed number, noticed", "before": null, "after": ["2026-12-23-0d81762-u4-fast-claims.json", "wrong_number_caught"] },
+    { "name": "Claim check", "asks": "Real claims that got a warning, fewer is better", "before": ["2026-12-23-acf89b9-u4-claims.json", "saved_claims_flagged"], "after": ["2026-12-23-0d81762-u4-fast-claims.json", "saved_claims_flagged"] },
+    { "name": "Order database", "asks": "SQL questions right by code. The sixth is not measured yet", "before": null, "after": ["2026-12-23-f1b2a2b-u11-sql.json", "correct_by_code"] }
+  ]
 }

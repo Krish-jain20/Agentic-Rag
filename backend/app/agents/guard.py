@@ -26,7 +26,8 @@ TAG = re.compile(
 ADDRESS = re.compile(r"https?://|www\.|\S+@\S+\.\w", re.IGNORECASE)
 
 SAFE_MODULES = {
-    "calendar", "collections", "datetime", "decimal", "fractions", "itertools", "math", "statistics",
+    "calendar", "collections", "datetime", "decimal",
+    "fractions", "itertools", "math", "statistics",
 }  # fmt: skip
 UNSAFE_NAMES = {"open", "exec", "eval", "compile", "input", "globals", "breakpoint", "__import__"}
 

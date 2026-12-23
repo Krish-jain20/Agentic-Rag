@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/google-sans-flex/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
+import localFont from "next/font/local";
 import { Nav } from "@/components/nav";
+
+// Loaded early and with a fallback of the same width, so the text does not jump
+const flex = localFont({
+  src: "../node_modules/@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2",
+  weight: "1 1000",
+  variable: "--font-flex",
+});
 
 export const metadata: Metadata = {
   title: { default: "Quintal knowledge desk", template: "%s | Quintal knowledge desk" },
@@ -13,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={flex.variable}>
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="btn btn-main absolute left-4 z-50 -translate-y-24 focus:translate-y-4">
           Skip to content

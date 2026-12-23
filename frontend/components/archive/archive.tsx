@@ -185,6 +185,14 @@ export function Archive(props: ArchiveProps) {
     };
 
     let ratio = 1;
+    let shade = 0; // how dark the page is, in percent
+    let late = 0; // frames in a row that took too long
+    let coarse = !mouse; // a slow device draws fewer pixels while things move, and a sharp picture at rest
+    const resize = () => {
+      ratio = coarse ? 1 : Math.min(2, devicePixelRatio || 1);
+      element.width = Math.round(width * ratio);
+      element.height = Math.round(height * ratio);
+    };
     let drawn: { i: number; x: number; y: number; c: Corner }[] = [];
     const inside = (d: (typeof drawn)[number], x: number, y: number) => {
       const [px, py] = [x - d.x, y - d.y];
@@ -198,7 +206,13 @@ export function Archive(props: ArchiveProps) {
       frame = 0;
       if (!g || !width) return;
       const calm = still.matches;
-      const step = Math.min(0.05, (time - (last || time)) / 1000);
+      const gap = time - (last || time);
+      const step = Math.min(0.05, gap / 1000);
+      late = gap > 30 && gap < 500 ? late + 1 : 0;
+      if (late === 4 && !coarse) {
+        coarse = true;
+        resize();
+      }
       last = time;
       const { full, hidden } = latest.current;
       const wanted = latest.current.scene.current;
@@ -213,7 +227,8 @@ export function Archive(props: ArchiveProps) {
       const at = (index: number) => (index === 1 && blade < 1 ? cutAt(layoutAt(6), layoutAt(1), bladeAt(r)) : layoutAt(index));
       const target = between(at(from), at(from + 1), scene - from);
       const { night } = latest.current;
-      if (night) document.documentElement.style.setProperty("--night", `${Math.round(night(scene) * 100)}%`);
+      const dark = night ? Math.round(night(scene) * 100) : shade;
+      if (dark !== shade) document.documentElement.style.setProperty("--night", `${(shade = dark)}%`);
       const inDrawer = Math.max(0, 1 - scene * 3);
 
       pointer.dx += ((pointer.inside && !calm ? pointer.x / width - 0.5 : 0) - pointer.dx) * (1 - Math.exp(-step * 5));
@@ -248,9 +263,9 @@ export function Archive(props: ArchiveProps) {
         for (const key of KEYS) {
           const end = key === "y" ? y : key === "tilt" ? tilt : key === "alpha" ? alpha : goal[key];
           const slow = key === "mark" ? speed * 0.45 : speed;
-          const gap = end - current[key];
+          const rest = end - current[key];
           const tiny = key === "x" || key === "y" || key === "z" || key === "width" ? 0.08 : 0.002;
-          current[key] = Math.abs(gap) < tiny ? end : current[key] + gap * (calm ? 1 : slow);
+          current[key] = Math.abs(rest) < tiny ? end : current[key] + rest * (calm ? 1 : slow);
           if (current[key] !== end) moving = true;
         }
       });
@@ -282,7 +297,14 @@ export function Archive(props: ArchiveProps) {
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
       labels(r, inDrawer, full);
       if (moving || entering) request();
-      else last = 0;
+      else {
+        last = late = 0;
+        if (coarse) {
+          coarse = false;
+          resize();
+          request();
+        }
+      }
     }
 
     function labels(r: Region, inDrawer: number, full: ArchiveProps["full"]) {
@@ -381,9 +403,7 @@ export function Archive(props: ArchiveProps) {
 
     const size = new ResizeObserver(([entry]) => {
       ({ width, height } = entry!.contentRect);
-      ratio = Math.min(2, devicePixelRatio || 1);
-      element.width = Math.round(width * ratio);
-      element.height = Math.round(height * ratio);
+      resize();
       request();
     });
     size.observe(element);

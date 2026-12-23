@@ -1,7 +1,7 @@
 # Progress
 
 **Part:** UPGRADES
-**Current step:** U11 is built, 5 of its 6 questions are measured. Stopped at 400 model calls. Waiting for the owner: sql-06, U8 (attacks) and the final run
+**Current step:** everything that needs no model call is finished. Open: the runs that need the Gemini key (below), grading by hand, the video and the deployment
 **Status:** BASE is complete and measured. The owner has seen it and chosen the look, so the upgrades have started
 
 ## Results by version
@@ -12,7 +12,7 @@
 | U1, hybrid search | v1_40, 28 questions with a source page | 0.9107 (25/28 with every page found) | 0.7893 | Not measured yet | Not measured yet | search only: 82.4 ms | `evals/results/2026-12-23-a994118-u1-hybrid-retrieval.json` |
 | U2, + reranking | v1_40, 28 questions with a source page | 0.9464 (26/28 with every page found) | 0.8690 | Not measured yet | Not measured yet | search only: 705.0 ms | `evals/results/2026-12-23-576baeb-u2-rerank10-retrieval.json` |
 
-**LLM calls used today (2026-12-23):** 400 of 400. The owner decided to stop at 400: the attack tests (U8) and the final run wait for a new answer
+**LLM calls used today (2026-12-23):** 402. The owner allowed about 60 more for the attack tests, then Google's daily limit was reached after 2, and the owner asked to finish without the key
 
 ## Known problems
 - Git tags `b0`, `b0b`, `b1`, `b2` exist only in the build workspace: pushing a tag was refused. The commits are named B0, B0b, B1, B2.
@@ -48,3 +48,11 @@
 - **U10** (2026-12-23): `make gate` runs in CI after every push and compares the search with saved scores. [Pull request 1](https://github.com/Krish-jain20/Agentic-Rag/pull/1) turned the reranker off, and the gate stopped it (closed, never merged). GitHub got the same scores as this workspace. To make a failed check also lock the merge button, the owner must switch on branch protection for `main` in the repository settings.
   - The gate first stopped our own version: equal scores came back in a random order. Fixed, see `docs/DECISIONS.md`.
 - **U11** (2026-12-23, not finished): PostgreSQL with 99,441 real orders, a user who can only read, and an SQL agent in the same plan as the others. All 6 expected answers were worked out again with separate queries and are correct. 5 of 6 SQL questions asked, 5 right by code. `make orders` fills the database, `make test-attacks` attacks it. `/ask` shows the query and marks the rows that prove a claim.
+- **U8** (2026-12-23, half measured): 8 attacks, 6 of them in copies of our PDFs. By code: 4 never reach the model, 3 arrive with a warning, 1 is stopped by the prompt alone (`2026-12-23-3564e4b-u8-guard.json`). How many reach their goal is not measured yet. `/security` replays them.
+- **Finish** (2026-12-23): `/pipeline`, `/how-it-works`, upgrade table on `/proof`, README, `docs/DEPLOY.md`, `make grading-sheet`.
+
+## Open runs, when model calls are available
+Set `LLM_REQUESTS_PER_DAY` first. Every run saves its progress and continues after a limit.
+1. `make eval-attacks VERSION=u8-after`: about 25 calls. Then name the file in `evals/website.json` under `attacks`. "Before" needs commit `c58f770`.
+2. `make eval VERSION=final`: 34 questions, about 120 calls. Add it to `answers` in `evals/website.json`.
+3. SQL question 6: `python -m evals.runners.answers --sql --version final-sql` in the tools container, about 20 calls for all six.

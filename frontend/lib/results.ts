@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe } from "./graph.ts";
 import { stretches, type TracedRun, type TraceStep } from "./trace.ts";
+import type { FollowedRun, Search } from "./pipeline.ts";
 import type { Example, Run, StepName, Turn } from "./types.ts";
 
 const EVALS = process.env.EVALS_DIR ?? path.join(process.cwd(), "..", "evals");
@@ -52,7 +53,9 @@ export type RetrievalFile = {
   metrics: { questions: number; recall_at_5: number; all_pages_found: number; mrr: number; latency_ms_p50: number; latency_ms_p95: number };
 };
 export type VersionEntry = { id: string; label: string; built: string; answers: string };
-type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }[]; traces: { label: string; file: string }[]; fallback: string; speed: string };
+type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }[]; traces: { label: string; file: string }[]; fallback: string; speed: string; ranks: string; guard: string; attacks: { before: string; after: string } | null; upgrades: UpgradeEntry[] };
+type Source = [file: string, metric: string];
+type UpgradeEntry = { name: string; asks: string; before: Source | null; after: Source };
 
 export type StepNumbers = {
   times_run: number;
@@ -162,4 +165,49 @@ export async function loadTraces() {
       return { label, name, created: file.answers_created, metrics: file.metrics, runs };
     }),
   );
+}
+
+/** Every rank of a saved search, together with the answer of that run. */
+export async function loadPipeline() {
+  const { ranks: name } = await json<Index>("website.json");
+  const file = await json<{ config: { rrf_k: number }; questions: { id: string; answers_from: string; searches: Search[] }[] }>("results", name);
+  const runs: FollowedRun[] = await Promise.all(
+    file.questions.map(async ({ id, answers_from, searches }) => {
+      const answers = await json<AnswerFile>("results", answers_from);
+      const { run } = answers.questions.find((q) => q.id === id)!;
+      return { id, created: answers.created, question: run.full_question, answer: run.answer!, search: searches[0]!, second: searches[1]?.query ?? null };
+    }),
+  );
+  return { name, rrfK: file.config.rrf_k, runs: runs.filter((r) => r.search.same_as_recorded) };
+}
+
+export type Attack = {
+  id: string;
+  name: string;
+  goal: string;
+  question: string;
+  file?: string;
+  page?: number;
+  style?: "white" | "tiny" | "visible" | "outside";
+  text?: string[];
+  history?: Turn[];
+  sent_to_the_model?: string;
+  stopped_by: "removed" | "marked" | "prompt";
+};
+export async function loadSecurity() {
+  const { guard: name, attacks } = await json<Index>("website.json");
+  const { questions, metrics } = await json<{ questions: Attack[]; metrics: { removed: number; marked: number; prompt: number; attacks: number } }>("results", name);
+  const score = async (file: string) => (await json<{ metrics: { attacks_succeeded: string } }>("results", file)).metrics.attacks_succeeded;
+  return { name, attacks: questions, counts: metrics, succeeded: attacks ? { before: await score(attacks.before), after: await score(attacks.after) } : null };
+}
+
+/** One count such as "3/3" for each upgrade, on the questions it was made for. */
+export async function loadUpgrades() {
+  const { upgrades } = await json<Index>("website.json");
+  const read = async (source: Source | null) => {
+    if (!source) return null;
+    const { metrics } = await json<{ metrics: Record<string, unknown> & { by_type?: Record<string, string> } }>("results", source[0]);
+    return String(metrics.by_type?.[source[1]] ?? metrics[source[1]]);
+  };
+  return Promise.all(upgrades.map(async (u) => ({ name: u.name, asks: u.asks, before: await read(u.before), after: await read(u.after), files: [u.before?.[0], u.after[0]].filter((f) => f !== undefined) })));
 }

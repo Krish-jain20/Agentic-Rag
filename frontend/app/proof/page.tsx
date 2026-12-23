@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ProofBoard, type BoardVersion, type Tile } from "@/components/proof/proof-board";
 import { RetrievalTable } from "@/components/proof/retrieval-table";
-import { type AnswerFile, loadProof } from "@/lib/results";
+import { UpgradeTable } from "@/components/proof/upgrade-table";
+import { type AnswerFile, loadProof, loadUpgrades } from "@/lib/results";
 
 export const metadata: Metadata = { title: "Proof" };
 
@@ -54,7 +55,7 @@ function board(entry: { id: string; label: string; built: string; answers: strin
 }
 
 export default async function ProofPage() {
-  const { cases, versions, retrieval } = await loadProof();
+  const [{ cases, versions, retrieval }, upgrades] = await Promise.all([loadProof(), loadUpgrades()]);
   const tiles: Tile[] = cases.map(({ id, type, question, expected_answer }) => ({ id, type, question, expected: expected_answer }));
   return (
     <div className="mx-auto max-w-[1320px] px-4 pt-14 pb-24 sm:px-[3vw] min-[87.5rem]:px-0">
@@ -68,6 +69,7 @@ export default async function ProofPage() {
         </div>
       </ProofBoard>
       <RetrievalTable rows={retrieval} />
+      <UpgradeTable rows={upgrades} />
     </div>
   );
 }
