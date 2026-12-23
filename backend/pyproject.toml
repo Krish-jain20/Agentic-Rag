@@ -33,7 +33,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", ".."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 
@@ -50,4 +50,9 @@ select = ["E", "F", "I", "UP", "B", "ASYNC", "S"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["app", "tests"]
+files = ["app", "tests", "../evals"]
+mypy_path = ".."
+explicit_package_bases = true
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "evals"]

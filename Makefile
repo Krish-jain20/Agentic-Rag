@@ -1,4 +1,4 @@
-.PHONY: up down test lint documents ingest eval-smoke eval
+.PHONY: up down test lint documents ingest eval-retrieval eval-smoke eval
 
 up:            ## Start Qdrant and the API, wait until both are healthy
 	docker compose up --build --detach --wait
@@ -10,7 +10,7 @@ test:          ## All unit tests. No key and no Docker needed
 	cd backend && uv run pytest -q
 
 lint:
-	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy
+	cd backend && uv run ruff check . ../evals && uv run ruff format --check . ../evals && uv run mypy
 
 documents:     ## Rebuild the synthetic PDFs and facts.yaml from the fixed seed
 	cd backend && uv run python ../data/generator/generate.py
@@ -18,8 +18,12 @@ documents:     ## Rebuild the synthetic PDFs and facts.yaml from the fixed seed
 ingest:        ## Fill Qdrant from data/documents. Needs `make up`
 	cd backend && uv run python -m app.ingestion.run
 
-eval-smoke:
-	@echo "Not built yet: arrives in B2" && exit 1
+# Search only: free, no key
+eval-retrieval: ## Example: make eval-retrieval VERSION=base
+	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.retrieval --version $(VERSION)
+
+eval-smoke:    ## 10 fixed questions. Answers are added in B3
+	cd backend && PYTHONPATH=.:.. uv run python -m evals.runners.retrieval --version smoke --smoke
 
 eval:
-	@echo "Not built yet: arrives in B2" && exit 1
+	@echo "Not built yet: end-to-end scoring arrives in B3" && exit 1
