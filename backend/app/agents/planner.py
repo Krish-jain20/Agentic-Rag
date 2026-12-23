@@ -67,7 +67,7 @@ async def make_plan(llm: LLM, question: str, recorder: Recorder) -> Plan:
 
 
 def same_fact(one: Claim, other: Claim) -> bool:
-    """Two steps often state one fact in slightly different words: same numbers, mostly same words."""
+    """Two steps often state one fact in other words: same numbers and mostly the same words."""
     a, b = words(one.text), words(other.text)
     return numbers(one.text) == numbers(other.text) and len(a & b) >= 0.6 * min(len(a), len(b))
 

@@ -87,10 +87,11 @@ async def test_listener_sees_every_step_start_and_end() -> None:
 
 @pytest.mark.parametrize("sure", [0.9, 0.1])
 async def test_unsupported_claim_stays_but_gets_a_warning(sure: float) -> None:
-    run, _, _ = await ask(plan("retrieval"), ANSWER, sure=sure)
+    own_words = ANSWER | {"claims": [{"text": "At most R$ 130.", "passages": [1]}]}
+    run, _, _ = await ask(plan("retrieval"), own_words, sure=sure)
     assert run.answer
     claim = run.answer.claims[0]
-    assert (claim.text, claim.supported) == ("R$ 130.", sure > 0.5)
+    assert (claim.text, claim.supported) == ("At most R$ 130.", sure > 0.5)
     assert bool(claim.warning) == (sure < 0.5)
 
 
