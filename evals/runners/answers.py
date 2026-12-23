@@ -139,7 +139,9 @@ def main() -> None:
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--cache", action="store_true", help="development run: reuse answers")
     args = parser.parse_args()
-    settings = get_settings().model_copy(update={"llm_cache": args.smoke or args.cache})
+    # Without the backup model: a score must not mix the answers of two models
+    alone = {"llm_fallback_model": "", "llm_retries": 2, "llm_timeout_seconds": 30}
+    settings = get_settings().model_copy(update=alone | {"llm_cache": args.smoke or args.cache})
     cases = without_sql(load(args.dataset))
     if args.smoke:
         cases = [c for c in cases if c.id in SMOKE_IDS]

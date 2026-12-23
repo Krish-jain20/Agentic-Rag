@@ -30,8 +30,11 @@ class Settings(BaseSettings):
 
     # Any LiteLLM model name works: groq/..., anthropic/..., openai/...
     llm_model: str = "gemini/gemini-3.5-flash-lite"
-    llm_timeout_seconds: float = 30
-    llm_retries: int = 2
+    # Answers when the main model is slow or fails. Empty: no backup. See DECISIONS.md, U7
+    llm_fallback_model: str = "gemini/gemini-3.1-flash-lite"
+    llm_fallback_seconds: float = 60  # after a switch, the backup is asked first for this long
+    llm_timeout_seconds: float = 10  # the slowest of 242 real calls took 7.0
+    llm_retries: int = 1  # for each model
     llm_requests_per_minute: int = 12
     llm_requests_per_day: int = 400
     llm_cache: bool = True  # turned off for final results and latency tests
@@ -63,9 +66,9 @@ class Settings(BaseSettings):
     visitor_per_day: int = 30
     site_token: SecretStr | None = None  # shared with our own website server, see api/ask.py
 
-    def api_key(self) -> str | None:
-        """The key that belongs to the provider named in llm_model."""
-        provider = self.llm_model.partition("/")[0]
+    def api_key(self, model: str) -> str | None:
+        """The key that belongs to the provider in the model's name."""
+        provider = model.partition("/")[0]
         key: SecretStr | None = getattr(self, f"{provider}_api_key", None)
         return key.get_secret_value() if key else None
 

@@ -1,12 +1,14 @@
 """The only place that talks to a language model.
 
 `complete` sends a prompt and returns a checked Pydantic object. It handles the cache, the free-tier
-limits, the timeout, a simple retry and the log. Change LLM_MODEL to use another provider.
+limits, the timeout, one retry, the backup model and the log. Change LLM_MODEL to use another
+provider.
 """
 
 import asyncio
 import hashlib
 import json
+import logging
 import time
 from collections import deque
 from collections.abc import Callable
@@ -21,6 +23,8 @@ from pydantic import BaseModel, ValidationError
 from app.config import Settings
 
 litellm.suppress_debug_info = True  # its hints hide our own error message
+
+logger = logging.getLogger(__name__)
 
 PROMPTS = Path(__file__).parent / "prompts"
 
@@ -47,6 +51,18 @@ class DailyLimitReached(ProviderUnavailable):
     """No calls left today. Save progress and continue tomorrow."""
 
 
+class OwnLimitReached(DailyLimitReached):
+    """Our own budget for today is used up."""
+
+
+class Try(BaseModel):
+    """One request to one model."""
+
+    model: str
+    problem: str = ""  # empty: it answered
+    latency_ms: float
+
+
 class LLMCall(BaseModel):
     step: str
     model: str
@@ -56,6 +72,7 @@ class LLMCall(BaseModel):
     waited_ms: float = 0  # time in our own free-tier queue, not part of the system's speed
     retries: int
     retry_reasons: list[str] = []
+    tries: list[Try] = []  # empty in runs from before the backup model (U7)
     cached: bool
 
 
@@ -97,7 +114,7 @@ class CallCounter:
         counts = self._read()
         day = f"{datetime.now(UTC):%Y-%m-%d}"
         if counts.get(day, 0) >= self._per_day:
-            raise DailyLimitReached(f"The limit of {self._per_day} calls a day is used up")
+            raise OwnLimitReached(f"The limit of {self._per_day} calls a day is used up")
         counts[day] = counts.get(day, 0) + 1
         self._path.parent.mkdir(parents=True, exist_ok=True)
         self._path.write_text(json.dumps(counts))
@@ -129,6 +146,7 @@ class LiteLLMClient:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
         self._cache = Path(settings.cache_dir) / "llm"
+        self._backup_first_until = 0.0
         self._throttle = Throttle(settings.llm_requests_per_minute)
         self._counter = CallCounter(
             Path(settings.cache_dir) / "llm_calls.json", settings.llm_requests_per_day
@@ -162,64 +180,100 @@ class LiteLLMClient:
         self, step: str, prompt: str, output: type[BaseModel], log: list[LLMCall]
     ) -> str:
         s = self._settings
-        schema = json.dumps(output.model_json_schema(), sort_keys=True)
-        key = hashlib.sha256(f"{s.llm_model}\n{schema}\n{prompt}".encode()).hexdigest()
-        cached = self._cache / f"{key}.json"
-        if s.llm_cache and cached.exists():
-            saved = json.loads(cached.read_text(encoding="utf-8"))
-            log.append(LLMCall(**saved["call"] | {"step": step, "cached": True}))
-            return str(saved["text"])
+        saved = self._saved(s.llm_model, prompt, output)
+        if s.llm_cache and saved.exists():
+            content = json.loads(saved.read_text(encoding="utf-8"))
+            log.append(LLMCall(**content["call"] | {"step": step, "cached": True}))
+            return str(content["text"])
 
-        response, reasons, latency_ms, waited_ms = await self._with_retry(prompt, output)
+        tries: list[Try] = []
+        response, waited_ms = await self._ask_models(prompt, output, tries)
         text = response.choices[0].message.content or ""
+        failed = [t.problem for t in tries if t.problem]
         call = LLMCall(
             step=step,
-            model=s.llm_model,
+            model=tries[-1].model,
             input_tokens=response.usage.prompt_tokens,
             output_tokens=response.usage.completion_tokens,
-            latency_ms=latency_ms,
+            latency_ms=tries[-1].latency_ms,
             waited_ms=waited_ms,
-            retries=len(reasons),
-            retry_reasons=reasons,
+            retries=len(failed),
+            retry_reasons=failed,
+            tries=tries,
             cached=False,
         )
         log.append(call)
         if s.llm_cache:
             self._cache.mkdir(parents=True, exist_ok=True)
-            cached.write_text(json.dumps({"text": text, "call": call.model_dump()}))
+            # Saved under the model that really answered
+            saved = self._saved(call.model, prompt, output)
+            saved.write_text(json.dumps({"text": text, "call": call.model_dump()}))
         return text
 
-    async def _with_retry(
-        self, prompt: str, output: type[BaseModel]
-    ) -> tuple[Any, list[str], float, float]:
+    def _saved(self, model: str, prompt: str, output: type[BaseModel]) -> Path:
+        schema = json.dumps(output.model_json_schema(), sort_keys=True)
+        key = hashlib.sha256(f"{model}\n{schema}\n{prompt}".encode()).hexdigest()
+        return self._cache / f"{key}.json"
+
+    async def _ask_models(
+        self, prompt: str, output: type[BaseModel], tries: list[Try]
+    ) -> tuple[Any, float]:
+        """The main model first, then the backup. Every try is written down in `tries`."""
         s = self._settings
-        api_key = s.api_key()
+        models = [s.llm_model] + ([s.llm_fallback_model] if s.llm_fallback_model else [])
+        if time.monotonic() < self._backup_first_until:
+            models.reverse()
+        waited_ms = 0.0
+        for model in models:
+            is_last = model == models[-1]
+            try:
+                response, waited = await self._ask_model(model, prompt, output, tries, is_last)
+                return response, waited_ms + waited
+            except OwnLimitReached:  # it protects the budget, so no backup may go around it
+                raise
+            except ProviderUnavailable as problem:
+                if is_last:
+                    raise
+                if model == s.llm_model:
+                    self._backup_first_until = time.monotonic() + s.llm_fallback_seconds
+                logger.warning("%s: %s. Asking %s", model, problem, models[-1])
+        raise AssertionError("unreachable")
+
+    async def _ask_model(
+        self, model: str, prompt: str, output: type[BaseModel], tries: list[Try], is_last: bool
+    ) -> tuple[Any, float]:
+        s = self._settings
+        api_key = s.api_key(model)
         if not api_key:
-            raise ProviderUnavailable(f"No API key in .env for {s.llm_model}")
-        reasons: list[str] = []
+            raise ProviderUnavailable(f"No API key in .env for {model}")
         waited_ms = 0.0
         for attempt in range(s.llm_retries + 1):
             waited_ms += await self._throttle.wait()
             self._counter.add()
             start = time.perf_counter()
+            problem = ""
             try:
                 response = await litellm.acompletion(
-                    model=s.llm_model,
+                    model=model,
                     messages=[{"role": "user", "content": prompt}],
                     response_format=output,
                     timeout=s.llm_timeout_seconds,
                     num_retries=0,  # we count and log every try ourselves
                     api_key=api_key,
                 )
-                latency_ms = round((time.perf_counter() - start) * 1000, 1)
-                return response, reasons, latency_ms, waited_ms
-            except TEMPORARY as error:
+                return response, waited_ms
+            except openai.APIError as error:
+                problem = type(error).__name__
+                if not isinstance(error, TEMPORARY):  # wrong key, wrong model name, ...
+                    raise ProviderUnavailable(f"Request refused: {problem}") from error
                 if "PerDay" in str(error):
                     raise DailyLimitReached("The provider's daily limit is used up") from error
-                reasons.append(type(error).__name__)
-                if attempt == s.llm_retries:
-                    raise ProviderUnavailable(f"{reasons[-1]} after {attempt + 1} tries") from error
-                await asyncio.sleep(2.0**attempt)
-            except openai.APIError as error:  # wrong key, wrong model name, ...
-                raise ProviderUnavailable(f"Request refused: {type(error).__name__}") from error
+                # A slow model has cost enough time already, if somebody else can answer
+                slow = isinstance(error, litellm.exceptions.Timeout) and not is_last
+                if slow or attempt == s.llm_retries:
+                    raise ProviderUnavailable(f"{problem} after {attempt + 1} tries") from error
+            finally:
+                latency_ms = round((time.perf_counter() - start) * 1000, 1)
+                tries.append(Try(model=model, problem=problem, latency_ms=latency_ms))
+            await asyncio.sleep(2.0**attempt)
         raise AssertionError("unreachable")

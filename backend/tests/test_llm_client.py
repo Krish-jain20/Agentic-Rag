@@ -48,7 +48,9 @@ def busy(text: str = "slow down") -> Exception:
 
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
-    base = Settings(_env_file=None, cache_dir=str(tmp_path), llm_requests_per_day=3)  # type: ignore[call-arg]
+    base = Settings(
+        _env_file=None, cache_dir=str(tmp_path), llm_requests_per_day=3, llm_fallback_model=""
+    )  # type: ignore[call-arg]
     return base.model_copy(update={"gemini_api_key": SecretStr("k")})
 
 
@@ -121,7 +123,7 @@ def test_key_follows_the_provider_and_stays_hidden() -> None:
     settings = Settings(
         _env_file=None, llm_model="groq/some-model", groq_api_key="g", gemini_api_key="secret"  # type: ignore[call-arg, arg-type]
     )  # fmt: skip
-    assert settings.api_key() == "g"
+    assert settings.api_key(settings.llm_model) == "g"
     assert "secret" not in repr(settings)
 
 
@@ -149,3 +151,104 @@ async def test_refused_request_is_not_retried(
     with pytest.raises(ProviderUnavailable, match="AuthenticationError"):
         await LiteLLMClient(settings).complete("s", "p", City, [])
     assert len(provider.requests) == 1
+
+
+MAIN, BACKUP = "gemini/main", "gemini/backup"
+
+
+def error(kind: str, text: str = "no") -> Exception:
+    made: Exception = getattr(litellm.exceptions, kind)(text, llm_provider="gemini", model="m")
+    return made
+
+
+@pytest.fixture
+def pair(settings: Settings) -> Settings:
+    names = {"llm_model": MAIN, "llm_fallback_model": BACKUP, "llm_requests_per_day": 20}
+    return settings.model_copy(update=names)
+
+
+def asked(provider: FakeProvider) -> list[str]:
+    return [r["model"] for r in provider.requests]
+
+
+async def test_the_backup_stays_out_when_the_main_model_works(
+    monkeypatch: pytest.MonkeyPatch, pair: Settings
+) -> None:
+    provider = install(monkeypatch, GOOD)
+    await LiteLLMClient(pair).complete("s", "p", City, [])
+    assert asked(provider) == [MAIN]
+
+
+@pytest.mark.parametrize(
+    ("failures", "models"),
+    [
+        ([error("ServiceUnavailableError")], [MAIN, MAIN]),  # one more try is enough
+        ([error("ServiceUnavailableError")] * 2, [MAIN, MAIN, BACKUP]),
+        ([error("Timeout")], [MAIN, BACKUP]),  # slow: no second try
+        ([busy("Quota PerDay")], [MAIN, BACKUP]),
+        ([error("AuthenticationError")], [MAIN, BACKUP]),
+        ([error("NotFoundError")], [MAIN, BACKUP]),
+    ],
+)
+async def test_which_model_answers_after_which_failure(
+    monkeypatch: pytest.MonkeyPatch, pair: Settings, failures: list[Exception], models: list[str]
+) -> None:
+    provider, log = install(monkeypatch, *failures, GOOD), list[LLMCall]()
+    assert (await LiteLLMClient(pair).complete("s", "p", City, log)).city == "Recife"
+    assert asked(provider) == models
+    assert log[0].model == models[-1]
+    assert [(t.model, t.problem) for t in log[0].tries] == [
+        *zip(models, [type(f).__name__ for f in failures], strict=False),
+        (models[-1], ""),
+    ]
+
+
+async def test_after_a_switch_the_backup_is_asked_first_for_a_while(
+    monkeypatch: pytest.MonkeyPatch, pair: Settings
+) -> None:
+    provider = install(monkeypatch, error("Timeout"), GOOD, GOOD, GOOD)
+    client = LiteLLMClient(pair)
+    await client.complete("s", "p1", City, [])
+    await client.complete("s", "p2", City, [])
+    client._backup_first_until = 0  # the minute is over
+    await client.complete("s", "p3", City, [])
+    assert asked(provider) == [MAIN, BACKUP, BACKUP, MAIN]
+
+
+async def test_the_main_model_helps_when_the_backup_fails_in_that_time(
+    monkeypatch: pytest.MonkeyPatch, pair: Settings
+) -> None:
+    provider = install(monkeypatch, error("Timeout"), GOOD, error("Timeout"), GOOD)
+    client = LiteLLMClient(pair)
+    await client.complete("s", "p1", City, [])
+    await client.complete("s", "p2", City, [])
+    assert asked(provider) == [MAIN, BACKUP, BACKUP, MAIN]
+
+
+async def test_both_models_down_is_a_clear_failure(
+    monkeypatch: pytest.MonkeyPatch, pair: Settings
+) -> None:
+    provider = install(monkeypatch, *[error("Timeout")] * 3)
+    with pytest.raises(ProviderUnavailable, match="Timeout after 2 tries"):
+        await LiteLLMClient(pair).complete("s", "p", City, [])
+    assert asked(provider) == [MAIN, BACKUP, BACKUP]
+
+
+async def test_the_backup_cannot_go_around_our_own_limit(
+    monkeypatch: pytest.MonkeyPatch, pair: Settings
+) -> None:
+    provider = install(monkeypatch, error("Timeout"), GOOD)
+    client = LiteLLMClient(pair.model_copy(update={"llm_requests_per_day": 1}))
+    with pytest.raises(DailyLimitReached):
+        await client.complete("s", "p", City, [])
+    assert asked(provider) == [MAIN]
+
+
+async def test_an_answer_of_the_backup_is_not_saved_as_one_of_the_main_model(
+    monkeypatch: pytest.MonkeyPatch, pair: Settings
+) -> None:
+    provider, log = install(monkeypatch, error("Timeout"), GOOD, GOOD), list[LLMCall]()
+    await LiteLLMClient(pair).complete("s", "p", City, log)
+    await LiteLLMClient(pair).complete("s", "p", City, log)
+    assert asked(provider) == [MAIN, BACKUP, MAIN]
+    assert [c.cached for c in log] == [False, False]

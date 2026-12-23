@@ -159,3 +159,17 @@ Record choices and things that did not work. This is interview material.
 - Measured effect (`2026-12-23-ca54263-base-v1-trace.json`, from the saved base run): for all 34 questions the calls and tokens add up, and the steps explain at least 99.6% of the time. Rule met. **Kept.** One live run of the current version: `2026-12-23-ca54263-u6-live-trace.json`.
 - What it showed: the model takes 75% of the time, failed calls and the pauses after them 22%, our own code 3%. The slowest answer (14.0 s) waited 6.6 s for a normal router call and then lost most of 7.3 s to a failed call. So making our own search faster would help nobody, and a better reaction to a slow or failing provider would. That is U7.
 - What would change our mind: more than one server, where one place for all traces is needed.
+
+**2026-12-23, U7: a backup model that takes over when the main one is slow or fails**
+- Problem: failed calls and the pauses after them take 22% of the time (U6), and if the main model stays down, every question fails.
+- Options: LiteLLM's own router; a proxy container; a few lines in our one LLM function.
+- Choice and why: our own lines, because the rule must be easy to explain and every failed try must be in the trace.
+- The rule:
+  - A busy or broken main model gets one more try after 1 second. Then the backup answers.
+  - A main model that does not answer within 10 seconds gets no second try. The slowest of 242 real calls that were saved so far took 7.0 seconds, so 10 seconds does not cut off normal answers.
+  - A used-up daily quota, a wrong key or a wrong model name goes to the backup at once.
+  - After a switch the backup is asked first for 60 seconds, so the next calls of the same question do not wait for the broken model again. If the backup fails too, the main model gets a chance.
+  - Our own daily limit stops everything. It protects the budget, so no backup may go around it.
+- Backup: `gemini-3.1-flash-lite`, because we have only a Gemini key. Google counts limits for each model, so it helps with a used-up quota or one broken model. It does **not** help when all of Google is down. For that, set `LLM_FALLBACK_MODEL` to another provider and add its key. Google may shut this model down from 7 May 2027.
+- The test questions run without the backup. Otherwise a score could mix the answers of two models without saying so.
+- Rule, written before the measurement: keep it if a question is answered in under 30 seconds while the main model does not answer at all, and all failure tests with fake providers pass.
