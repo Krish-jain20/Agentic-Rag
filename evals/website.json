@@ -25,5 +25,6 @@
   "traces": [
     { "label": "Current version", "file": "2026-12-23-ca54263-u6-live-trace.json" },
     { "label": "Base", "file": "2026-12-23-ca54263-base-v1-trace.json" }
-  ]
+  ],
+  "fallback": "2026-12-23-072b78c-u7-fallback.json"
 }

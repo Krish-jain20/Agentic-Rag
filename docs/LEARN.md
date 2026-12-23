@@ -76,3 +76,8 @@ The router could pick only one agent, so a question that needs reading and calcu
 Every step of a run saves its start, its length, its model calls and its tokens, and a small report checks that these parts add up to the whole. For 34 questions the model took 75% of the time, failed calls and pauses 22%, and our own code only 3%. So the next useful step is not a faster search but a better reaction when the provider is slow or fails.
 
 **Interview question:** Your p95 is more than four times your p50. How do you find out why?
+
+## U7: Backup model
+When the main model fails twice, or does not answer in 10 seconds, the same prompt goes to a second model, and for one minute new prompts go there first. I tested it with a main model that takes requests and never answers: the question was right after 13 seconds, and before this step it failed after 93 seconds. Both models come from Google, so this does not help when all of Google is down.
+
+**Interview question:** Why does the system remember for one minute that the main model failed?

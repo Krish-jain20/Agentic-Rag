@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Fallback } from "@/components/reliability/fallback";
 import { StepTable } from "@/components/reliability/step-table";
 import { TraceDesk } from "@/components/reliability/trace-desk";
-import { loadTraces } from "@/lib/results";
+import { loadFallback, loadTraces } from "@/lib/results";
 import { shares } from "@/lib/trace";
 
 export const metadata: Metadata = { title: "Reliability" };
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Reliability" };
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
 export default async function ReliabilityPage() {
-  const files = await loadTraces();
+  const [files, fallback] = await Promise.all([loadTraces(), loadFallback()]);
   const full = files.find((f) => f.metrics.questions > 1);
   const { model, retry, own } = shares(full?.runs ?? []);
   return (
@@ -24,6 +25,7 @@ export default async function ReliabilityPage() {
       )}
       <TraceDesk files={files.map(({ label, name, created, metrics, runs }) => ({ label, name, created, runs, p50: metrics.latency_ms_p50, p95: metrics.latency_ms_p95 }))} />
       {full && <StepTable label={full.label} name={full.name} questions={full.metrics.questions} steps={full.metrics.by_step} />}
+      <Fallback {...fallback} />
     </div>
   );
 }

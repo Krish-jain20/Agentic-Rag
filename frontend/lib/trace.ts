@@ -1,4 +1,4 @@
-import type { StepName } from "./types.ts";
+import type { Run, StepName } from "./types.ts";
 
 /** Mirrors backend/app/agents/trace.py. `words` is one sentence made from the saved details. */
 export type TraceStep = {
@@ -45,4 +45,23 @@ export function shares(runs: TracedRun[]) {
   const model = steps.reduce((n, s) => n + s.model_ms, 0) / total;
   const retry = steps.reduce((n, s) => n + s.retry_ms, 0) / total;
   return { model, retry, own: 1 - model - retry };
+}
+
+export type Lane = "own" | "main" | "backup";
+export type Stretch = { lane: Lane; from: number; to: number; step: string; problem: string };
+
+/** Who had the question at which time: our own code, the main model or the backup. */
+export function stretches(steps: Omit<TraceStep, "words">[], calls: Run["calls"], main: string): Stretch[] {
+  const left = [...calls];
+  return steps.flatMap(({ name, started_ms, duration_ms }) => {
+    let time = started_ms;
+    const found: Stretch[] = [];
+    while (left[0]?.step === name) {
+      for (const { model, problem, latency_ms } of left.shift()!.tries ?? []) {
+        found.push({ lane: model === main ? "main" : "backup", from: time, to: time + latency_ms, step: name, problem });
+        time += latency_ms;
+      }
+    }
+    return found.length ? found : [{ lane: "own" as const, from: started_ms, to: started_ms + duration_ms, step: name, problem: "" }];
+  });
 }

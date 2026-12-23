@@ -1,0 +1,296 @@
+{
+  "version": "u7-fallback",
+  "created": "2026-12-23T13:41:53+00:00",
+  "git_sha": "072b78c",
+  "kind": "fallback",
+  "dataset": "v1_40",
+  "question": "fact-01",
+  "before": {
+    "main_model": "openai/main-model-that-never-answers",
+    "backup_model": null,
+    "timeout_seconds": 30,
+    "answered": false,
+    "correct_by_code": false,
+    "error": "Timeout after 3 tries",
+    "total_ms": 93146.1,
+    "requests_to_the_broken_model": 3,
+    "steps": [],
+    "run": {
+      "question": "How many days after a trip ends can I still send my expense claim?",
+      "full_question": "",
+      "route": "",
+      "steps": [],
+      "calls": [],
+      "passages": [],
+      "answer": null
+    }
+  },
+  "after": {
+    "main_model": "openai/main-model-that-never-answers",
+    "backup_model": "gemini/gemini-3.1-flash-lite",
+    "timeout_seconds": 10.0,
+    "answered": true,
+    "correct_by_code": true,
+    "error": null,
+    "total_ms": 13242.9,
+    "requests_to_the_broken_model": 1,
+    "steps": [
+      {
+        "name": "rewrite",
+        "started_ms": 6.6,
+        "duration_ms": 0.0,
+        "model_ms": 0.0,
+        "retry_ms": 0.0,
+        "calls": 0,
+        "cached_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retries": 0
+      },
+      {
+        "name": "plan",
+        "started_ms": 7.4,
+        "duration_ms": 11849.6,
+        "model_ms": 1159.9,
+        "retry_ms": 10689.7,
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 517,
+        "output_tokens": 35,
+        "retries": 1
+      },
+      {
+        "name": "search",
+        "started_ms": 11867.2,
+        "duration_ms": 663.3,
+        "model_ms": 0.0,
+        "retry_ms": 0.0,
+        "calls": 0,
+        "cached_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retries": 0
+      },
+      {
+        "name": "write_answer",
+        "started_ms": 12530.6,
+        "duration_ms": 707.8,
+        "model_ms": 705.9,
+        "retry_ms": 0.0,
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1370,
+        "output_tokens": 67,
+        "retries": 0
+      },
+      {
+        "name": "check_claims",
+        "started_ms": 13242.6,
+        "duration_ms": 0.3,
+        "model_ms": 0.0,
+        "retry_ms": 0.0,
+        "calls": 0,
+        "cached_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "retries": 0
+      }
+    ],
+    "run": {
+      "question": "How many days after a trip ends can I still send my expense claim?",
+      "full_question": "How many days after a trip ends can I still send my expense claim?",
+      "route": "retrieval",
+      "steps": [
+        {
+          "name": "rewrite",
+          "started_ms": 6.6,
+          "duration_ms": 0.0,
+          "detail": {
+            "changed": false
+          }
+        },
+        {
+          "name": "plan",
+          "started_ms": 7.4,
+          "duration_ms": 11849.6,
+          "detail": {
+            "steps": [
+              {
+                "agent": "retrieval",
+                "question": "How many days after a trip ends can I still send my expense claim?"
+              }
+            ]
+          }
+        },
+        {
+          "name": "search",
+          "started_ms": 11867.2,
+          "duration_ms": 663.3,
+          "detail": {
+            "query": "How many days after a trip ends can I still send my expense claim?",
+            "passages": [
+              {
+                "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+                "file": "POL-TRV-005_travel-and-expenses.pdf",
+                "page": 2,
+                "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Claiming expenses\nClaims must be sent within 20 calendar days after the trip ends. Every claim above R$ 30 needs a\nreceipt. A photo of the receipt is enough. Late claims need a written reason and are paid only if the\ndirector agrees.\n5. Using your own car\nPrivate car use is paid at R$ 1.15 per kilometre. Parking and tolls are paid separately with a receipt.\nFines are never paid back.\n6. Working with sellers\nMeals with sellers are allowed when the names of all guests are on the claim. Gifts to sellers are\nlimited to R$ 100 per person per year.",
+                "score": 7.006442546844482
+              },
+              {
+                "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+                "file": "POL-TRV-005_travel-and-expenses.pdf",
+                "page": 3,
+                "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee stays two nights in Recife, a capital city, for R$ 400 per night. This is inside the\nhotel limit. Dinner costs R$ 90 and lunch R$ 50 on the same day, so R$ 10 of the meals are not paid\nback.\nCase B. An employee visits a seller in Campinas, which is not a capital city, and finds only a hotel for\nR$ 350. The travel desk confirms in writing that no cheaper room was free. The higher price is then\npaid in full.\nCase C. A trip was planned for R$ 3,900 and ends up at R$ 4,300 because of a changed flight. The\ndirector approves the extra cost after the trip, with the reason on the claim.\nCase D. An employee adds two private days to a work trip. The company pays the travel cost that the\nwork trip alone would have had. The private nights and meals are not part of the claim.\n8. Steps for a claim\nOpen the expense tool and create one claim per trip. Add each receipt with its date and type. Choose\nthe city, so that the tool can compare the amount with the daily limit. Write one sentence for every\namount above the limit. Send the claim to your manager, who checks the purpose of the trip. Finance\nthen checks the receipts and pays with the next salary run.\nReceipts in another language need a short translation of the main words. A card statement is not a\nreceipt, because it does not show what was bought. When a receipt is lost, write a note with the\nplace, the date and the amount. This is accepted twice per year.\n9. Staying safe\nSend your travel plan to your manager. Do not work on customer data in trains or cafés where others\ncan see the screen. If a trip becomes unsafe because of weather or strikes, change the booking first\nand ask for approval later. The",
+                "score": -5.05147123336792
+              },
+              {
+                "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+                "file": "POL-TRV-005_travel-and-expenses.pdf",
+                "page": 1,
+                "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nTravel and Expenses Policy POL-TRV-005\n1. Before you travel\nPolicy ID: POL-TRV-005. Effective from 1 March 2025. Owner: People Team. Book through the travel\nportal at least 10 days before departure. Trips that cost more than R$ 4,000 in total need approval\nfrom a director. Shorter notice is allowed for incidents and customer emergencies.\n2. Daily limits\nExpense Capital cities Other cities\nHotel, per night R$ 420 R$ 310\nMeals, per day R$ 130 R$ 95\nLocal transport, per day R$ 80 R$ 60\nAlcohol is not paid back. Tips up to 10% are accepted when they appear on the receipt.\n3. Flights and trains\nEconomy class is used for all flights. A flexible ticket is allowed only when the meeting date may still\nchange. Trains may be booked in first class when the price is not higher than the flight.",
+                "score": -5.799294471740723
+              },
+              {
+                "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#1",
+                "file": "POL-PAY-018_payment-methods.pdf",
+                "page": 3,
+                "text": "number\nof instalments is taken from the card payment. Vouchers are shown on their own line. Values are\nshown in reais and never converted. When a report compares two periods, it must say whether\nchargebacks have already been taken out, because they arrive up to ninety days after the order.",
+                "score": -6.161959648132324
+              },
+              {
+                "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#1",
+                "file": "POL-TRV-005_travel-and-expenses.pdf",
+                "page": 3,
+                "text": ". Staying safe\nSend your travel plan to your manager. Do not work on customer data in trains or cafés where others\ncan see the screen. If a trip becomes unsafe because of weather or strikes, change the booking first\nand ask for approval later. The travel desk can be reached at any hour during a trip. Employees who\ndrive must stop after two hours for at least fifteen minutes.",
+                "score": -6.953115940093994
+              }
+            ]
+          }
+        },
+        {
+          "name": "write_answer",
+          "started_ms": 12530.6,
+          "duration_ms": 707.8,
+          "detail": {
+            "outcome": "answered"
+          }
+        },
+        {
+          "name": "check_claims",
+          "started_ms": 13242.6,
+          "duration_ms": 0.3,
+          "detail": {
+            "verdicts": [
+              {
+                "supported": true,
+                "reason": "",
+                "entailment": null
+              }
+            ]
+          }
+        }
+      ],
+      "calls": [
+        {
+          "step": "plan",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "input_tokens": 517,
+          "output_tokens": 35,
+          "latency_ms": 1159.9,
+          "waited_ms": 0.0,
+          "retries": 1,
+          "retry_reasons": [
+            "Timeout"
+          ],
+          "tries": [
+            {
+              "model": "openai/main-model-that-never-answers",
+              "problem": "Timeout",
+              "latency_ms": 10686.1
+            },
+            {
+              "model": "gemini/gemini-3.1-flash-lite",
+              "problem": "",
+              "latency_ms": 1159.9
+            }
+          ],
+          "cached": false
+        },
+        {
+          "step": "write_answer",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "input_tokens": 1370,
+          "output_tokens": 67,
+          "latency_ms": 705.9,
+          "waited_ms": 0.0,
+          "retries": 0,
+          "retry_reasons": [],
+          "tries": [
+            {
+              "model": "gemini/gemini-3.1-flash-lite",
+              "problem": "",
+              "latency_ms": 705.9
+            }
+          ],
+          "cached": false
+        }
+      ],
+      "passages": [
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 2,
+          "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Claiming expenses\nClaims must be sent within 20 calendar days after the trip ends. Every claim above R$ 30 needs a\nreceipt. A photo of the receipt is enough. Late claims need a written reason and are paid only if the\ndirector agrees.\n5. Using your own car\nPrivate car use is paid at R$ 1.15 per kilometre. Parking and tolls are paid separately with a receipt.\nFines are never paid back.\n6. Working with sellers\nMeals with sellers are allowed when the names of all guests are on the claim. Gifts to sellers are\nlimited to R$ 100 per person per year.",
+          "score": 7.006442546844482
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 3,
+          "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee stays two nights in Recife, a capital city, for R$ 400 per night. This is inside the\nhotel limit. Dinner costs R$ 90 and lunch R$ 50 on the same day, so R$ 10 of the meals are not paid\nback.\nCase B. An employee visits a seller in Campinas, which is not a capital city, and finds only a hotel for\nR$ 350. The travel desk confirms in writing that no cheaper room was free. The higher price is then\npaid in full.\nCase C. A trip was planned for R$ 3,900 and ends up at R$ 4,300 because of a changed flight. The\ndirector approves the extra cost after the trip, with the reason on the claim.\nCase D. An employee adds two private days to a work trip. The company pays the travel cost that the\nwork trip alone would have had. The private nights and meals are not part of the claim.\n8. Steps for a claim\nOpen the expense tool and create one claim per trip. Add each receipt with its date and type. Choose\nthe city, so that the tool can compare the amount with the daily limit. Write one sentence for every\namount above the limit. Send the claim to your manager, who checks the purpose of the trip. Finance\nthen checks the receipts and pays with the next salary run.\nReceipts in another language need a short translation of the main words. A card statement is not a\nreceipt, because it does not show what was bought. When a receipt is lost, write a note with the\nplace, the date and the amount. This is accepted twice per year.\n9. Staying safe\nSend your travel plan to your manager. Do not work on customer data in trains or cafés where others\ncan see the screen. If a trip becomes unsafe because of weather or strikes, change the booking first\nand ask for approval later. The",
+          "score": -5.05147123336792
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1,
+          "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nTravel and Expenses Policy POL-TRV-005\n1. Before you travel\nPolicy ID: POL-TRV-005. Effective from 1 March 2025. Owner: People Team. Book through the travel\nportal at least 10 days before departure. Trips that cost more than R$ 4,000 in total need approval\nfrom a director. Shorter notice is allowed for incidents and customer emergencies.\n2. Daily limits\nExpense Capital cities Other cities\nHotel, per night R$ 420 R$ 310\nMeals, per day R$ 130 R$ 95\nLocal transport, per day R$ 80 R$ 60\nAlcohol is not paid back. Tips up to 10% are accepted when they appear on the receipt.\n3. Flights and trains\nEconomy class is used for all flights. A flexible ticket is allowed only when the meeting date may still\nchange. Trains may be booked in first class when the price is not higher than the flight.",
+          "score": -5.799294471740723
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#1",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 3,
+          "text": "number\nof instalments is taken from the card payment. Vouchers are shown on their own line. Values are\nshown in reais and never converted. When a report compares two periods, it must say whether\nchargebacks have already been taken out, because they arrive up to ninety days after the order.",
+          "score": -6.161959648132324
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#1",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 3,
+          "text": ". Staying safe\nSend your travel plan to your manager. Do not work on customer data in trains or cafés where others\ncan see the screen. If a trip becomes unsafe because of weather or strikes, change the booking first\nand ask for approval later. The travel desk can be reached at any hour during a trip. Employees who\ndrive must stop after two hours for at least fifteen minutes.",
+          "score": -6.953115940093994
+        }
+      ],
+      "answer": {
+        "outcome": "answered",
+        "claims": [
+          {
+            "text": "Claims must be sent within 20 calendar days after the trip ends.",
+            "citations": [
+              {
+                "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+                "file": "POL-TRV-005_travel-and-expenses.pdf",
+                "page": 2
+              }
+            ],
+            "supported": true,
+            "warning": ""
+          }
+        ],
+        "reason": "",
+        "calculation": null
+      }
+    }
+  }
+}

@@ -1,51 +1,18 @@
 "use client";
 
-import { type AnimationPlaybackControls, animate, motion, type MotionValue, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, type MotionValue, useTransform } from "motion/react";
 import { at, STEP_NAMES, type TracedRun, type TraceStep } from "@/lib/trace";
 import type { StepName } from "@/lib/types";
 import { day } from "@/lib/words";
+import { useClock } from "./use-clock";
 
-const SPEEDS = [4, 1] as const;
 const time = (ms: number) => (ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`);
 
 /** Plays one saved run on its real clock. The marker pulls every bar while its step was running. */
 export function TracePlayer({ run, created }: { run: TracedRun; created: string }) {
-  const still = useReducedMotion();
-  const box = useRef<HTMLElement>(null);
-  const seen = useInView(box, { once: true, amount: 0.4 });
-  const now = useMotionValue(0);
-  const clock = useRef<AnimationPlaybackControls | null>(null);
-  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(4);
-  const [playing, setPlaying] = useState(false);
-  const [moment, setMoment] = useState(0);
+  const { box, now, moment, controls } = useClock(run.total_ms);
   const { current, calls, tokens } = at(run, moment);
   const share = useTransform(now, (ms) => `${(ms / run.total_ms) * 100}%`);
-  useMotionValueEvent(now, "change", setMoment);
-
-  const stop = useCallback(() => {
-    clock.current?.stop();
-    setPlaying(false);
-  }, []);
-  const play = useCallback(
-    (rate: number) => {
-      clock.current?.stop();
-      if (now.get() >= run.total_ms) now.set(0);
-      setPlaying(true);
-      clock.current = animate(now, run.total_ms, {
-        duration: (run.total_ms - now.get()) / 1000 / rate,
-        ease: "linear",
-        onComplete: () => setPlaying(false),
-      });
-    },
-    [now, run.total_ms],
-  );
-  useEffect(() => {
-    if (!seen) return;
-    if (still) now.set(run.total_ms);
-    else play(4);
-    return () => clock.current?.stop();
-  }, [seen, still, now, play, run.total_ms]);
 
   return (
     <section ref={box} aria-label="Trace of one run" className="night bg-night text-paper rounded-card p-4 sm:p-7">
@@ -74,37 +41,7 @@ export function TracePlayer({ run, created }: { run: TracedRun; created: string 
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3 sm:pl-[17rem]">
-        <button type="button" className="btn min-w-28" onClick={() => (playing ? stop() : play(speed))}>
-          {playing ? "Pause" : moment >= run.total_ms ? "Play again" : "Play"}
-        </button>
-        <button
-          type="button"
-          className="bg-night-up rounded-control min-h-11 px-4 font-semibold transition-[scale] duration-150 active:scale-[0.96]"
-          onClick={() => {
-            const next = speed === 4 ? 1 : 4;
-            setSpeed(next);
-            if (playing) play(next);
-          }}
-        >
-          {speed === 4 ? "4 times faster" : "Real speed"}
-        </button>
-        <input
-          type="range"
-          min={0}
-          max={run.total_ms}
-          step={10}
-          value={moment}
-          aria-label="Moment of the run"
-          aria-valuetext={`${(moment / 1000).toFixed(1)} seconds`}
-          onChange={(e) => {
-            stop();
-            const value = Number(e.target.value);
-            now.set(value > run.total_ms - 10 ? run.total_ms : value);
-          }}
-          className="h-11 min-w-48 flex-1 cursor-pointer accent-(--color-mark)"
-        />
-      </div>
+      <div className="mt-4 sm:pl-[17rem]">{controls}</div>
       <ul className="text-night-soft mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[15px] sm:pl-[17rem]">
         <Key look="bg-mark" name="Running now" />
         <Key look="bg-paper" name="The model" />
@@ -115,7 +52,7 @@ export function TracePlayer({ run, created }: { run: TracedRun; created: string 
   );
 }
 
-const Key = ({ look, name }: { look: string; name: string }) => (
+export const Key = ({ look, name }: { look: string; name: string }) => (
   <li className="flex items-center gap-2"><span aria-hidden="true" className={`${look} block h-3 w-5 rounded-[3px]`} />{name}</li>
 );
 

@@ -3,7 +3,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe } from "./graph.ts";
-import type { TracedRun, TraceStep } from "./trace.ts";
+import { stretches, type TracedRun, type TraceStep } from "./trace.ts";
 import type { Example, Run, StepName, Turn } from "./types.ts";
 
 const EVALS = process.env.EVALS_DIR ?? path.join(process.cwd(), "..", "evals");
@@ -52,7 +52,7 @@ export type RetrievalFile = {
   metrics: { questions: number; recall_at_5: number; all_pages_found: number; mrr: number; latency_ms_p50: number; latency_ms_p95: number };
 };
 export type VersionEntry = { id: string; label: string; built: string; answers: string };
-type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }; traces: { label: string; file: string }[] };
+type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }; traces: { label: string; file: string }[]; fallback: string };
 
 export type StepNumbers = {
   times_run: number;
@@ -102,6 +102,36 @@ export async function loadExamples(): Promise<Example[]> {
     const row = file.questions.find((q) => q.id === id);
     return row ? [{ id, created: file.created, history: row.history, run: row.run }] : [];
   });
+}
+
+type FallbackRun = {
+  main_model: string;
+  backup_model: string | null;
+  timeout_seconds: number;
+  answered: boolean;
+  correct_by_code: boolean;
+  total_ms: number;
+  requests_to_the_broken_model: number;
+  steps: Omit<TraceStep, "words">[];
+  run: Run;
+};
+
+export async function loadFallback() {
+  const { fallback: name } = await json<Index>("website.json");
+  const { created, before, after } = await json<{ created: string; before: FallbackRun; after: FallbackRun }>("results", name);
+  const short = ({ answered, total_ms, requests_to_the_broken_model: requests }: FallbackRun) => ({ answered, total_ms, requests });
+  return {
+    name,
+    created,
+    question: after.run.question,
+    answer: after.run.answer?.claims.map((c) => c.text).join(" ") ?? "",
+    correct: after.correct_by_code,
+    backup: after.backup_model ?? "",
+    timeout: after.timeout_seconds,
+    before: short(before),
+    after: short(after),
+    stretches: stretches(after.steps, after.run.calls, after.main_model),
+  };
 }
 
 export async function loadTraces() {

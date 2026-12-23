@@ -21,12 +21,14 @@ export type StepName = "rewrite" | "route" | "plan" | "better_query" | "search" 
 export type PlanStep = { agent: "retrieval" | "code"; question: string };
 export type Step = { name: StepName; started_ms: number; duration_ms: number; detail: Record<string, unknown> };
 export type Turn = { role: "user" | "assistant"; text: string };
+/** One request to one model. No problem means that it answered. */
+export type Try = { model: string; problem: string; latency_ms: number };
 export type Run = {
   question: string;
   full_question: string;
   route: string;
   steps: Step[];
-  calls: { step: string; model: string; cached: boolean; latency_ms: number; waited_ms?: number }[];
+  calls: { step: string; model: string; cached: boolean; latency_ms: number; waited_ms?: number; tries?: Try[] }[];
   passages: Passage[];
   answer: Answer | null;
 };
