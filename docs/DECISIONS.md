@@ -189,3 +189,12 @@ Record choices and things that did not work. This is interview material.
 - One honest detail: the first run stopped at the fifth question, because it reached our own limit of calls in a minute. The times of the first four questions were copied from its printed output, and the file says so. The measurement now keeps finished questions.
 - The visitor still sees every step live, because that part of the streaming is from BASE.
 - What would change our mind: long answers, where the text itself takes several seconds to write.
+
+**2026-12-23, U10: a change that makes the search worse is stopped**
+- Problem: a small change, for example in the chunking or a setting, can make answers worse without breaking a test.
+- Options: run the whole evaluation in CI (needs a key and about 80 model calls for each change); only the search, which decides if the right page is seen at all.
+- Choice and why: only the search. It needs no key, so it also works for a pull request from a stranger, who must never get the key.
+- The limits, set before the first run: recall@5 may fall by 0.02 and MRR by 0.03, compared with the saved U2 results. One lost question of 28 is already 0.036, so no lost question passes. The small room is for rounding on other machines. The owner can change the limits in `evals/gate.json`.
+- The gate also stops a run with fewer questions. Otherwise leaving out a hard question would look like progress.
+- What it cannot see: worse prompts or a worse model. That needs the full evaluation.
+- Rule: keep it if it passes on the current version and stops a pull request that turns the reranker off.

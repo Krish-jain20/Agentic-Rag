@@ -23,5 +23,7 @@ jobs:
       - run: make up
       - run: curl --fail http://127.0.0.1:8000/health
       - run: make ingest
+      - name: Quality gate, the search may not get worse
+        run: make gate
       - run: curl --fail --silent http://127.0.0.1:3000/proof | grep "40 questions" > /dev/null
       - run: make test-sandbox

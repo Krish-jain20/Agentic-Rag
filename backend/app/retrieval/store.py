@@ -125,17 +125,38 @@ class HybridRetriever:
 
     async def search(self, query: str, k: int) -> list[Passage]:
         depth = max(k, self._depth)
-        result = await self._client.query_points(
+        # More than needed, so that a tie at the end of a list is broken by us and not by chance
+        limit = 2 * depth
+        dense, words = await self._client.query_batch_points(
             self._collection,
-            prefetch=[
-                models.Prefetch(
-                    query=await self._embedder.embed_query(query), using="dense", limit=depth
+            requests=[
+                models.QueryRequest(
+                    query=await self._embedder.embed_query(query),
+                    using="dense", limit=limit, with_payload=True,
                 ),
                 # The passage length plays no part in a question, so its value has no effect
-                models.Prefetch(query=self._weigh(query, 1), using="words", limit=depth),
+                models.QueryRequest(
+                    query=self._weigh(query, 1), using="words", limit=limit, with_payload=True
+                ),
             ],
-            query=models.RrfQuery(rrf=models.Rrf(k=self._rrf_k)),
-            limit=k,
-            with_payload=True,
-        )
-        return to_passages(result.points)
+        )  # fmt: skip
+        lists = [in_order(to_passages(r.points))[:depth] for r in (dense, words)]
+        return merge(lists, self._rrf_k)[:k]
+
+
+def in_order(passages: list[Passage]) -> list[Passage]:
+    """Best first. Equal scores are sorted by name, so the same question always gives the same list.
+
+    Qdrant returns equal scores in any order, and that changed test results by chance.
+    """
+    return sorted(passages, key=lambda p: (-round(p.score, 6), p.chunk_id))
+
+
+def merge(lists: list[list[Passage]], rrf_k: int) -> list[Passage]:
+    """Reciprocal rank fusion: only the ranks count, because the scores cannot be compared."""
+    passages = {p.chunk_id: p for ranked in lists for p in ranked}
+    points = dict.fromkeys(passages, 0.0)
+    for ranked in lists:
+        for rank, p in enumerate(ranked, start=1):
+            points[p.chunk_id] += 1 / (rrf_k + rank)
+    return in_order([p.model_copy(update={"score": points[p.chunk_id]}) for p in passages.values()])

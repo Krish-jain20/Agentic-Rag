@@ -4,7 +4,14 @@ import pytest
 from qdrant_client import AsyncQdrantClient, models
 
 from app.ingestion.chunking import Chunk
-from app.retrieval.store import DenseRetriever, HybridRetriever, index_chunks, index_version
+from app.retrieval.store import (
+    DenseRetriever,
+    HybridRetriever,
+    Passage,
+    index_chunks,
+    index_version,
+    merge,
+)
 
 WORDS = ["refund", "lamp", "scanner"]
 
@@ -92,3 +99,12 @@ async def test_merged_score_is_the_sum_of_both_rank_scores(client: AsyncQdrantCl
     assert best.file == "b.pdf"
     # Qdrant counts ranks from 0 or 1, so both are allowed; the passage is first in both lists
     assert best.score == pytest.approx(2 / 60) or best.score == pytest.approx(2 / 61)
+
+
+def test_merge_counts_ranks_and_breaks_ties_by_name() -> None:
+    a, b, c = (Passage(chunk_id=n, file=n, page=1, text="", score=9) for n in "abc")
+    merged = merge([[c, b], [a, b]], rrf_k=60)
+    # b stands in both lists. a and c have the same points, in both orders of the lists
+    assert [p.chunk_id for p in merged] == ["b", "a", "c"]
+    assert [p.chunk_id for p in merge([[a, b], [c, b]], rrf_k=60)] == ["b", "a", "c"]
+    assert merged[0].score == pytest.approx(2 / 62)
