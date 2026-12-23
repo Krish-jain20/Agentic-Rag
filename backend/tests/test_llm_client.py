@@ -79,7 +79,7 @@ async def test_temporary_error_is_retried_and_logged(
     install(monkeypatch, busy(), GOOD)
     log: list[LLMCall] = []
     await LiteLLMClient(settings).complete("s", "p", City, log)
-    assert log[0].retries == 1
+    assert (log[0].retries, log[0].retry_reasons) == (1, ["RateLimitError"])
 
 
 async def test_invalid_output_gets_one_more_chance_with_the_reason(

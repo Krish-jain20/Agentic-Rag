@@ -6,16 +6,13 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from app.agents.models import Turn
+
 DATASETS = Path(__file__).resolve().parents[1] / "datasets"
 SMOKE_IDS = [
     "fact-01", "fact-06", "calc-01", "follow-01", "none-01",
     "none-05", "code-01", "similar-02", "multi-03", "version-02",
 ]  # fmt: skip
-
-
-class Turn(BaseModel):
-    role: Literal["user", "assistant"]
-    text: str
 
 
 class Source(BaseModel, frozen=True):

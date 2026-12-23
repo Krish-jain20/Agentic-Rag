@@ -24,11 +24,13 @@ from evals.runners.dataset import SMOKE_IDS, Case, Source, load, without_sql
 from evals.runners.grading import grade
 from evals.runners.metrics import percentile, recall_at_k, reciprocal_rank
 
+SINGLE_ROUTES = ("retrieval", "code", "out_of_scope")
+
 
 async def ask_case(system: KnowledgeSystem, case: Case) -> dict[str, Any]:
     error = None
     try:
-        run = await system.ask(case.question, agent="code" if case.route == "code" else "retrieval")
+        run = await system.ask(case.question, case.history)
     except ProviderUnavailable:  # not the system's mistake: stop instead of grading it
         raise
     except LLMError as problem:  # a failed answer is a result too, not a reason to skip
@@ -48,10 +50,17 @@ async def ask_case(system: KnowledgeSystem, case: Case) -> dict[str, Any]:
         "expected_answer": case.expected_answer,
         "expected_behaviour": case.expected_behaviour,
         **graded,
+        "route": run.route,
+        # A question that needs both agents has no single right route, so it is not scored
+        "route_ok": run.route == case.route if case.route in SINGLE_ROUTES else None,
         "error": error,
         "recall_at_5": recall_at_k(found, case.sources, 5) if has_sources else None,
         "reciprocal_rank": reciprocal_rank(found, case.sources) if has_sources else None,
-        "latency_ms": max((s.started_ms + s.duration_ms for s in run.steps), default=0.0),
+        "latency_ms": round(
+            max((s.started_ms + s.duration_ms for s in run.steps), default=0.0)
+            - sum(c.waited_ms for c in run.calls),
+            1,
+        ),
         "llm_calls": len(run.calls),
         "tokens": sum(c.input_tokens + c.output_tokens for c in run.calls),
         "human_grade": {"correct": None, "faithful": None},
@@ -74,6 +83,7 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "correct_refusals": count(refusable, "behaviour_ok"),
         "wrong_refusals": f"{sum(not r['behaviour_ok'] and not r['error'] for r in answerable)}"
         f"/{len(answerable)}",
+        "routing": count([r for r in rows if r["route_ok"] is not None], "route_ok"),
         "errors": sum(r["error"] is not None for r in rows),
         # Times are only meaningful when every model answer was a real call
         "latency_ms_p50": None if cached else percentile(latencies, 0.5),

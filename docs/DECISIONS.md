@@ -41,3 +41,13 @@ Record choices and things that did not work. This is interview material.
 
 **2026-12-23, Model**
 - `gemini-3.5-flash-lite`, listed as stable in Google's documentation. The real daily limit of the key must be checked in AI Studio by the owner. Our own limit is 400 calls a day.
+
+**2026-12-23, Sandbox design**
+- Problem: the model writes code, and code can do anything.
+- Options: `exec` with a word filter; a subprocess in the backend; Docker started by the backend; a separate container.
+- Choice and why: a separate container with `network_mode: none`. The backend talks to it through a Unix socket in a shared folder, because it has no network. Giving the backend the Docker socket would give it control of the whole machine. The server is root without rights, the program runs as `nobody`, so it cannot touch the server.
+- Found by the tests: programs could leave files for the next program in `/tmp` and in `/dev/mqueue`. Both are closed now. The test tries every folder on the disk, not a list of known ones.
+- Limits: containers share the kernel with the host. A public service with strangers' code would need gVisor or a small virtual machine.
+
+**2026-12-23, Checking the inputs of a calculation**
+- The model must name the passage of every input value, and code checks that the number stands in that passage. Otherwise a correct program could calculate with an invented number.

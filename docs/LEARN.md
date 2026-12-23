@@ -26,3 +26,8 @@ I wrote 40 questions with the right answer and the exact page, before building a
 The agent gets five numbered passages and must list the passage numbers behind every claim. Code then turns these numbers into file and page, so the model can never invent a source: a number that does not exist is rejected. When the passages do not contain the answer, the agent says so, and I count both correct and wrong refusals.
 
 **Interview question:** Why should you measure wrong refusals as well as correct refusals?
+
+## B4: Code agent and sandbox
+Language models are unreliable at arithmetic, so the model writes a small program and a sealed container runs it. Before the program runs, my code checks that every input number is really in the passage it names. The container has no network, no secrets and strict limits, and 28 attack tests prove it.
+
+**Interview question:** Why is it a bad idea to give the backend access to the Docker socket, so that it can start a container for each program?

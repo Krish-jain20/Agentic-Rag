@@ -53,7 +53,9 @@ class LLMCall(BaseModel):
     input_tokens: int
     output_tokens: int
     latency_ms: float
+    waited_ms: float = 0  # time in our own free-tier queue, not part of the system's speed
     retries: int
+    retry_reasons: list[str] = []
     cached: bool
 
 
@@ -109,7 +111,9 @@ class Throttle:
         self._times: deque[float] = deque()
         self._lock = asyncio.Lock()
 
-    async def wait(self) -> None:
+    async def wait(self) -> float:
+        """Returns the milliseconds it waited."""
+        start = time.monotonic()
         async with self._lock:
             now = time.monotonic()
             while self._times and now - self._times[0] >= 60:
@@ -118,6 +122,7 @@ class Throttle:
                 await asyncio.sleep(60 - (now - self._times[0]))
                 self._times.popleft()
             self._times.append(time.monotonic())
+        return round((time.monotonic() - start) * 1000, 1)
 
 
 class LiteLLMClient:
@@ -165,7 +170,7 @@ class LiteLLMClient:
             log.append(LLMCall(**saved["call"] | {"step": step, "cached": True}))
             return str(saved["text"])
 
-        response, retries, latency_ms = await self._with_retry(prompt, output)
+        response, reasons, latency_ms, waited_ms = await self._with_retry(prompt, output)
         text = response.choices[0].message.content or ""
         call = LLMCall(
             step=step,
@@ -173,7 +178,9 @@ class LiteLLMClient:
             input_tokens=response.usage.prompt_tokens,
             output_tokens=response.usage.completion_tokens,
             latency_ms=latency_ms,
-            retries=retries,
+            waited_ms=waited_ms,
+            retries=len(reasons),
+            retry_reasons=reasons,
             cached=False,
         )
         log.append(call)
@@ -182,13 +189,17 @@ class LiteLLMClient:
             cached.write_text(json.dumps({"text": text, "call": call.model_dump()}))
         return text
 
-    async def _with_retry(self, prompt: str, output: type[BaseModel]) -> tuple[Any, int, float]:
+    async def _with_retry(
+        self, prompt: str, output: type[BaseModel]
+    ) -> tuple[Any, list[str], float, float]:
         s = self._settings
         api_key = s.api_key()
         if not api_key:
             raise ProviderUnavailable(f"No API key in .env for {s.llm_model}")
+        reasons: list[str] = []
+        waited_ms = 0.0
         for attempt in range(s.llm_retries + 1):
-            await self._throttle.wait()
+            waited_ms += await self._throttle.wait()
             self._counter.add()
             start = time.perf_counter()
             try:
@@ -200,13 +211,14 @@ class LiteLLMClient:
                     num_retries=0,  # we count and log every try ourselves
                     api_key=api_key,
                 )
-                return response, attempt, round((time.perf_counter() - start) * 1000, 1)
+                latency_ms = round((time.perf_counter() - start) * 1000, 1)
+                return response, reasons, latency_ms, waited_ms
             except TEMPORARY as error:
                 if "PerDay" in str(error):
                     raise DailyLimitReached("The provider's daily limit is used up") from error
+                reasons.append(type(error).__name__)
                 if attempt == s.llm_retries:
-                    kind = type(error).__name__
-                    raise ProviderUnavailable(f"{kind} after {attempt + 1} tries") from error
+                    raise ProviderUnavailable(f"{reasons[-1]} after {attempt + 1} tries") from error
                 await asyncio.sleep(2.0**attempt)
             except openai.APIError as error:  # wrong key, wrong model name, ...
                 raise ProviderUnavailable(f"Request refused: {type(error).__name__}") from error

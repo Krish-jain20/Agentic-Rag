@@ -10,6 +10,11 @@ from app.retrieval.store import Passage
 Outcome = Literal["answered", "not_enough_evidence"]
 
 
+class Turn(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str
+
+
 class Citation(BaseModel):
     chunk_id: str
     file: str
@@ -59,6 +64,8 @@ class Run(BaseModel):
     """Everything about one question. Saved for the evals and the website."""
 
     question: str
+    full_question: str = ""  # after rewriting
+    route: str = ""
     steps: list[Step] = []
     calls: list[LLMCall] = []
     passages: list[Passage] = []

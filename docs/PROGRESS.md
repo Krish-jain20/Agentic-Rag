@@ -1,8 +1,8 @@
 # Progress
 
 **Part:** BASE
-**Current step:** B4
-**Status:** B2 built. Questions checked by Claude (delegated by the owner). B3 built, B4 next
+**Current step:** B5
+**Status:** B2 built. Questions checked by Claude (delegated by the owner). B4 done, B5 in progress
 
 ## Results by version
 | Version | Dataset | recall@5 | MRR | Correct | Faithful | p95 latency | Results file |
@@ -22,3 +22,5 @@
 - **B2** (2026-12-23): 40 questions in `evals/datasets/v1_40.jsonl`. `test_dataset.py` finds the evidence on the named PDF page for every question and works out the table answers again from the PDFs. SQL answers were worked out once from the Olist CSV files and will be checked again in U11. Follow-up questions are searched without rewriting until B5, so their search score is low on purpose.
 - **B3** (2026-12-23): retrieval agent answers with file and page for every claim and refuses when evidence is missing. LLM layer with cache, daily and per-minute limits, retry and a log of every call. The eval runner grades with code and continues after a stop. Development run (cached): see `evals/results/*-dev-b3.json`.
   - `2026-12-23-29a7a17-dev-b3.json` is **not a valid score**: the API key was missing in that shell, so 24 questions never reached the model. The file stays because results are never deleted. After this, a provider failure stops the run instead of being graded. The valid run is the later `dev-b3` file.
+  - Valid B3 development run: `2026-12-23-7ececf9-dev-b3.json`, 21/34 by code, 6/6 correct refusals.
+- **B4** (2026-12-23): code agent and sandbox. The 6 calculation questions: 6/6 by code (`2026-12-23-bed3d88-dev-b4-calculation.json`, sent straight to the code agent, before the router existed). 28 escape tests against the real container pass. The latency in this file includes waiting for our own rate limit; from B5 on that wait is recorded separately and left out.
