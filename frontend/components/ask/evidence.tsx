@@ -1,122 +1,133 @@
 "use client";
 
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
-import { closestUnit, shortName, toUnits, unitsWithValues } from "@/lib/evidence";
-import type { Calculation, Claim, Passage } from "@/lib/types";
+import { animate, motion, useReducedMotion } from "motion/react";
+import { type RefObject, useLayoutEffect, useRef, useState } from "react";
+import type { ArchiveHandle } from "@/components/archive/archive";
+import { pageIndex, TALL } from "@/lib/archive/layout";
+import { type Box, pageAsset } from "@/lib/archive/marks";
+import { shortName } from "@/lib/evidence";
+import type { Claim, Passage } from "@/lib/types";
 
-const LAY = { type: "spring", stiffness: 420, damping: 38 } as const;
+const LAY = { type: "spring", stiffness: 260, damping: 32 } as const;
 
-/** Passages arrive as strips. The ones the answer uses open into pages; the others stay strips. */
-export function Evidence(props: { passages: Passage[]; claims: Claim[]; calculation: Calculation | null; selected: number | null; settled: boolean; onMoved: () => void }) {
-  const still = useReducedMotion();
-  const usedBy = (p: Passage) => props.claims.filter((c) => c.citations.some((s) => s.chunk_id === p.chunk_id));
-  const used = props.passages.filter((p) => usedBy(p).length);
-  const unused = props.passages.filter((p) => !usedBy(p).length);
-  const selectedClaim = props.selected === null ? undefined : props.claims[props.selected];
-
-  const strip = (passage: Passage, index: number) => (
-    <motion.li
-      key={passage.chunk_id}
-      layoutId={passage.chunk_id}
-      initial={still ? false : { opacity: 0, y: -40, rotate: index % 2 ? 2 : -2 }}
-      animate={{ opacity: 1, y: 0, rotate: 0 }}
-      transition={{ ...LAY, delay: props.settled || still ? 0 : index * 0.07 }}
-      className="sheet grid grid-cols-[1fr_auto] gap-x-3 px-4 py-2.5"
-    >
-      <span className="truncate font-semibold">{shortName(passage.file)}</span>
-      <span className="font-mono text-[13px] leading-7">page {passage.page}</span>
-    </motion.li>
-  );
-
+/** The pages behind the answer. Each one flies out of the archive, from the place where it was found. */
+export function Evidence(props: {
+  passages: Passage[];
+  claims: Claim[];
+  marks: Record<string, Box[]>;
+  near: Record<string, Box[]>; // the proof of any claim, so a page always opens at a useful place
+  selected: number | null;
+  archive: RefObject<ArchiveHandle | null>;
+  onMoved: () => void;
+}) {
+  const cited = new Set(props.claims.flatMap((c) => c.citations.map((s) => s.chunk_id)));
+  const used = props.passages.filter((p) => cited.has(p.chunk_id));
+  // Two passages of one page are shown as one page
+  const pages = used.filter((p, i) => used.findIndex((o) => o.file === p.file && o.page === p.page) === i);
+  const unused = props.passages.filter((p) => !cited.has(p.chunk_id));
   return (
-    <LayoutGroup>
-      {used.length > 0 && (
-        <ul className="grid gap-5" aria-label="Pages used in the answer">
-          {used.map((passage, index) => {
-            const claims = usedBy(passage);
-            const shown = selectedClaim && claims.includes(selectedClaim) ? selectedClaim : undefined;
+    <>
+      {pages.length > 0 && (
+        <ul className="grid gap-5" aria-label="Pages behind the answer">
+          {pages.map((passage, i) => {
+            const page = pageIndex(passage.file, passage.page);
             return (
-              <motion.li
-                key={passage.chunk_id}
-                layoutId={passage.chunk_id}
-                initial={false}
-                animate={{ rotate: still ? 0 : index % 2 ? 0.7 : -0.5 }}
-                transition={LAY}
-                onLayoutAnimationComplete={props.onMoved}
-                className="sheet p-5"
-              >
-                <PageExcerpt
-                  passage={passage}
-                  values={(props.calculation?.inputs ?? []).filter((i) => i.file === passage.file && i.page === passage.page).map((i) => i.value)}
-                  near={shown ?? claims[0]!} marked={shown} onMoved={props.onMoved} />
-              </motion.li>
+              <li key={passage.chunk_id} style={{ zIndex: pages.length - i }} className="relative">
+                <PageCard passage={passage} order={i} marks={props.marks[page] ?? []} near={props.near[page] ?? []} archive={props.archive} onMoved={props.onMoved} />
+              </li>
             );
           })}
         </ul>
       )}
       {unused.length > 0 && (
-        <div className={used.length ? "mt-6" : ""}>
-          <h2 className="mb-2 text-base">{props.settled ? (used.length ? "Also read, not used" : "Closest passages, none proves an answer") : "Passages found"}</h2>
-          <ul className="grid gap-2">{unused.map(strip)}</ul>
-        </div>
+        <section className={pages.length ? "mt-7" : "card text-ink p-5"}>
+          <h2 className="text-lg">{pages.length ? "Also read, not used" : "Closest passages. None proves an answer"}</h2>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {unused.map((p) => (
+              <li key={p.chunk_id}>
+                <a href={`/api/documents/${p.file}#page=${p.page}`} target="_blank" rel="noreferrer" className={`btn text-[15px] font-medium ${pages.length ? "" : "bg-paper-shade"}`}>
+                  {shortName(p.file)}, page {p.page}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
-    </LayoutGroup>
+    </>
   );
 }
 
-function PageExcerpt(props: { passage: Passage; values: number[]; near: Claim; marked: Claim | undefined; onMoved: () => void }) {
+const WINDOW = 0.44; // height of the closed window, as a share of its width
+const ZOOM = 1.18; // most of the empty side margins of the paper stays outside the window
+
+function PageCard(props: { passage: Passage; order: number; marks: Box[]; near: Box[]; archive: RefObject<ArchiveHandle | null>; onMoved: () => void }) {
+  const { passage, marks, near, order, archive, onMoved } = props;
+  const still = useReducedMotion();
+  const card = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
-  const { passage } = props;
-  const units = toUnits(passage.text);
-  const inputs = unitsWithValues(units, props.values);
-  const near = inputs.length ? inputs : [Math.max(0, closestUnit(units, props.near.text))];
-  const marks = props.marked ? near : [];
-  const [from, to] = open ? [0, units.length] : [Math.max(0, near[0]! - 2), near.at(-1)! + 2];
+  const focus = marks.length ? marks : near;
+  const middle = focus.length ? (Math.min(...focus.map((b) => b.y)) + Math.max(...focus.map((b) => b.y + b.h))) / 2 : 0.2;
+  const shown = WINDOW / (TALL * ZOOM);
+  const top = open ? 0 : Math.min(1 - shown, Math.max(0, middle - shown / 2));
+
+  useLayoutEffect(() => {
+    const element = card.current;
+    const from = archive.current?.place(passage.chunk_id);
+    if (still || !element || !from) return;
+    const to = element.getBoundingClientRect();
+    const flight = animate(
+      element,
+      { x: [from.left - to.left, 0], y: [from.top - to.top, 0], scale: [from.width / to.width, 1], rotate: [-9, 0] },
+      { duration: 0.85, delay: order * 0.11, ease: [0.3, 0, 0.1, 1] },
+    );
+    void flight.finished.then(onMoved);
+    return () => flight.complete();
+    // Only the first landing flies
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <motion.article layout="position" transition={LAY}>
-      <h3 className="text-[17px]">{shortName(passage.file)}</h3>
-      <div className="text-ink-soft mt-2 text-base leading-normal">
-        {from > 0 && <p aria-hidden="true">…</p>}
-        {units.slice(from, to).map((unit, i) => (
-          <p key={`${from + i}`} className="mb-1.5">
-            {marks.includes(from + i) ? (
-              <mark
-                key={props.marked?.text}
-                data-mark={from + i === marks[0] ? passage.chunk_id : undefined}
-                className="marker text-ink bg-transparent"
-              >
-                {unit}
-              </mark>
-            ) : (
-              unit
-            )}
-          </p>
-        ))}
-        {to < units.length && <p aria-hidden="true">…</p>}
-      </div>
-      <footer className="border-paper-edge mt-3 flex flex-wrap items-center gap-x-4 border-t border-dashed font-mono text-[13px] font-semibold">
-        <span className="mr-auto">page {passage.page}, synthetic</span>
-        <button
-          type="button"
-          className="min-h-11 underline underline-offset-4"
-          aria-expanded={open}
-          onClick={() => {
-            setOpen(!open);
-            requestAnimationFrame(props.onMoved);
-          }}
-        >
-          {open ? "Show less" : "Whole passage"}
+    <article ref={card} className="card origin-top-left overflow-hidden">
+      <motion.div
+        className="relative overflow-hidden"
+        initial={false}
+        animate={{ aspectRatio: open ? 1 / (TALL * ZOOM) : 1 / WINDOW }}
+        transition={still ? { duration: 0 } : LAY}
+        onAnimationComplete={onMoved}
+      >
+        <motion.div className="absolute top-0" style={{ width: `${ZOOM * 100}%`, left: `${(-(ZOOM - 1) / 2) * 100}%` }} initial={false} animate={{ y: `${-top * 100}%` }} transition={still ? { duration: 0 } : LAY} onAnimationComplete={onMoved}>
+          {/* The pictures are small, local and already the right size */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={pageAsset(passage.file, passage.page, "webp")}
+            alt={`Page ${passage.page} of ${shortName(passage.file)}. Its text: ${passage.text}`}
+            width={860}
+            height={1216}
+            className="block aspect-[1/1.41421] w-full"
+          />
+          {marks.map((box, i) => (
+            <span
+              key={`${box.x} ${box.y} ${box.w}`}
+              data-mark={i === 0 ? passage.chunk_id : undefined}
+              className="marker absolute"
+              style={{
+                left: `${(box.x - 0.006) * 100}%`, top: `${(box.y - 0.002) * 100}%`,
+                width: `${(box.w + 0.012) * 100}%`, height: `${(box.h + 0.004) * 100}%`,
+                animationDelay: `${(still ? 0 : 520) + i * 160}ms`,
+              }}
+            />
+          ))}
+        </motion.div>
+      </motion.div>
+      <footer className="border-paper-edge flex flex-wrap items-center gap-x-5 border-t px-5 py-1 text-[15px]">
+        <span className="mr-auto font-semibold">{shortName(passage.file)}, page {passage.page}</span>
+        <button type="button" className="link min-h-11" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Show less" : "Whole page"}
         </button>
-        <a
-          className="flex min-h-11 items-center underline underline-offset-4"
-          href={`/api/documents/${passage.file}#page=${passage.page}`}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className="link flex min-h-11 items-center" href={`/api/documents/${passage.file}#page=${passage.page}`} target="_blank" rel="noreferrer">
           Open PDF
         </a>
       </footer>
-    </motion.article>
+    </article>
   );
 }

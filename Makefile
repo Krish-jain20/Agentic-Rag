@@ -1,4 +1,4 @@
-.PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-smoke eval
+.PHONY: up down test test-sandbox lint documents ingest eval-retrieval eval-smoke eval site-pages
 
 # A results file is named after the commit. "-dirty" says that the code was changed since
 SHA = $(shell git rev-parse --short HEAD)$(shell test -z "$$(git status --porcelain --untracked-files=no)" || echo -dirty)
@@ -20,11 +20,14 @@ test-sandbox:  ## Attack the real sandbox container
 	docker compose --profile test run --build --rm tests
 
 lint:
-	cd backend && uv run ruff check . ../evals && uv run ruff format --check . ../evals && uv run mypy
+	cd backend && uv run ruff check . ../evals ../frontend/scripts && uv run ruff format --check . ../evals ../frontend/scripts && uv run mypy
 	cd frontend && npm run typecheck
 
 documents:     ## Rebuild the synthetic PDFs and facts.yaml from the fixed seed
 	cd backend && uv run python ../data/generator/generate.py
+
+site-pages:    ## Pictures, line positions and the map of the pages for the website. Needs poppler
+	cd backend && PYTHONPATH=.:.. uv run python ../frontend/scripts/pages.py
 
 ingest:        ## Fill Qdrant from data/documents. Needs `make up`
 	$(TOOLS) python -m app.ingestion.run

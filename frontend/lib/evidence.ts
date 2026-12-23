@@ -39,6 +39,13 @@ export function closestUnit(units: string[], claim: string): number {
   return best;
 }
 
+/** Does this unit really say what the claim says? Half of its words must be in the claim. */
+export function supports(unit: string, claim: string): boolean {
+  const have = [...words(unit)];
+  const wanted = words(claim);
+  return have.filter((w) => wanted.has(w)).length >= have.length / 2;
+}
+
 /** Units that hold one of the values a calculation used. These are exact, not a guess. */
 export function unitsWithValues(units: string[], values: number[]): number[] {
   const holds = (unit: string, value: number) =>

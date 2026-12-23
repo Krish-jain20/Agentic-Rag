@@ -41,3 +41,8 @@ A follow-up such as "How about textiles?" cannot be searched, so a first step tu
 The API streams each step while the agents work, so the page shows real progress and never a made-up waiting animation. A saved run can be played again in the same way, which keeps the site useful when the free quota is used up. One command starts all four parts in Docker: website, API, search database and sandbox.
 
 **Interview question:** Your page plays a recorded run. How do you make sure that a visitor does not think it is live?
+
+## Redesign: one scene for the whole system
+The website draws 112 real passages on one canvas, and every scene is only a new list of positions for the same pieces. Scrolling chooses the position between two scenes, and each piece follows with a small delay, which makes it smooth. The map uses the real vectors flattened from 384 numbers to two, so it explains search by meaning but it cannot prove distances.
+
+**Interview question:** Why can two passages lie far apart on a t-SNE map although the search ranks both at the top?

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useRef, useState } from "react";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { type ReactNode, useRef, useState } from "react";
 
 export type Tile = { id: string; type: string; question: string; expected: string };
 type Result = {
@@ -42,16 +42,42 @@ const NONE = "Not measured yet";
 
 type Face = { word: string; look: string };
 function faceOf(result: Result | undefined): Face {
-  if (!result) return { word: "Not yet", look: "bg-mat-deep text-mat-ink border-mat-soft border border-dashed" };
-  if (result.correct) return { word: result.refused ? "Refused, right" : "Right", look: "bg-paper text-ok" };
+  if (!result) return { word: "Not yet", look: "bg-desk-deep text-ink" };
+  if (result.correct) return { word: result.refused ? "Refused, right" : "Right", look: "bg-paper text-ok shadow-near" };
   return { word: result.refused ? "Refused, wrong" : "Wrong", look: "bg-bad text-paper" };
 }
 
 /** Rounded up, so that "under" stays true. */
 const underSeconds = (ms: number) => `under ${(Math.ceil(ms / 100) / 10).toFixed(1)} s`;
 
-export function ProofBoard({ tiles, versions }: { tiles: Tile[]; versions: BoardVersion[] }) {
+const GLIDE = { type: "spring", stiffness: 260, damping: 32 } as const;
+const ORDERS = [["kind", "By kind"], ["result", "By result"]] as const;
+
+/** Buttons in one bar. The dark piece slides to the chosen one. */
+function Switch<T extends string>(props: { name: string; options: readonly (readonly [T, string])[]; value: T; onChange: (value: T) => void }) {
+  return (
+    <fieldset className="bg-paper shadow-near flex w-fit flex-wrap rounded-[14px] p-1">
+      <legend className="sr-only">{props.name}</legend>
+      {props.options.map(([value, label]) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={value === props.value}
+          onClick={() => props.onChange(value)}
+          className="aria-pressed:text-paper relative min-h-11 rounded-[10px] px-4 font-semibold transition-colors duration-200"
+        >
+          {value === props.value && <motion.span layoutId={props.name} className="bg-night absolute inset-0 rounded-[10px]" transition={GLIDE} />}
+          <span className="relative">{label}</span>
+        </button>
+      ))}
+    </fieldset>
+  );
+}
+
+export function ProofBoard({ tiles, versions, children }: { tiles: Tile[]; versions: BoardVersion[]; children: ReactNode }) {
+  const still = useReducedMotion();
   const [current, setCurrent] = useState(versions.length - 1);
+  const [order, setOrder] = useState<"kind" | "result">("kind");
   const [open, setOpen] = useState<Tile | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const version = versions[current];
@@ -61,68 +87,81 @@ export function ProofBoard({ tiles, versions }: { tiles: Tile[]; versions: Board
     setOpen(tile);
     dialog.current?.showModal();
   };
-  const groups = [...new Set(tiles.map((t) => t.type))].map((type) => ({ type, tiles: tiles.filter((t) => t.type === type) }));
+  const groupOf = (tile: Tile) => {
+    if (order === "kind") return TYPES[tile.type]!;
+    const result = version.results[tile.id];
+    if (!result) return NONE;
+    return result.correct ? (result.refused ? "Refused, and that was right" : "Right") : "Wrong";
+  };
+  const names = order === "kind" ? [...new Set(tiles.map(groupOf))] : ["Wrong", "Right", "Refused, and that was right", NONE];
+  const groups = names.map((name) => ({ name, tiles: tiles.filter((t) => groupOf(t) === name) })).filter((g) => g.tiles.length);
 
   return (
     <>
-      <fieldset className="mb-6 flex flex-wrap gap-2">
-        <legend className="mb-2 font-semibold">Version</legend>
-        {versions.map((v, i) => (
-          <button key={v.id} type="button" className="btn" aria-pressed={i === current} onClick={() => setCurrent(i)}>
-            {v.label}
-          </button>
-        ))}
-      </fieldset>
-      <p aria-live="polite" className="mb-6 max-w-[68ch]">{version.built}</p>
-
-      <div className="grid items-start gap-x-12 gap-y-10 lg:grid-cols-[7fr_5fr]">
-        <section aria-label="Test questions" className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
-          {groups.map(({ type, tiles: group }) => (
-            <div key={type} className={group.length > 3 ? "sm:col-span-2" : ""}>
-              <h2 className="mb-2 text-base">
-                {TYPES[type]}{" "}
-                <span className="font-mono text-[13px] font-semibold">
-                  {group.some((t) => version.results[t.id])
-                    ? `${group.filter((t) => version.results[t.id]?.correct).length}/${group.length}`
-                    : NONE.toLowerCase()}
-                </span>
-              </h2>
-              <ul className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-2">
-                {group.map((tile, i) => (
-                  <li key={tile.id}>
-                    <FlipTile tile={tile} result={version.results[tile.id]} version={current} delay={i * 0.035} onOpen={() => show(tile)} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-
-        <section aria-label="Scores" className="sheet p-5 sm:p-7">
-          <ul className="grid gap-5">
-            {version.bars.map((bar) => (
-              <Bar key={bar.name} {...bar} />
-            ))}
-          </ul>
-          <dl className="border-paper-edge mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-dashed pt-5 [&_dd]:font-mono [&_dd]:text-[15px] [&_dd]:font-semibold [&_dt]:text-ink-soft [&_dt]:text-[15px]">
-            <div><dt>Correct, graded by a person</dt><dd>{version.byHand.correct}</dd></div>
-            <div><dt>True to its sources, by a person</dt><dd>{version.byHand.faithful}</dd></div>
-            <div><dt>Time, half of the questions</dt><dd>{version.speed.p50 === null ? NONE : underSeconds(version.speed.p50)}</dd></div>
-            <div><dt>Time, 95% of the questions</dt><dd>{version.speed.p95 === null ? NONE : underSeconds(version.speed.p95)}</dd></div>
-            <div><dt>Model calls per question</dt><dd>{version.speed.calls}</dd></div>
-            <div><dt>Tokens per question</dt><dd>{version.speed.tokens.toLocaleString("en-US")}</dd></div>
-          </dl>
-          <p className="text-ink-soft mt-5 font-mono text-[13px] break-all">
-            evals/results/{version.fileName}, {version.model}
-          </p>
-        </section>
+      <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+        {children}
+        <div>
+          <Switch name="Version" options={versions.map((v) => [v.id, v.label] as const)} value={version.id} onChange={(id) => setCurrent(versions.findIndex((v) => v.id === id))} />
+          <p aria-live="polite" className="mt-3 max-w-[44ch] text-[15px]">{version.built}</p>
+        </div>
       </div>
+
+      <section aria-label="Scores" className="night bg-night text-paper rounded-card mt-10 p-5 sm:p-8">
+        <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {version.bars.map((bar) => (
+            <Bar key={bar.name} {...bar} />
+          ))}
+        </ul>
+        <dl className="border-night-up mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-3 lg:grid-cols-6 [&_dd]:font-semibold [&_dt]:text-night-soft [&_dt]:text-[15px] [&_dt]:leading-snug">
+          <div><dt>Correct, graded by a person</dt><dd>{version.byHand.correct}</dd></div>
+          <div><dt>True to its sources, by a person</dt><dd>{version.byHand.faithful}</dd></div>
+          <div><dt>Half of the answers took</dt><dd>{version.speed.p50 === null ? NONE : underSeconds(version.speed.p50)}</dd></div>
+          <div><dt>95% of the answers took</dt><dd>{version.speed.p95 === null ? NONE : underSeconds(version.speed.p95)}</dd></div>
+          <div><dt>Model calls per question</dt><dd>{version.speed.calls}</dd></div>
+          <div><dt>Tokens per question</dt><dd>{version.speed.tokens.toLocaleString("en-US")}</dd></div>
+        </dl>
+        <p className="text-night-soft mt-6 font-mono text-[13px] break-all">
+          evals/results/{version.fileName}, {version.model}
+        </p>
+      </section>
+
+      <section aria-labelledby="questions" className="mt-16">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h2 id="questions" className="text-3xl sm:text-4xl">Every question</h2>
+          <Switch name="Order" options={ORDERS} value={order} onChange={setOrder} />
+        </div>
+        <LayoutGroup>
+          <div className="flex flex-wrap gap-x-8 gap-y-7">
+            {groups.map(({ name, tiles: group }) => (
+              <div key={name}>
+                <h3 className="mb-2.5 text-lg">
+                  {name}{" "}
+                  <span className="text-ink-soft font-medium">
+                    {order === "result"
+                      ? group.length
+                      : group.some((t) => version.results[t.id])
+                        ? `${group.filter((t) => version.results[t.id]?.correct).length}/${group.length}`
+                        : NONE.toLowerCase()}
+                  </span>
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {group.map((tile) => (
+                    <motion.li key={tile.id} layoutId={tile.id} transition={still ? { duration: 0 } : { ...GLIDE, delay: (tiles.indexOf(tile) % 12) * 0.012 }}>
+                      <FlipTile tile={tile} result={version.results[tile.id]} version={current} delay={tiles.indexOf(tile) * 0.014} onOpen={() => show(tile)} />
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </LayoutGroup>
+      </section>
 
       <dialog
         ref={dialog}
         aria-labelledby="tile-title"
         onClick={(event) => event.target === dialog.current && dialog.current.close()}
-        className="sheet backdrop:bg-mat-deep/80 m-auto max-h-[88dvh] w-[min(680px,calc(100vw-32px))] overflow-y-auto p-0"
+        className="card text-ink m-auto max-h-[88dvh] w-[min(680px,calc(100vw-32px))] overflow-y-auto p-0"
       >
         {open && <Details tile={open} result={version.results[open.id]} version={version.label} onClose={() => dialog.current?.close()} />}
       </dialog>
@@ -145,22 +184,22 @@ function FlipTile(props: { tile: Tile; result: Result | undefined; version: numb
       type="button"
       onClick={props.onOpen}
       aria-label={`${props.tile.question} Result: ${face.word}. Show details`}
-      className="block h-16 w-full transition-transform duration-140 [perspective:500px] hover:-translate-y-1"
+      className="block h-[76px] w-[98px] transition-transform duration-300 ease-(--ease-glide) [perspective:600px] hover:-translate-y-1.5"
     >
       <motion.span
         aria-hidden="true"
         className="relative block h-full w-full [transform-style:preserve-3d]"
         initial={false}
         animate={{ rotateX: faces.side * 180 }}
-        transition={still ? { duration: 0 } : { duration: 0.45, delay: props.delay, ease: [0.4, 0, 0.2, 1] }}
+        transition={still ? { duration: 0 } : { duration: 0.6, delay: props.delay, ease: [0.3, 0, 0.1, 1] }}
       >
         {([faces.front, faces.back] as const).map((side, i) => (
           <span
             key={i}
-            className={`rounded-cut shadow-lift1 absolute inset-0 flex flex-col items-start justify-between px-2 py-1.5 text-left [backface-visibility:hidden] ${side.look} ${i ? "[transform:rotateX(180deg)]" : ""}`}
+            className={`absolute inset-0 flex flex-col items-start justify-between rounded-[10px] px-2.5 py-2 text-left [backface-visibility:hidden] ${side.look} ${i ? "[transform:rotateX(180deg)]" : ""}`}
           >
-            <span className="font-mono text-[13px] leading-tight">{props.tile.id}</span>
-            <span className="text-[14px] leading-tight font-bold">{side.word}</span>
+            <span className="text-[13px] leading-tight">{props.tile.id}</span>
+            <span className="text-[14px] leading-tight font-semibold">{side.word}</span>
           </span>
         ))}
       </motion.span>
@@ -168,24 +207,29 @@ function FlipTile(props: { tile: Tile; result: Result | undefined; version: numb
   );
 }
 
+/** One segment per question, so the picture is the count itself. */
 function Bar({ name, note, value }: BoardVersion["bars"][number]) {
   const still = useReducedMotion();
-  const share = value && value[1] ? value[0] / value[1] : 0;
+  const [part, whole] = value ?? [0, 0];
   return (
     <li>
-      <div className="flex items-baseline justify-between gap-4">
-        <h3 className="text-base">{name}</h3>
-        <p className="font-mono text-lg font-semibold whitespace-nowrap">{value ? `${value[0]}/${value[1]}` : NONE}</p>
+      <p className="text-5xl font-semibold tracking-[-0.04em]">
+        {value ? <>{part}<span className="text-night-soft text-3xl">/{whole}</span></> : <span className="text-2xl tracking-normal">{NONE}</span>}
+      </p>
+      <div className="mt-4 flex h-8 gap-[3px]" aria-hidden="true">
+        {Array.from({ length: whole || 1 }, (_, i) => (
+          <span key={i} className="bg-night-up relative flex-1 overflow-hidden rounded-[2px]">
+            <motion.span
+              className="bg-mark absolute inset-0 origin-bottom"
+              initial={still ? false : { scaleY: 0 }}
+              animate={{ scaleY: i < part ? 1 : 0 }}
+              transition={still ? { duration: 0 } : { duration: 0.42, delay: i * 0.016, ease: [0.22, 0.9, 0.24, 1] }}
+            />
+          </span>
+        ))}
       </div>
-      <div className="bg-paper-shade mt-1.5 h-5 overflow-hidden" aria-hidden="true">
-        <motion.div
-          className="bg-ink h-full origin-left"
-          initial={still ? false : { scaleX: 0 }}
-          animate={{ scaleX: share }}
-          transition={still ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 24 }}
-        />
-      </div>
-      <p className="text-ink-soft mt-1 text-[15px]">{note}</p>
+      <h2 className="mt-3 text-lg tracking-[-0.01em]">{name}</h2>
+      <p className="text-night-soft mt-0.5 text-[15px] leading-snug">{note}</p>
     </li>
   );
 }
@@ -194,13 +238,13 @@ function Details(props: { tile: Tile; result: Result | undefined; version: strin
   const { tile, result } = props;
   const face = faceOf(result);
   return (
-    <article className="p-5 sm:p-7">
+    <article className="p-6 sm:p-8">
       <div className="mb-3 flex items-center justify-between gap-4">
-        <p className="font-mono text-[13px] font-semibold">{tile.id}, {TYPES[tile.type]?.toLowerCase()}</p>
-        <button type="button" className="btn" onClick={props.onClose}>Close</button>
+        <p className="text-ink-soft text-[15px]">{tile.id}, {TYPES[tile.type]?.toLowerCase()}</p>
+        <button type="button" className="btn bg-paper-shade" onClick={props.onClose}>Close</button>
       </div>
       <h2 id="tile-title" className="text-2xl">{tile.question}</h2>
-      <dl className="mt-5 grid gap-4 [&_dt]:font-bold">
+      <dl className="mt-5 grid gap-4 [&_dt]:font-semibold">
         <div><dt>Expected</dt><dd>{tile.expected}</dd></div>
         {result ? (
           <>
@@ -210,7 +254,7 @@ function Details(props: { tile: Tile; result: Result | undefined; version: strin
             </div>
             {result.missing.length > 0 && <div><dt>Missing in the answer</dt><dd>{result.missing.join(", ")}</dd></div>}
             {result.sources.length > 0 && (
-              <div><dt>Cited pages</dt><dd><ul className="font-mono text-[13px] break-words">{result.sources.map((s) => <li key={s}>{s}</li>)}</ul></dd></div>
+              <div><dt>Cited pages</dt><dd><ul className="break-words">{result.sources.map((s) => <li key={s}>{s}</li>)}</ul></dd></div>
             )}
             <div>
               <dt>How it went</dt>

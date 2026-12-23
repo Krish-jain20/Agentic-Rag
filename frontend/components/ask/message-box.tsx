@@ -30,7 +30,7 @@ export function MessageBox(props: { busy: boolean; followUp: boolean; onAsk: (te
         event.preventDefault();
         send();
       }}
-      className="sheet has-[textarea:focus-visible]:outline-mark p-2 has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-3"
+      className="card has-[textarea:focus-visible]:outline-ink p-2 has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-3"
     >
       <label htmlFor="question" className="sr-only">
         Your question

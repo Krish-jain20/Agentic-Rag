@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/anybody/standard.css";
-import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
+import "@fontsource-variable/schibsted-grotesk/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
@@ -19,12 +18,12 @@ export default function Layout({ children }: { children: ReactNode }) {
         <a href="#main" className="btn btn-main absolute left-4 z-50 -translate-y-24 focus:translate-y-4">
           Skip to content
         </a>
-        <div className="mx-auto w-full max-w-[1280px] grow px-4 pb-16 sm:px-[3vw]">
-          <Nav />
-          <main id="main">{children}</main>
-        </div>
-        <footer className="bg-mat-deep px-4 py-6 text-[15px] sm:px-[3vw]">
-          <p className="mx-auto max-w-[1220px]">
+        <Nav />
+        <main id="main" className="grow">
+          {children}
+        </main>
+        <footer className="night bg-night text-paper px-4 py-8 sm:px-[3vw]">
+          <p className="mx-auto max-w-[1320px] text-[15px]">
             Quintal Market is a fictional company and all its documents are synthetic. This site is a portfolio project.
           </p>
         </footer>

@@ -6,7 +6,7 @@ import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useSta
 type Wire = { d: string; from: [number, number]; to: [number, number] };
 
 /** Lines from the selected claim to every sentence that proves it. */
-export function Wires({ desk, claim, moved }: { desk: RefObject<HTMLDivElement | null>; claim: number | null; moved: number }) {
+export function Wires({ desk, claim, moved, ready: marks }: { desk: RefObject<HTMLDivElement | null>; claim: number | null; moved: number; ready: unknown }) {
   const [wires, setWires] = useState<Wire[]>([]);
   const drawnFor = useRef<number | null>(null);
   const group = useRef<SVGSVGElement>(null);
@@ -16,7 +16,7 @@ export function Wires({ desk, claim, moved }: { desk: RefObject<HTMLDivElement |
   useEffect(() => {
     if (claim === null) return setReady(null);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = setTimeout(() => setReady(claim), still || ready !== null ? 0 : 450);
+    const timer = setTimeout(() => setReady(claim), still || ready !== null ? 0 : 950);
     return () => clearTimeout(timer);
   }, [claim, ready]);
   const measure = useCallback(() => {
@@ -46,7 +46,7 @@ export function Wires({ desk, claim, moved }: { desk: RefObject<HTMLDivElement |
     );
   }, [desk, claim, ready]);
 
-  useLayoutEffect(measure, [measure, moved, ready]);
+  useLayoutEffect(measure, [measure, moved, ready, marks]);
   useEffect(() => {
     if (!desk.current) return;
     const observer = new ResizeObserver(measure);
@@ -71,7 +71,7 @@ export function Wires({ desk, claim, moved }: { desk: RefObject<HTMLDivElement |
     <svg ref={group} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible">
       {wires.map((wire, index) => (
         <g key={index}>
-          <path d={wire.d} fill="none" className="stroke-mark" strokeWidth={4} />
+          <path d={wire.d} fill="none" className="stroke-mark" strokeWidth={3} strokeLinecap="round" />
           {[wire.from, wire.to].map(([x, y], end) => (
             <circle key={end} cx={x} cy={y} r={6} strokeWidth={2} className="fill-mark stroke-ink" />
           ))}

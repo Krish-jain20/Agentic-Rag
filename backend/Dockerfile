@@ -12,6 +12,8 @@ RUN python -m app.retrieval.download
 ENV HF_HUB_OFFLINE=1
 # Call counter and answer cache. Open to every user, because `make` runs the containers as the host user
 RUN install -d -m 0777 /srv/.cache
+# New files stay writable for the next user too: `make up` and `docker compose up` may run as different users
+ENTRYPOINT ["sh", "-c", "umask 0 && exec \"$@\"", "--"]
 COPY app ./app
 
 FROM base AS dev

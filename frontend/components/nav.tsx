@@ -1,9 +1,11 @@
 "use client";
 
+import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const PAGES = [
+  ["/", "Home"],
   ["/ask", "Ask"],
   ["/proof", "Proof"],
 ] as const;
@@ -11,17 +13,26 @@ const PAGES = [
 export function Nav() {
   const here = usePathname();
   return (
-    <nav aria-label="Main" className="flex items-end gap-1.5 pb-6">
-      {PAGES.map(([href, name]) => (
-        <Link
-          key={href}
-          href={href}
-          aria-current={here === href ? "page" : undefined}
-          className="bg-mat-deep hover:bg-mat-line aria-[current=page]:bg-paper aria-[current=page]:text-ink flex min-h-12 items-end rounded-b-[3px] px-5 pb-2.5 font-semibold transition-colors duration-140"
-        >
-          {name}
-        </Link>
-      ))}
-    </nav>
+    <header className={`pointer-events-none top-0 z-40 ${here === "/" ? "sticky" : "relative"} px-4 pt-3 sm:px-[3vw]`}>
+      <nav aria-label="Main" className="mx-auto flex max-w-[1320px] items-center justify-between">
+        <p className="hidden text-[17px] text-(--print) font-semibold tracking-[-0.02em] sm:block">Quintal knowledge desk</p>
+        <ul className="bg-paper shadow-far pointer-events-auto flex rounded-full p-1 max-sm:mx-auto">
+          {PAGES.map(([href, name]) => (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={here === href ? "page" : undefined}
+                className="aria-[current=page]:text-paper relative flex min-h-11 items-center rounded-full px-5 font-semibold transition-colors duration-200"
+              >
+                {here === href && (
+                  <motion.span layoutId="here" className="bg-night absolute inset-0 rounded-full" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
+                )}
+                <span className="relative">{name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
 }

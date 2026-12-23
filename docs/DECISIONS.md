@@ -67,3 +67,11 @@ Record choices and things that did not work. This is interview material.
 
 **2026-12-23, Left as it is in BASE: extra citations**
 - The base system sometimes names a page that the claim does not need (calc-04 also cites the February report). The answer is right. This is not patched in the prompt, because U4 (claim checking) must show its effect on the saved base answers.
+
+**2026-12-23, New design after stop 2**
+- Problem: the owner did not like the green cutting mat, its colours, and how little moved. They named a site whose smoothness they like.
+- Choice and why: a new colour world and one moving idea, the real document pages. The home page was planned for the finish step and came forward, because it carries this idea. Nothing was copied from the named site.
+- Options for the moving pages: Three.js, or a 2D canvas. The canvas needs no new dependency, because pages without perspective are parallelograms.
+- The answer page now shows the real PDF page with a marker on the printed lines, instead of a text copy. Code finds these lines again from the cited passage. A test checks every shown run.
+- Found while testing: a conclusion ("8% of R$ 2,000 is R$ 160") marked a sentence that only looked similar. Now it marks the facts it rests on.
+- Also found: after `make up`, a plain `docker compose up` ran as another user and could not write the call counter, so live questions failed. New files in the shared cache are now writable for both.

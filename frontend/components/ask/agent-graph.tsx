@@ -1,18 +1,18 @@
 "use client";
 
 import { animate, svg } from "animejs";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { type RefObject, useEffect, useRef, useSyncExternalStore } from "react";
 import { EDGES, type Edge, type GraphState, NODES, type NodeId, walked } from "@/lib/graph";
 
 type Place = [x: number, y: number, width: number];
 type Layout = { box: string; height: number; at: Record<NodeId, Place> };
 
 const WIDE: Layout = {
-  box: "0 0 1220 176",
+  box: "0 0 1220 150",
   height: 44,
   at: {
     question: [54, 34, 106], rewrite: [226, 34, 106], route: [398, 34, 106], search: [590, 34, 110],
-    write_code: [772, 104, 126], run_code: [946, 104, 112], write_answer: [1118, 34, 120], refused: [1114, 152, 208],
+    write_code: [764, 118, 126], run_code: [926, 118, 112], write_answer: [1112, 34, 120], refused: [1112, 118, 208],
   },
 };
 const NARROW: Layout = {
@@ -49,21 +49,36 @@ function line({ at, height }: Layout, [from, to]: Edge): string {
 }
 
 const LOOK = {
-  waiting: ["fill-mat-deep stroke-mat-soft", "fill-mat-ink"],
+  waiting: ["fill-night-up stroke-night-up", "fill-paper"],
   active: ["fill-mark stroke-mark", "fill-ink"],
   done: ["fill-paper stroke-paper", "fill-ink"],
-  skipped: ["fill-mat stroke-mat-line", "fill-mat-soft"],
+  skipped: ["fill-night stroke-night-up", "fill-night-soft"],
 } as const;
 
-/** A lit line. It draws itself once, when the backend really went this way. */
+/** A lit line. A small sheet of paper carries the question along it, once, when the backend really went this way. */
 function LitLine({ d }: { d: string }) {
   const ref = useRef<SVGPathElement>(null);
+  const sheet = useRef<SVGRectElement>(null);
   useEffect(() => {
-    if (!ref.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const drawing = animate(svg.createDrawable(ref.current), { draw: ["0 0", "0 1"], duration: 380, ease: "inOut(2)" });
-    return () => void drawing.revert();
+    if (!ref.current || !sheet.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const time = { duration: 420, ease: "inOut(2)" };
+    const drawing = animate(svg.createDrawable(ref.current), { draw: ["0 0", "0 1"], ...time });
+    const travel = animate(sheet.current, { ...svg.createMotionPath(ref.current), opacity: [1, 1, 0], ...time });
+    return () => {
+      drawing.revert();
+      travel.revert();
+    };
   }, [d]);
-  return <path ref={ref} d={d} fill="none" className="stroke-mark" strokeWidth={5} />;
+  return (
+    <>
+      <LitPath d={d} pathRef={ref} />
+      <rect ref={sheet} x={-8} y={-11} width={16} height={22} rx={2} opacity={0} className="fill-paper stroke-ink" />
+    </>
+  );
+}
+
+function LitPath({ d, pathRef }: { d: string; pathRef: RefObject<SVGPathElement | null> }) {
+  return <path ref={pathRef} d={d} fill="none" className="stroke-mark" strokeWidth={4} strokeLinecap="round" />;
 }
 
 export function AgentGraph({ state }: { state: GraphState }) {
@@ -78,7 +93,7 @@ export function AgentGraph({ state }: { state: GraphState }) {
       className="block w-full overflow-visible"
     >
       {EDGES.map((edge) => (
-        <path key={edge.join()} d={line(layout, edge)} fill="none" className="stroke-mat-line" strokeWidth={2} />
+        <path key={edge.join()} d={line(layout, edge)} fill="none" className="stroke-night-up" strokeWidth={2} />
       ))}
       {EDGES.filter((edge) => walked(state.path, edge)).map((edge) => (
         <LitLine key={edge.join()} d={line(layout, edge)} />
@@ -89,12 +104,18 @@ export function AgentGraph({ state }: { state: GraphState }) {
         const again = id === "run_code" && state.retries > 0 ? ` (${state.retries + 1}x)` : "";
         return (
           <g key={id}>
+            {state.nodes[id] === "active" && (
+              <rect
+                x={x - width / 2} y={y - layout.height / 2} width={width} height={layout.height} rx={layout.height / 2}
+                className="stroke-mark pulse fill-none" strokeWidth={2}
+              />
+            )}
             <rect
               x={x - width / 2}
               y={y - layout.height / 2}
               width={width}
               height={layout.height}
-              rx={3}
+              rx={layout.height / 2}
               strokeWidth={1.5}
               className={`${box} transition-[fill,stroke] duration-200`}
             />

@@ -57,14 +57,17 @@ export default async function ProofPage() {
   const { cases, versions, retrieval } = await loadProof();
   const tiles: Tile[] = cases.map(({ id, type, question, expected_answer }) => ({ id, type, question, expected: expected_answer }));
   return (
-    <>
-      <h1 className="max-w-[16ch] text-4xl sm:text-6xl">40 questions, failures included</h1>
-      <p className="mt-4 mb-8 max-w-[62ch] text-lg">
-        Each square is one test question with a known answer and page. The test set is small: one question is about 3%, so a
-        difference of a few questions can be chance.
-      </p>
-      <ProofBoard tiles={tiles} versions={versions.map(board)} />
+    <div className="mx-auto max-w-[1320px] px-4 pt-14 pb-24 sm:px-[3vw] min-[87.5rem]:px-0">
+      <ProofBoard tiles={tiles} versions={versions.map(board)}>
+        <div>
+          <h1 className="max-w-[13ch] text-[clamp(2.6rem,5.6vw,5rem)]">40 questions, failures included</h1>
+          <p className="mt-5 max-w-[54ch] text-lg">
+            Each tile is one test question with a known answer and page. The test set is small: one question is about 3%, so a
+            difference of a few questions can be chance.
+          </p>
+        </div>
+      </ProofBoard>
       <RetrievalTable rows={retrieval} />
-    </>
+    </div>
   );
 }

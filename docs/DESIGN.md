@@ -1,43 +1,39 @@
 # Design
 
-**The world: a cutting mat.** Documents are cut into strips, sorted, marked with a highlighter and joined to an answer. The mat, the strips and the marker are not decoration: each one is a step the system really performs.
+**The idea: the real pages move.** The site has one set of objects: the 112 passages of the 85 real document pages. They stand in a drawer, get cut, find their place by meaning, are pulled out by a question, prove the answer, and turn into test tiles. Nothing is a stand-in: pictures, cuts, map positions, ranks and marked lines all come from the documents and from saved runs.
 
-Working scenes with sample data: `docs/design/ask.html` and `docs/design/pipeline.html` (open them in a browser). Values live in `docs/design/tokens.css`; the frontend copies them.
+The first design (green cutting mat, version B0b) was replaced after the owner saw BASE: the colours did not fit and the pages felt too still. It is in Git history.
 
 ## Colour
 | Token | Value | Meaning |
 |---|---|---|
-| `--mat`, `--mat-deep`, `--mat-line` | `#175246` `#0f3d34` `#2b6a5c` | The work surface. Flat, with a 40 px grid |
-| `--mat-ink`, `--mat-soft` | `#eef7f2` `#b9d8cc` | Text and lines on the mat |
-| `--paper`, `--ink`, `--ink-soft` | `#fcfdfa` `#13201c` `#4b5a54` | Anything that is a document, answer or control |
-| `--mark` | `#ffe14a` | **Only** "the system is looking here": active step, selected claim, highlighted evidence, focus |
-| `--dense` / `--bm25` | `#b4d9f7` / `#ffbfcb` | Which search found a strip |
-| `--ok` / `--weak` / `--bad` | `#0d6b41` `#8a5200` `#b3261e` | Supported, weak, unsupported. On paper only, always with the word |
-
-One theme. The mat is the identity, so a second theme would weaken it.
+| `desk`, `desk-deep` | `#cfdfec` `#bcd1e2` | The ground. Cool, so white paper is the brightest thing on the page |
+| `ink`, `ink-soft` | `#10233c` `#40536a` | Text |
+| `night`, `night-up`, `night-soft` | `#10233c` `#1c3556` `#b3c6da` | Where the machine works: agent path, search map, scores |
+| `paper`, `paper-shade`, `paper-edge` | `#ffffff` `#edf3f8` `#cbd9e5` | Documents, answers, controls |
+| `mark` | `#ffb224` | **Only** "the system is looking here": running step, found page, marked line, selected claim, counted result |
+| `ok`, `weak`, `bad` | `#0b6b4f` `#8a4b00` `#bf2638` | Right, not enough evidence, wrong. Always with a word or a sign |
 
 ## Type
-- Display: **Anybody**, 800, width 125%. Page titles and the question. Used large and rarely.
-- Body: **Atkinson Hyperlegible Next**, 17 px / 1.55.
-- Mono: **IBM Plex Mono**. File names, pages, scores, code, SQL.
-- Smallest size 13 px (12 px only for scores on phone strips). All three fonts are OFL and self-hosted.
+Schibsted Grotesk, a typeface made for a news publisher, for everything: 600 for titles with tight spacing, 400 for text at 17 px. IBM Plex Mono only for code and file paths. Smallest size 13 px. Both are OFL and self-hosted.
 
-## Space, shape, shadow
-4 px steps: 4, 8, 12, 16, 24, 40, 64. Corners 2 to 3 px, like cut paper. Two hard shadows from one light, top left: `--lift1` for controls, `--lift2` for sheets. No blur, glass, gradients or glow.
+## Shape
+Corners: 16 px cards, 10 px controls, round navigation. Two soft shadows, near and far. No glass, glow or gradient.
 
 ## Motion
-| Use | Duration | Curve |
+| Where | What moves | How |
 |---|---|---|
-| Feedback (hover, press) | 140 ms | `cubic-bezier(.2,.8,.2,1)` |
-| State change | 320 ms | same |
-| Strip travel in a main moment | 900 ms | `inOut(3)` |
-| Page landing on the mat | 620 ms, 160 ms apart | `out(4)` |
-| Claim-to-source line, then highlight | 480 ms, then 420 ms | `inOut(3)`, `out(2)` |
+| `/` | The drawer fills, a real run starts, then scrolling moves every passage from scene to scene. By night for the search | One canvas. Scroll sets the target, each piece follows with its own small delay |
+| `/ask` | A sheet of paper runs along the real agent path. Found pages rise in the drawer, fly out and land. The marker is pulled over the printed line, then a line joins claim and proof | Anime.js for path and lines, Motion for pages |
+| `/proof` | One segment per question fills. Tiles turn when the version changes and travel when the order changes | Motion |
+| Drawer | Pages near the pointer rise like cards under a finger, with the file name | Canvas |
 
-React layout springs (Motion): stiffness 420, damping 38. No bounce: paper does not bounce.
+- Feedback 150 ms, state changes about 300 ms, a flying page 850 ms. Curve `cubic-bezier(.22,.9,.24,1)`; springs without bounce.
+- Things travel and keep their identity. They do not fade in on scroll.
+- Nothing loops, except the ring on the step that is running now.
+- Reduced motion: every scene jumps to its finished state. The first run does not start by itself.
 
-Rules
-- Things travel; they do not fade in and out in place. A strip keeps its identity from page to answer.
-- Main moments are one seekable timeline: play, pause, start over, scrub, and one button per step.
-- Reduced motion: show the finished state, step buttons jump, and the same data is always available as a table.
-- Nothing loops.
+## How the canvas works
+A page seen without perspective is always a parallelogram, and a 2D canvas can draw a picture into any parallelogram. So 112 real pages turn in space without a 3D library. `lib/archive/layout.ts` is pure geometry (where each piece lies in each scene), `components/archive/archive.tsx` draws. The loop stops when nothing moves or the canvas is off the screen.
+
+`make site-pages` prepares the pictures, the printed line positions and the map (t-SNE of the real vectors, so distances on the map are only a guide).
