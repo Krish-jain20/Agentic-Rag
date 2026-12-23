@@ -169,7 +169,7 @@ export function Story({ examples, verdicts, exam }: { examples: Example[]; verdi
           <h2 className="text-[clamp(2rem,3.9vw,3.6rem)]">Passages with a similar meaning lie together</h2>
           <p>
             A small local model turns every passage into 384 numbers. This map flattens them to two, so distances are a guide.
-            The pink point is the question.
+            The yellow point is the question.
           </p>
           <p className="font-semibold">{run.full_question}</p>
         </Step>

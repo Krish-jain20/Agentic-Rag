@@ -3,17 +3,17 @@
 /* What each value means: docs/DESIGN.md */
 @theme {
   --color-*: initial;
-  --color-desk: #f1edef;
-  --color-desk-deep: #ddd3d8;
-  --color-ink: #26121b;
-  --color-ink-soft: #66525b;
-  --color-night: #4a1029;
-  --color-night-up: #6d2543;
-  --color-night-soft: #dcb6c5;
+  --color-desk: #f3f3f1;
+  --color-desk-deep: #dadad6;
+  --color-ink: #171717;
+  --color-ink-soft: #5b5b58;
+  --color-night: #161616;
+  --color-night-up: #343434;
+  --color-night-soft: #bdbdb8;
   --color-paper: #ffffff;
-  --color-paper-shade: #f6f2f4;
-  --color-paper-edge: #e2d8dd;
-  --color-mark: #ff9fb8;
+  --color-paper-shade: #f5f5f3;
+  --color-paper-edge: #dfdfdb;
+  --color-mark: #ffe04a;
   --color-ok: #0b6b4f;
   --color-weak: #8a4b00;
   --color-bad: #cf3a1f;

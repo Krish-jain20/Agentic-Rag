@@ -71,6 +71,8 @@ export function Wires({ desk, claim, moved, ready: marks }: { desk: RefObject<HT
     <svg ref={group} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible">
       {wires.map((wire, index) => (
         <g key={index}>
+          {/* Yellow alone is too faint on white paper, so the line has a dark edge */}
+          <path d={wire.d} fill="none" className="stroke-ink" strokeWidth={5.5} strokeLinecap="round" />
           <path d={wire.d} fill="none" className="stroke-mark" strokeWidth={3} strokeLinecap="round" />
           {[wire.from, wire.to].map(([x, y], end) => (
             <circle key={end} cx={x} cy={y} r={6} strokeWidth={2} className="fill-mark stroke-ink" />

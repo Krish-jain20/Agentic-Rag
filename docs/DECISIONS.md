@@ -80,3 +80,8 @@ Record choices and things that did not work. This is interview material.
 - Problem: the owner said the blue and orange set looks machine-made, and asked for a smoother, more modern typeface.
 - Options tried on the real pages: wine and pink, graphite and pink, cobalt and lime, tomato and sky.
 - Choice and why: wine and pink. It is rare on software sites, the paper stays the brightest thing, and pink reads as a highlighter. Google Sans Flex has the roundest and calmest shapes of the four typefaces tried.
+
+**2026-12-23, Black, white and yellow (chosen by the owner)**
+- Problem: the owner wanted more colour sets to choose from than the four above.
+- Options shown on the real pages: twelve sets, among them teal and coral, cherry and gold, denim and lemon.
+- Choice and why: black, white and yellow. Yellow on white paper is what a real highlighter looks like, so the marked line is seen first.

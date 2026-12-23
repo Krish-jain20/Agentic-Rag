@@ -2,16 +2,16 @@
 
 **The idea: the real pages move.** The site has one set of objects: the 112 passages of the 85 real document pages. They stand in a drawer, get cut, find their place by meaning, are pulled out by a question, prove the answer, and turn into test tiles. Nothing is a stand-in: pictures, cuts, map positions, ranks and marked lines all come from the documents and from saved runs.
 
-The first design (green cutting mat, version B0b) was replaced after the owner saw BASE: the colours did not fit and the pages felt too still. The second one had the same motion in light blue, navy and orange with Schibsted Grotesk; the owner found that it looked machine-made. Both are in Git history.
+The first design (green cutting mat, version B0b) was replaced after the owner saw BASE: the colours did not fit and the pages felt too still. The second one had the same motion in light blue, navy and orange with Schibsted Grotesk; the owner found that it looked machine-made. The third was wine and pink. The owner then picked this set, black, white and yellow, from twelve shown on the real pages. The earlier ones are in Git history.
 
 ## Colour
 | Token | Value | Meaning |
 |---|---|---|
-| `desk`, `desk-deep` | `#f1edef` `#ddd3d8` | The ground. Almost white, so the paper still stands out |
-| `ink`, `ink-soft` | `#26121b` `#66525b` | Text |
-| `night`, `night-up`, `night-soft` | `#4a1029` `#6d2543` `#dcb6c5` | Wine. Where the machine works: agent path, search map, scores. Also main buttons |
-| `paper`, `paper-shade`, `paper-edge` | `#ffffff` `#f6f2f4` `#e2d8dd` | Documents, answers, controls |
-| `mark` | `#ff9fb8` | A pink highlighter. **Only** "the system is looking here": running step, found page, marked line, selected claim, counted result |
+| `desk`, `desk-deep` | `#f3f3f1` `#dadad6` | The ground. Almost white, so the paper still stands out |
+| `ink`, `ink-soft` | `#171717` `#5b5b58` | Text |
+| `night`, `night-up`, `night-soft` | `#161616` `#343434` `#bdbdb8` | Black. Where the machine works: agent path, search map, scores. Also main buttons |
+| `paper`, `paper-shade`, `paper-edge` | `#ffffff` `#f5f5f3` `#dfdfdb` | Documents, answers, controls |
+| `mark` | `#ffe04a` | A yellow highlighter. **Only** "the system is looking here": running step, found page, marked line, selected claim, counted result |
 | `ok`, `weak`, `bad` | `#0b6b4f` `#8a4b00` `#cf3a1f` | Right, not enough evidence, wrong. Always with a word or a sign |
 
 All text pairs reach a contrast of 4.5 or more. The canvas reads the same tokens, so the colours live only in `app/globals.css`.
