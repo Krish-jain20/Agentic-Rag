@@ -15,7 +15,7 @@ from app.agents.evidence import DraftAnswer, check_citations, number_passages, t
 from app.agents.evidence import check_draft as check_answer
 from app.agents.models import Answer, CodeInput, CodeResult
 from app.agents.recorder import Recorder
-from app.agents.retrieval_agent import find_passages
+from app.agents.retrieval_agent import find_passages, search_again
 from app.llm.client import LLM, load_prompt
 from app.retrieval.store import Passage, Retriever
 from app.sandbox.client import Sandbox
@@ -32,6 +32,10 @@ class DraftProgram(BaseModel):
     inputs: list[DraftInput]
     code: str = Field(description="Uses the input names, prints labelled results")
     missing: str = Field(description="One sentence: which value the passages lack. Else empty")
+
+
+class MissingValue(str):
+    """The passages lack a value. Another search may bring it, another program cannot."""
 
 
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -85,7 +89,7 @@ async def calculate(
             )
             detail["enough_evidence"] = program.enough_evidence
         if not program.enough_evidence:
-            return program.missing or "A value for the calculation is missing."
+            return MissingValue(program.missing or "A value for the calculation is missing.")
 
         code = full_program(program)
         async with recorder.step("run_code") as detail:
@@ -121,11 +125,17 @@ async def run_code_agent(
     retries: int,
     recorder: Recorder,
     known: Sequence[Passage] = (),
+    retry_search: bool = False,
 ) -> Answer:
     passages = await find_passages(retriever, question, k, recorder, known)
     if not passages:
         return Answer(outcome="not_enough_evidence", reason="No passage was found.")
     result = await calculate(llm, sandbox, question, passages, recorder, retries)
+    if isinstance(result, MissingValue) and retry_search:
+        more = await search_again(llm, retriever, question, result, passages, k, recorder)
+        if more:
+            passages = more
+            result = await calculate(llm, sandbox, question, passages, recorder, retries)
     if isinstance(result, str):
         return Answer(outcome="not_enough_evidence", reason=result)
     async with recorder.step("write_answer") as detail:

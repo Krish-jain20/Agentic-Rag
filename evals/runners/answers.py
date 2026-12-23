@@ -162,7 +162,7 @@ def main() -> None:
     config = settings.model_dump(
         include={
             "llm_model", "llm_cache", "embedding_model", "embedding_revision",
-            "chunk_tokens", "chunk_overlap", "top_k", "search", "rerank",
+            "chunk_tokens", "chunk_overlap", "top_k", "search", "rerank", "search_again",
         }
     )  # fmt: skip
     content = {"kind": "answers", "dataset": args.dataset, "config": config, "metrics": metrics}

@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr | None = None
 
     top_k: int = 5
+    search_again: bool = True  # one more search when the first passages prove nothing
     search: Literal["dense", "hybrid"] = "hybrid"
     search_depth: int = 20  # passages each search hands over before the lists are merged
     # From the paper by Cormack et al. (2009). A larger number makes the first ranks count less

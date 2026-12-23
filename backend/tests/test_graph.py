@@ -113,7 +113,7 @@ async def test_two_agents_answer_one_question_together() -> None:
 
 async def test_part_without_proof_is_named_and_the_rest_is_answered() -> None:
     lacking = {"enough_evidence": False, "claims": [], "missing": "No rule for taxis."}
-    run, _, _ = await ask(plan("retrieval", "retrieval"), ANSWER, lacking)
+    run, _, _ = await ask(plan("retrieval", "retrieval"), ANSWER, lacking, {"query": "taxi"})
     assert run.answer
     assert (run.answer.outcome, run.answer.reason) == ("answered", "No rule for taxis.")
     assert len(run.answer.claims) == 1

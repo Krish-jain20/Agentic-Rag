@@ -53,7 +53,13 @@ def build_graph(
     async def retrieval_agent(state: State) -> State:
         step = state["plan"].steps[len(state["parts"])]
         part = await run_retrieval_agent(
-            llm, retriever, step.question, settings.top_k, state["recorder"], cited(state)
+            llm,
+            retriever,
+            step.question,
+            settings.top_k,
+            state["recorder"],
+            cited(state),
+            settings.search_again,
         )
         return {"parts": [*state["parts"], part]}
 
@@ -68,6 +74,7 @@ def build_graph(
             settings.code_retries,
             state["recorder"],
             cited(state),
+            settings.search_again,
         )
         return {"parts": [*state["parts"], part]}
 

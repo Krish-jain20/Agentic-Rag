@@ -142,3 +142,7 @@ Record choices and things that did not work. This is interview material.
 - Second measurement (`2026-12-23-357bc63-u5-second.json`): 2 of 3 multi-part questions right, 9 of 9 other smoke questions still right, 2.67 model calls for one question. Kept. The practice questions have the same shape as the test questions, so this result is a little too friendly.
 - Still wrong: multi-01. Six monthly reviews with almost the same text crowd out the one handbook page with the chat target. The answer now names this gap openly.
 - What would change our mind: questions that need a different plan after the first result.
+
+**2026-12-23, U3 again, after the planner**
+- Why again: U3 failed because its new query mixed the two parts of multi-01. Now every part is asked alone. Same code, same prompt, same rule as the first time.
+- Rule: keep it if at least one question is rescued, the questions without an answer are still refused, and no right answer turns wrong.
