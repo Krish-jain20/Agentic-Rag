@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     sandbox_timeout_seconds: float = 15  # more than the sandbox's own limit of 5
     code_retries: int = 2
 
+    visitor_per_minute: int = 5
+    visitor_per_day: int = 30
+    trusted_proxies: list[str] = []  # addresses of our own website server
+
     def api_key(self) -> str | None:
         """The key that belongs to the provider named in llm_model."""
         provider = self.llm_model.partition("/")[0]

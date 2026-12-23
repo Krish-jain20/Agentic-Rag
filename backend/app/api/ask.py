@@ -1,0 +1,103 @@
+"""POST /ask answers one question and streams what the system is doing, as server-sent events.
+
+event: step    {"kind": "start" | "end", "name": "search", "detail": {...}}
+event: run     the complete run, once
+event: problem {"kind": "limit_reached" | "unavailable" | "failed", "message": "..."}
+"""
+
+import asyncio
+import json
+import logging
+from collections.abc import AsyncIterator
+from typing import Annotated, Any, Protocol
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
+
+from app.agents.models import Run, Turn
+from app.agents.recorder import Listener
+from app.api.limits import VisitorLimit
+from app.llm.client import DailyLimitReached, LLMError, ProviderUnavailable
+from app.sandbox.client import SandboxUnavailable
+
+router = APIRouter()
+log = logging.getLogger(__name__)
+
+
+class ShortTurn(Turn):
+    text: str = Field(max_length=2000)
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
+    history: list[ShortTurn] = Field(default=[], max_length=10)
+
+
+class System(Protocol):
+    async def ask(
+        self, question: str, history: list[Turn], listener: Listener | None = None
+    ) -> Run: ...
+
+
+def get_system(request: Request) -> System:
+    system: System = request.app.state.system
+    return system
+
+
+def check_limit(request: Request) -> None:
+    limit: VisitorLimit = request.app.state.visitor_limit
+    visitor = request.client.host if request.client else "unknown"
+    # Only our own website may name the visitor, because everyone can invent this header
+    if visitor in request.app.state.settings.trusted_proxies:
+        visitor = request.headers.get("x-visitor", visitor)
+    if not limit.allow(visitor):
+        raise HTTPException(429, "Too many questions. Try again in a minute, or watch an example.")
+
+
+def event(name: str, data: dict[str, Any]) -> str:
+    return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+def problem(error: Exception) -> str:
+    if isinstance(error, DailyLimitReached):
+        kind, message = "limit_reached", "The free model quota for today is used up."
+    elif isinstance(error, ProviderUnavailable | SandboxUnavailable):
+        kind, message = "unavailable", "A part of the system does not answer. Try again later."
+    elif isinstance(error, LLMError):
+        kind, message = "failed", "The model gave no usable answer to this question."
+    else:
+        kind, message = "failed", "Something went wrong on our side."
+    log.exception("question failed", exc_info=error)
+    return event("problem", {"kind": kind, "message": message})
+
+
+@router.post("/ask", dependencies=[Depends(check_limit)])
+async def ask(body: Question, system: Annotated[System, Depends(get_system)]) -> StreamingResponse:
+    async def stream() -> AsyncIterator[str]:
+        queue: asyncio.Queue[str | None] = asyncio.Queue()
+
+        async def listen(kind: str, name: str, detail: dict[str, Any]) -> None:
+            await queue.put(event("step", {"kind": kind, "name": name, "detail": detail}))
+
+        async def work() -> None:
+            try:
+                run = await system.ask(body.question.strip(), list(body.history), listen)
+                await queue.put(event("run", run.model_dump()))
+            except Exception as error:
+                await queue.put(problem(error))
+            finally:
+                await queue.put(None)
+
+        task = asyncio.create_task(work())
+        try:
+            while (part := await queue.get()) is not None:
+                yield part
+        finally:
+            task.cancel()  # the visitor left: stop working and stop using the quota
+
+    return StreamingResponse(
+        stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
