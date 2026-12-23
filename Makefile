@@ -1,4 +1,4 @@
-.PHONY: up down test test-attacks lint documents ingest orders eval-retrieval eval-claims eval-trace eval-fallback eval-speed eval-ranks eval-attacks attack-documents gate eval-smoke eval site-pages
+.PHONY: up down test test-attacks lint documents ingest orders eval-retrieval eval-claims eval-trace eval-fallback eval-speed eval-ranks eval-attacks eval-guard attack-documents gate eval-smoke eval site-pages
 
 # A results file is named after the commit. "-dirty" says that the code was changed since
 SHA = $(shell git rev-parse --short HEAD)$(shell test -z "$$(git status --porcelain --untracked-files=no)" || echo -dirty)
@@ -53,6 +53,9 @@ attack-documents: ## Copies of 6 PDFs with planted instructions, only for eval-a
 
 eval-attacks:  ## 8 attacks with planted instructions. About 25 model calls. Example: make eval-attacks VERSION=u8-before
 	$(TOOLS) python -m evals.runners.attacks --version $(VERSION)
+
+eval-guard:    ## What our code does with the 8 attacks. No model calls
+	$(TOOLS) python -m evals.runners.guard --version $(VERSION)
 
 eval-ranks:    ## The ranks of every list for some saved runs. No model calls
 	$(TOOLS) python -m evals.runners.ranks --version $(VERSION)

@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from app.agents.evidence import DraftAnswer, check_citations, number_passages, to_answer
 from app.agents.evidence import check_draft as check_answer
+from app.agents.guard import check_code
 from app.agents.models import Answer, CodeInput, CodeResult
 from app.agents.recorder import Recorder
 from app.agents.retrieval_agent import find_passages, search_again
@@ -47,6 +48,7 @@ def check_program(program: DraftProgram, passages: list[Passage]) -> None:
     if not program.inputs or not program.code.strip():
         raise ValueError("inputs and code are needed when there is enough evidence")
     check_citations([i.passage for i in program.inputs], passages)
+    check_code(program.code)
     for item in program.inputs:
         if not item.name.isidentifier():
             raise ValueError(f"{item.name!r} is not a Python variable name")

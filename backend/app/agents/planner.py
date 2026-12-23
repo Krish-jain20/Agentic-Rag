@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.agents.guard import gives_orders, quote
 from app.agents.models import Answer, Claim, CodeResult, Turn
 from app.agents.recorder import Recorder
 from app.agents.verifier import numbers, words
@@ -37,10 +38,15 @@ def check_plan(plan: Plan) -> None:
 
 async def rewrite_question(llm: LLM, question: str, history: list[Turn], recorder: Recorder) -> str:
     async with recorder.step("rewrite") as detail:
+        # A message that gives orders is left out. A visitor can send any text as "our" answer
+        left_out = [turn for turn in history if gives_orders(turn.text)]
+        history = [turn for turn in history if turn not in left_out]
+        if left_out:
+            detail["left_out"] = len(left_out)
         if not history:  # nothing to add, so no model call
             detail["changed"] = False
             return question
-        lines = "\n".join(f"{turn.role}: {turn.text}" for turn in history)
+        lines = "\n".join(f"{turn.role}: {quote(turn.text)}" for turn in history)
         rewritten = await llm.complete(
             "rewrite",
             load_prompt("rewrite", history=lines, question=question),
