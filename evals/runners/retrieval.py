@@ -1,6 +1,6 @@
 """Score the search alone: no LLM and no key needed.
 
-Run: make eval-retrieval VERSION=base
+Run: make eval-retrieval VERSION=base SEARCH=dense
 Follow-up questions are searched as they are, until the query rewriter arrives in B5.
 """
 
@@ -14,7 +14,7 @@ from qdrant_client import AsyncQdrantClient
 
 from app.config import Settings, get_settings
 from app.retrieval.embedder import LocalEmbedder
-from app.retrieval.store import DenseRetriever, Retriever
+from app.retrieval.store import Retriever, build_retriever
 from evals.runners import results
 from evals.runners.dataset import SMOKE_IDS, Case, Source, load, without_sql
 from evals.runners.metrics import percentile, precision_at_k, recall_at_k, reciprocal_rank
@@ -70,7 +70,7 @@ async def run(settings: Settings, cases: list[Case]) -> dict[str, Any]:
     embedder = LocalEmbedder(settings.embedding_model, settings.embedding_revision)
     client = AsyncQdrantClient(url=settings.qdrant_url, timeout=settings.qdrant_timeout_seconds)
     try:
-        retriever = DenseRetriever(client, settings.collection, embedder)
+        retriever = build_retriever(settings, client, embedder)
         await retriever.search("warm up", k=1)  # the first call loads the model
         rows = [await score_case(retriever, case) for case in cases]
     finally:
@@ -94,11 +94,12 @@ def main() -> None:
     if args.smoke:
         return
     config = settings.model_dump(
-        include={"embedding_model", "embedding_revision", "chunk_tokens", "chunk_overlap"}
+        include={"embedding_model", "embedding_revision", "chunk_tokens", "chunk_overlap", "search"}
+        | ({"search_depth", "rrf_k"} if settings.search == "hybrid" else set())
     )
     path = results.write(
         f"{args.version}-retrieval",
-        {"kind": "retrieval", "dataset": "v1_40", "config": config | {"search": "dense"}} | content,
+        {"kind": "retrieval", "dataset": "v1_40", "config": config} | content,
     )
     print(f"\nSaved {path}")
 

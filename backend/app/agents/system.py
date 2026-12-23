@@ -10,7 +10,7 @@ from app.agents.recorder import Listener, Recorder
 from app.config import Settings
 from app.llm.client import LLM, LiteLLMClient
 from app.retrieval.embedder import LocalEmbedder
-from app.retrieval.store import DenseRetriever, Retriever
+from app.retrieval.store import Retriever, build_retriever
 from app.sandbox.client import Sandbox, SocketSandbox
 
 
@@ -34,15 +34,11 @@ class KnowledgeSystem:
         return recorder.run
 
 
-def build_retriever(settings: Settings, client: AsyncQdrantClient) -> Retriever:
-    embedder = LocalEmbedder(settings.embedding_model, settings.embedding_revision)
-    return DenseRetriever(client, settings.collection, embedder)
-
-
 def build_system(settings: Settings, client: AsyncQdrantClient) -> KnowledgeSystem:
+    embedder = LocalEmbedder(settings.embedding_model, settings.embedding_revision)
     return KnowledgeSystem(
         LiteLLMClient(settings),
-        build_retriever(settings, client),
+        build_retriever(settings, client, embedder),
         SocketSandbox(settings.sandbox_socket, settings.sandbox_timeout_seconds),
         settings,
     )

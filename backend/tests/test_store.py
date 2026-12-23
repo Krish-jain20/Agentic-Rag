@@ -1,10 +1,10 @@
 from collections.abc import AsyncIterator
 
 import pytest
-from qdrant_client import AsyncQdrantClient
+from qdrant_client import AsyncQdrantClient, models
 
 from app.ingestion.chunking import Chunk
-from app.retrieval.store import DenseRetriever, index_chunks
+from app.retrieval.store import DenseRetriever, HybridRetriever, index_chunks
 
 WORDS = ["refund", "lamp", "scanner"]
 
@@ -31,6 +31,12 @@ async def client() -> AsyncIterator[AsyncQdrantClient]:
     await client.close()
 
 
+def weigh(text: str, average_words: float) -> models.SparseVector:
+    """Stands in for BM25, which only a real Qdrant server can count: one number per word."""
+    words = sorted({sum(map(ord, w)) for w in text.lower().split()})
+    return models.SparseVector(indices=words, values=[1.0] * len(words))
+
+
 def chunk(file: str, text: str) -> Chunk:
     return Chunk(chunk_id=f"{file}#p1#0", file=file, page=1, text=text, tokens=5)
 
@@ -39,7 +45,7 @@ CHUNKS = [chunk("a.pdf", "refund refund"), chunk("b.pdf", "lamp"), chunk("c.pdf"
 
 
 async def test_search_returns_best_passage_with_its_source(client: AsyncQdrantClient) -> None:
-    await index_chunks(client, "test", FakeEmbedder(), CHUNKS)
+    await index_chunks(client, "test", FakeEmbedder(), CHUNKS, weigh)
     passages = await DenseRetriever(client, "test", FakeEmbedder()).search("lamp?", k=2)
     assert len(passages) == 2
     assert (passages[0].file, passages[0].page, passages[0].text) == ("b.pdf", 1, "lamp")
@@ -47,6 +53,31 @@ async def test_search_returns_best_passage_with_its_source(client: AsyncQdrantCl
 
 
 async def test_indexing_twice_replaces_instead_of_adding(client: AsyncQdrantClient) -> None:
-    await index_chunks(client, "test", FakeEmbedder(), CHUNKS)
-    await index_chunks(client, "test", FakeEmbedder(), CHUNKS[:1])
+    await index_chunks(client, "test", FakeEmbedder(), CHUNKS, weigh)
+    await index_chunks(client, "test", FakeEmbedder(), CHUNKS[:1], weigh)
     assert (await client.count("test")).count == 1
+
+
+async def test_exact_code_is_found_although_its_meaning_is_unknown(
+    client: AsyncQdrantClient,
+) -> None:
+    # By meaning, two passages about refunds stand before the one with the code
+    chunks = [*CHUNKS, chunk("d.pdf", "refund lamp"), chunk("e.pdf", "scanner PGW-4031")]
+    await index_chunks(client, "test", FakeEmbedder(), chunks, weigh)
+    question = "refunds PGW-4031"
+    dense = await DenseRetriever(client, "test", FakeEmbedder()).search(question, k=2)
+    hybrid = await HybridRetriever(client, "test", FakeEmbedder(), 3, 60, weigh).search(
+        question, k=2
+    )
+    assert [p.file for p in dense] == ["a.pdf", "d.pdf"]
+    assert {p.file for p in hybrid} == {"a.pdf", "e.pdf"}
+
+
+async def test_merged_score_is_the_sum_of_both_rank_scores(client: AsyncQdrantClient) -> None:
+    await index_chunks(client, "test", FakeEmbedder(), CHUNKS, weigh)
+    best = (
+        await HybridRetriever(client, "test", FakeEmbedder(), 3, 60, weigh).search("lamp", k=1)
+    )[0]
+    assert best.file == "b.pdf"
+    # Qdrant counts ranks from 0 or 1, so both are allowed; the passage is first in both lists
+    assert best.score == pytest.approx(2 / 60) or best.score == pytest.approx(2 / 61)

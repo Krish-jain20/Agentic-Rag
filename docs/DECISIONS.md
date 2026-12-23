@@ -89,3 +89,10 @@ Record choices and things that did not work. This is interview material.
 **2026-12-23, Movements of both designs together**
 - Problem: the owner liked the movement of the first design as well as the new one.
 - Choice and why: the pile of named strips and the blade came back, because each shows a real step (what the search found, where a page is cut). The green look and the wide typeface did not.
+
+**2026-12-23, U1: BM25 inside Qdrant, merged with RRF**
+- Problem: search by meaning misses exact names and codes.
+- Options: BM25 inside the Qdrant server; the `fastembed` package; `rank-bm25` in Python.
+- Choice and why: inside Qdrant (since version 1.15.3). It needs no new dependency, and one request does both searches and the merge.
+- Settings, fixed before the first measurement: 20 passages from each search, RRF with k = 60 (the value of the original paper), BM25 defaults, average passage length counted from our own passages. They are not tuned on the 40 questions, because the set is too small for that.
+- Rule, written before the measurement: keep it if recall@5 rises and no question loses a page it had before. If the result is mixed, look at every changed question and say so.

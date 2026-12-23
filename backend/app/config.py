@@ -1,6 +1,7 @@
 """All settings in one place. Values come from environment variables or `.env`."""
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -37,6 +38,10 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr | None = None
 
     top_k: int = 5
+    search: Literal["dense", "hybrid"] = "hybrid"
+    search_depth: int = 20  # passages each search hands over before the lists are merged
+    # From the paper by Cormack et al. (2009). A larger number makes the first ranks count less
+    rrf_k: int = 60
 
     sandbox_socket: str = "../.cache/sandbox/sandbox.sock"
     sandbox_timeout_seconds: float = 15  # more than the sandbox's own limit of 5
