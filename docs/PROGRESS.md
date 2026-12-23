@@ -1,7 +1,7 @@
 # Progress
 
 **Part:** UPGRADES
-**Current step:** U1 done. Next: U2, reranking
+**Current step:** U2, reranking. The code is written and tested with a stand-in model, but not connected and not measured. It waits for the owner to allow the download of `cross-encoder/ms-marco-MiniLM-L6-v2` (91 MB)
 **Status:** BASE is complete and measured. The owner has seen it and chosen the look, so the upgrades have started
 
 ## Results by version
