@@ -66,7 +66,7 @@ export function AskDesk({ examples }: { examples: Example[] }) {
       ? "Stopped"
       : run
         ? outcome === "answered"
-          ? `Answered in ${totalSeconds(withoutQueue(run)).toFixed(1)} seconds with ${run.calls.length} model calls. Select a claim to see its proof.`
+          ? `Answered ${run.calls.some((c) => c.cached) ? "with saved model answers, so the time is not real." : `in ${totalSeconds(withoutQueue(run)).toFixed(1)} seconds with ${run.calls.length} model calls.`} Select a claim to see its proof.`
           : "Stopped, because no document proves an answer."
         : describe(events?.at(-1));
 

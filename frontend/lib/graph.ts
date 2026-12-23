@@ -117,6 +117,6 @@ export function describe(event: StepEvent | undefined): string {
     const open = (detail.verdicts as { supported: boolean }[]).filter((v) => !v.supported).length;
     return open ? `${open} of the claims could not be confirmed` : "Every claim is confirmed by its page";
   }
-  if (name === "write_code") return "The program is ready";
-  return "Done";
+  if (name === "write_code") return detail.enough_evidence === false ? "A value is missing in the passages" : "The program is ready";
+  return detail.outcome === "not_enough_evidence" ? "The passages do not prove an answer" : "The answer is written";
 }

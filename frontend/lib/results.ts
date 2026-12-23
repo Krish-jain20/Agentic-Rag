@@ -2,7 +2,9 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import type { Example, Run, Turn } from "./types.ts";
+import { describe } from "./graph.ts";
+import type { TracedRun, TraceStep } from "./trace.ts";
+import type { Example, Run, StepName, Turn } from "./types.ts";
 
 const EVALS = process.env.EVALS_DIR ?? path.join(process.cwd(), "..", "evals");
 
@@ -50,7 +52,24 @@ export type RetrievalFile = {
   metrics: { questions: number; recall_at_5: number; all_pages_found: number; mrr: number; latency_ms_p50: number; latency_ms_p95: number };
 };
 export type VersionEntry = { id: string; label: string; built: string; answers: string };
-type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] } };
+type Index = { answers: VersionEntry[]; retrieval: { label: string; file: string | null }[]; examples: { file: string; ids: string[] }; traces: { label: string; file: string }[] };
+
+export type StepNumbers = {
+  times_run: number;
+  duration_ms_p50: number | null;
+  duration_ms_p95: number | null;
+  share_of_time: number | null;
+  calls: number;
+  retries: number;
+  input_tokens: number;
+  output_tokens: number;
+};
+type TraceFile = {
+  answers_from: string;
+  answers_created: string;
+  metrics: { questions: number; latency_ms_p50: number | null; latency_ms_p95: number | null; by_step: Record<string, StepNumbers> };
+  traces: { id: string; question: string; outcome: string | null; total_ms: number; steps: Omit<TraceStep, "words">[] }[];
+};
 
 const json = async <T>(...parts: string[]): Promise<T> =>
   JSON.parse(await readFile(path.join(EVALS, ...parts), "utf8")) as T;
@@ -83,4 +102,23 @@ export async function loadExamples(): Promise<Example[]> {
     const row = file.questions.find((q) => q.id === id);
     return row ? [{ id, created: file.created, history: row.history, run: row.run }] : [];
   });
+}
+
+export async function loadTraces() {
+  const { traces } = await json<Index>("website.json");
+  return Promise.all(
+    traces.map(async ({ label, file: name }) => {
+      const file = await json<TraceFile>("results", name);
+      const answers = await json<AnswerFile>("results", file.answers_from);
+      const steps = new Map(answers.questions.map((q) => [q.id, q.run.steps]));
+      const runs: TracedRun[] = file.traces.map((t) => ({
+        ...t,
+        steps: t.steps.map((step, i) => ({
+          ...step,
+          words: describe({ kind: "end", name: step.name as StepName, detail: steps.get(t.id)![i]!.detail }),
+        })),
+      }));
+      return { label, name, created: file.answers_created, metrics: file.metrics, runs };
+    }),
+  );
 }

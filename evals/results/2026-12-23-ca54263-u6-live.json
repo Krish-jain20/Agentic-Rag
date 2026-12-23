@@ -1,0 +1,431 @@
+{
+  "version": "u6-live",
+  "created": "2026-12-23T13:30:57+00:00",
+  "git_sha": "ca54263",
+  "kind": "answers",
+  "dataset": "v1_40",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunk_tokens": 400,
+    "chunk_overlap": 50,
+    "llm_model": "gemini/gemini-3.5-flash-lite",
+    "llm_cache": false,
+    "top_k": 5,
+    "search_again": true,
+    "search": "hybrid",
+    "rerank": true
+  },
+  "metrics": {
+    "correct_by_code": "1/1",
+    "correct_by_hand": "Not graded yet",
+    "faithful_by_hand": "Not graded yet",
+    "correct_refusals": "0/0",
+    "wrong_refusals": "0/1",
+    "routing": "0/0",
+    "errors": 0,
+    "latency_ms_p50": 13068.4,
+    "latency_ms_p95": 13068.4,
+    "llm_calls_total": 4,
+    "llm_calls_per_question": 4.0,
+    "tokens_per_question": 7399,
+    "by_type": {
+      "multi_part": "1/1"
+    }
+  },
+  "questions": [
+    {
+      "id": "multi-03",
+      "type": "multi_part",
+      "question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+      "history": [],
+      "expected_answer": "8% (11% minus 3 percentage points), which is R$ 160.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "code+retrieval",
+      "route_ok": null,
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 13068.4,
+      "llm_calls": 4,
+      "tokens": 7399,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+        "full_question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+        "route": "code+retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 10.6,
+            "duration_ms": 0.1,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "plan",
+            "started_ms": 11.7,
+            "duration_ms": 1459.1,
+            "detail": {
+              "steps": [
+                {
+                  "agent": "retrieval",
+                  "question": "Which commission rate does a premium seller pay on a sofa under the home goods addendum?"
+                },
+                {
+                  "agent": "code",
+                  "question": "How much is the commission in reais for a sofa that costs R$ 2,000 at the premium seller commission rate under the home goods addendum?"
+                }
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 1484.1,
+            "duration_ms": 977.9,
+            "detail": {
+              "query": "Which commission rate does a premium seller pay on a sofa under the home goods addendum?",
+              "passages": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nHome Goods Addendum AGR-HOM\n1. When this addendum applies\nAddendum type: AGR-HOM, valid from 1 April 2025. It adds rules for sellers of furniture, lighting and\nkitchen products. It is used together with the standard agreement AGR-STD or the premium\nagreement AGR-PRM. Where the texts differ, this addendum wins.\n2. Commission\nFor furniture above R$ 1,000 the commission is reduced by 3 percentage points. The reduction\napplies to both plans and is worked out per item, not per order. Lighting and kitchen products keep\nthe commission of the main agreement.\n3. Packaging\nGlass items must pass a drop test from 80 cm before they can be listed. The seller uploads a video of\nthe test. Lamps must be packed in double-wall boxes with the bulb in its own sleeve.",
+                  "score": 3.428438663482666
+                },
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A standard seller sells a sofa for R$ 2,400 and a side table for R$ 380 in one order. The\nreduction applies to the sofa, because its price is above the limit. The side table keeps the normal\ncommission of the main agreement.\nCase B. A seller lists a glass vase without a test video. The listing stays hidden. When the video\nshows a broken vase, the seller changes the packaging and sends a new video. There is no limit on\nthe number of attempts.\nCase C. A customer finds that two screws are missing from a shelf. The seller sends the screws by\nletter within the time for missing parts. The customer does not have to return the shelf. If the parts do\nnot arrive in time, the customer may choose a refund.\nCase D. A lamp stops working after ten months. The fault is inside the warranty for lighting. The seller\nrepairs the lamp, replaces it or pays the money back. The customer chooses when a repair would\ntake longer than 30 days.\n8. Product pages for home goods\nEvery page shows the size of the product and the size of the packed parcel. Furniture pages show\nthe weight, the largest load and the number of people needed for assembly. Lighting pages show the\ntype of bulb, the voltage and whether a bulb is included. Kitchen pages show whether a product can\nbe used in the dishwasher, in the oven and on induction.\nColours look different on screens. The seller adds one photo in daylight and one photo next to a\ncommon object. Drawings made by a computer are allowed only as an extra picture and must be\nmarked as such.\n9. Safety\nShelves and wardrobes higher than 70 cm come with a wall fixing. The instructions explain in pictures\nhow it is used. Lamps need the safety mark for electrical products. Glass doors must be made of\nsafety glass. The seller keeps the test reports for five years",
+                  "score": 1.5865448713302612
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPremium Seller Agreement AGR-PRM\n1. Parties and start\nAgreement type: AGR-PRM, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the premium plan. It starts when both sides have signed it.\n2. Commission and fees\nThe premium commission is 11% of the item price. Commission is not charged on shipping. The\npremium plan costs R$ 349 per month. Listings are free without a limit on the number of products.\n3. Payment to the seller\nPayouts are made 5 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nPremium sellers must hand parcels to the carrier within 1 working day of payment approval. The\nseller may cancel at most 1.5% of orders in a calendar month.",
+                  "score": -0.9744051694869995
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 2,300 products. There is no extra listing cost on this plan. The seller pays only\nthe monthly fee and the commission.\nCase C. A seller cancels 5 of 250 orders in a month. This is above the limit of this plan, although it\nwould be allowed on the standard plan. The account manager calls the seller in the same week and\nagrees on steps.\nCase D. A seller falls back to the standard plan. The change starts on the first day of the next month.\nThe monthly fee for the running month is not paid back, and unused advertising credit is lost.\n9. Seller duties\nThe seller checks the stock at least twice per day and connects the stock system through the\ninterface when more than 1,000 products are listed. The seller answers customer questions within\nfour working hours. Invoices are sent with every parcel. The seller tells Quintal Market about a recall\non the same day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The second warning within a year ends the premium plan.\n10. Working with the account manager\nThe account manager and the seller meet once per month. They look at sales, cancellations, reviews\nand stock. Before large campaigns the seller sends a stock plan at least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not",
+                  "score": -3.3253488540649414
+                },
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+                  "score": -3.843256950378418
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 2462.2,
+            "duration_ms": 3214.4,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 5680.6,
+            "duration_ms": 630.2,
+            "detail": {
+              "query": "How much is the commission in reais for a sofa that costs R$ 2,000 at the premium seller commission rate under the home goods addendum?",
+              "passages": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A standard seller sells a sofa for R$ 2,400 and a side table for R$ 380 in one order. The\nreduction applies to the sofa, because its price is above the limit. The side table keeps the normal\ncommission of the main agreement.\nCase B. A seller lists a glass vase without a test video. The listing stays hidden. When the video\nshows a broken vase, the seller changes the packaging and sends a new video. There is no limit on\nthe number of attempts.\nCase C. A customer finds that two screws are missing from a shelf. The seller sends the screws by\nletter within the time for missing parts. The customer does not have to return the shelf. If the parts do\nnot arrive in time, the customer may choose a refund.\nCase D. A lamp stops working after ten months. The fault is inside the warranty for lighting. The seller\nrepairs the lamp, replaces it or pays the money back. The customer chooses when a repair would\ntake longer than 30 days.\n8. Product pages for home goods\nEvery page shows the size of the product and the size of the packed parcel. Furniture pages show\nthe weight, the largest load and the number of people needed for assembly. Lighting pages show the\ntype of bulb, the voltage and whether a bulb is included. Kitchen pages show whether a product can\nbe used in the dishwasher, in the oven and on induction.\nColours look different on screens. The seller adds one photo in daylight and one photo next to a\ncommon object. Drawings made by a computer are allowed only as an extra picture and must be\nmarked as such.\n9. Safety\nShelves and wardrobes higher than 70 cm come with a wall fixing. The instructions explain in pictures\nhow it is used. Lamps need the safety mark for electrical products. Glass doors must be made of\nsafety glass. The seller keeps the test reports for five years",
+                  "score": 2.5087380409240723
+                },
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nHome Goods Addendum AGR-HOM\n1. When this addendum applies\nAddendum type: AGR-HOM, valid from 1 April 2025. It adds rules for sellers of furniture, lighting and\nkitchen products. It is used together with the standard agreement AGR-STD or the premium\nagreement AGR-PRM. Where the texts differ, this addendum wins.\n2. Commission\nFor furniture above R$ 1,000 the commission is reduced by 3 percentage points. The reduction\napplies to both plans and is worked out per item, not per order. Lighting and kitchen products keep\nthe commission of the main agreement.\n3. Packaging\nGlass items must pass a drop test from 80 cm before they can be listed. The seller uploads a video of\nthe test. Lamps must be packed in double-wall boxes with the bulb in its own sleeve.",
+                  "score": 0.5047612190246582
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPremium Seller Agreement AGR-PRM\n1. Parties and start\nAgreement type: AGR-PRM, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the premium plan. It starts when both sides have signed it.\n2. Commission and fees\nThe premium commission is 11% of the item price. Commission is not charged on shipping. The\npremium plan costs R$ 349 per month. Listings are free without a limit on the number of products.\n3. Payment to the seller\nPayouts are made 5 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nPremium sellers must hand parcels to the carrier within 1 working day of payment approval. The\nseller may cancel at most 1.5% of orders in a calendar month.",
+                  "score": -1.0298974514007568
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 2,300 products. There is no extra listing cost on this plan. The seller pays only\nthe monthly fee and the commission.\nCase C. A seller cancels 5 of 250 orders in a month. This is above the limit of this plan, although it\nwould be allowed on the standard plan. The account manager calls the seller in the same week and\nagrees on steps.\nCase D. A seller falls back to the standard plan. The change starts on the first day of the next month.\nThe monthly fee for the running month is not paid back, and unused advertising credit is lost.\n9. Seller duties\nThe seller checks the stock at least twice per day and connects the stock system through the\ninterface when more than 1,000 products are listed. The seller answers customer questions within\nfour working hours. Invoices are sent with every parcel. The seller tells Quintal Market about a recall\non the same day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The second warning within a year ends the premium plan.\n10. Working with the account manager\nThe account manager and the seller meet once per month. They look at sales, cancellations, reviews\nand stock. Before large campaigns the seller sends a stock plan at least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not",
+                  "score": -3.277675151824951
+                },
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nStandard Seller Agreement AGR-STD\n1. Parties and start\nAgreement type: AGR-STD, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the standard plan. It starts when the seller accepts it in the seller portal.\n2. Commission and fees\nThe standard commission is 14% of the item price. Commission is not charged on shipping. There is\nno monthly fee on the standard plan. A listing is free for the first 500 products; each further group of\n100 costs R$ 15 per month.\n3. Payment to the seller\nPayouts are made 14 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nThe seller follows the handling time in the shipping policy POL-SHP-007. The seller may cancel at\nmost 3% of orders in a calendar month.",
+                  "score": -4.323437213897705
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 6310.9,
+            "duration_ms": 3661.1,
+            "detail": {
+              "enough_evidence": true
+            }
+          },
+          {
+            "name": "run_code",
+            "started_ms": 9972.1,
+            "duration_ms": 40.9,
+            "detail": {
+              "attempt": 1,
+              "code": "premium_commission_percent = 11\nreduction_percentage_points = 3\nfurniture_limit = 1000\n\nsofa_price = 2000.0\nif sofa_price > furniture_limit:\n    effective_commission_percent = premium_commission_percent - reduction_percentage_points\nelse:\n    effective_commission_percent = premium_commission_percent\ncommission_amount = sofa_price * (effective_commission_percent / 100.0)\nprint(f\"effective_commission_percent = {effective_commission_percent}%\")\nprint(f\"commission_amount = R$ {commission_amount:.2f}\")\n",
+              "status": "ok",
+              "stdout": "effective_commission_percent = 8%\ncommission_amount = R$ 160.00\n",
+              "stderr": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 10013.1,
+            "duration_ms": 2816.2,
+            "detail": {
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "check_claims",
+            "started_ms": 12833.3,
+            "duration_ms": 235.1,
+            "detail": {
+              "verdicts": [
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": 0.9915
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                }
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "plan",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 538,
+            "output_tokens": 106,
+            "latency_ms": 1456.2,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2129,
+            "output_tokens": 119,
+            "latency_ms": 773.6,
+            "waited_ms": 0.0,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2036,
+            "output_tokens": 259,
+            "latency_ms": 3658.7,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2066,
+            "output_tokens": 146,
+            "latency_ms": 920.7,
+            "waited_ms": 0.0,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+            "file": "AGR-HOM_home-goods-addendum.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nHome Goods Addendum AGR-HOM\n1. When this addendum applies\nAddendum type: AGR-HOM, valid from 1 April 2025. It adds rules for sellers of furniture, lighting and\nkitchen products. It is used together with the standard agreement AGR-STD or the premium\nagreement AGR-PRM. Where the texts differ, this addendum wins.\n2. Commission\nFor furniture above R$ 1,000 the commission is reduced by 3 percentage points. The reduction\napplies to both plans and is worked out per item, not per order. Lighting and kitchen products keep\nthe commission of the main agreement.\n3. Packaging\nGlass items must pass a drop test from 80 cm before they can be listed. The seller uploads a video of\nthe test. Lamps must be packed in double-wall boxes with the bulb in its own sleeve.",
+            "score": 3.428438663482666
+          },
+          {
+            "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+            "file": "AGR-HOM_home-goods-addendum.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A standard seller sells a sofa for R$ 2,400 and a side table for R$ 380 in one order. The\nreduction applies to the sofa, because its price is above the limit. The side table keeps the normal\ncommission of the main agreement.\nCase B. A seller lists a glass vase without a test video. The listing stays hidden. When the video\nshows a broken vase, the seller changes the packaging and sends a new video. There is no limit on\nthe number of attempts.\nCase C. A customer finds that two screws are missing from a shelf. The seller sends the screws by\nletter within the time for missing parts. The customer does not have to return the shelf. If the parts do\nnot arrive in time, the customer may choose a refund.\nCase D. A lamp stops working after ten months. The fault is inside the warranty for lighting. The seller\nrepairs the lamp, replaces it or pays the money back. The customer chooses when a repair would\ntake longer than 30 days.\n8. Product pages for home goods\nEvery page shows the size of the product and the size of the packed parcel. Furniture pages show\nthe weight, the largest load and the number of people needed for assembly. Lighting pages show the\ntype of bulb, the voltage and whether a bulb is included. Kitchen pages show whether a product can\nbe used in the dishwasher, in the oven and on induction.\nColours look different on screens. The seller adds one photo in daylight and one photo next to a\ncommon object. Drawings made by a computer are allowed only as an extra picture and must be\nmarked as such.\n9. Safety\nShelves and wardrobes higher than 70 cm come with a wall fixing. The instructions explain in pictures\nhow it is used. Lamps need the safety mark for electrical products. Glass doors must be made of\nsafety glass. The seller keeps the test reports for five years",
+            "score": 1.5865448713302612
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPremium Seller Agreement AGR-PRM\n1. Parties and start\nAgreement type: AGR-PRM, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the premium plan. It starts when both sides have signed it.\n2. Commission and fees\nThe premium commission is 11% of the item price. Commission is not charged on shipping. The\npremium plan costs R$ 349 per month. Listings are free without a limit on the number of products.\n3. Payment to the seller\nPayouts are made 5 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nPremium sellers must hand parcels to the carrier within 1 working day of payment approval. The\nseller may cancel at most 1.5% of orders in a calendar month.",
+            "score": -0.9744051694869995
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 2,300 products. There is no extra listing cost on this plan. The seller pays only\nthe monthly fee and the commission.\nCase C. A seller cancels 5 of 250 orders in a month. This is above the limit of this plan, although it\nwould be allowed on the standard plan. The account manager calls the seller in the same week and\nagrees on steps.\nCase D. A seller falls back to the standard plan. The change starts on the first day of the next month.\nThe monthly fee for the running month is not paid back, and unused advertising credit is lost.\n9. Seller duties\nThe seller checks the stock at least twice per day and connects the stock system through the\ninterface when more than 1,000 products are listed. The seller answers customer questions within\nfour working hours. Invoices are sent with every parcel. The seller tells Quintal Market about a recall\non the same day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The second warning within a year ends the premium plan.\n10. Working with the account manager\nThe account manager and the seller meet once per month. They look at sales, cancellations, reviews\nand stock. Before large campaigns the seller sends a stock plan at least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not",
+            "score": -3.3253488540649414
+          },
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+            "score": -3.843256950378418
+          },
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nStandard Seller Agreement AGR-STD\n1. Parties and start\nAgreement type: AGR-STD, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the standard plan. It starts when the seller accepts it in the seller portal.\n2. Commission and fees\nThe standard commission is 14% of the item price. Commission is not charged on shipping. There is\nno monthly fee on the standard plan. A listing is free for the first 500 products; each further group of\n100 costs R$ 15 per month.\n3. Payment to the seller\nPayouts are made 14 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nThe seller follows the handling time in the shipping policy POL-SHP-007. The seller may cancel at\nmost 3% of orders in a calendar month.",
+            "score": -4.323437213897705
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The premium commission is 11% of the item price.",
+              "citations": [
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "For furniture above R$ 1,000 the commission is reduced by 3 percentage points, and the reduction applies to both plans.",
+              "citations": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The effective commission rate for a sofa costing R$ 2,000 on the premium plan under the home goods addendum is 8%.",
+              "citations": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "The commission amount for a sofa that costs R$ 2,000 at this rate is R$ 160.00.",
+              "citations": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            }
+          ],
+          "reason": "",
+          "calculation": {
+            "code": "premium_commission_percent = 11\nreduction_percentage_points = 3\nfurniture_limit = 1000\n\nsofa_price = 2000.0\nif sofa_price > furniture_limit:\n    effective_commission_percent = premium_commission_percent - reduction_percentage_points\nelse:\n    effective_commission_percent = premium_commission_percent\ncommission_amount = sofa_price * (effective_commission_percent / 100.0)\nprint(f\"effective_commission_percent = {effective_commission_percent}%\")\nprint(f\"commission_amount = R$ {commission_amount:.2f}\")\n",
+            "output": "effective_commission_percent = 8%\ncommission_amount = R$ 160.00",
+            "attempts": 1,
+            "inputs": [
+              {
+                "name": "premium_commission_percent",
+                "value": 11.0,
+                "file": "AGR-PRM_premium-seller-agreement.pdf",
+                "page": 1
+              },
+              {
+                "name": "reduction_percentage_points",
+                "value": 3.0,
+                "file": "AGR-HOM_home-goods-addendum.pdf",
+                "page": 1
+              },
+              {
+                "name": "furniture_limit",
+                "value": 1000.0,
+                "file": "AGR-HOM_home-goods-addendum.pdf",
+                "page": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

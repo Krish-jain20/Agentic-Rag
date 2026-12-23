@@ -71,3 +71,8 @@ A small local model reads each claim next to its cited page and says if the page
 The router could pick only one agent, so a question that needs reading and calculating failed. Now the model writes a short plan of at most 5 steps, and each step searches on its own and may use the passages that earlier steps cited. On the 3 multi-part questions this gives 2 right answers instead of 0, and a simple question costs no extra call.
 
 **Interview question:** Why does a later step get the cited passages of an earlier step, and not its answer?
+
+## U6: Tracing
+Every step of a run saves its start, its length, its model calls and its tokens, and a small report checks that these parts add up to the whole. For 34 questions the model took 75% of the time, failed calls and pauses 22%, and our own code only 3%. So the next useful step is not a faster search but a better reaction when the provider is slow or fails.
+
+**Interview question:** Your p95 is more than four times your p50. How do you find out why?
