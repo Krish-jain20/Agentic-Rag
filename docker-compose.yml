@@ -1,0 +1,143 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Runs code written by the model. No network, no secrets, read-only, hard limits
+  sandbox:
+    build: ./sandbox
+    init: true
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    memswap_limit: 384m
+    cpus: 1
+    pids_limit: 64
+    ipc: none  # no /dev/shm, where a program could leave data for the next one
+    tmpfs:
+      - /tmp:size=32m,mode=0755  # only the server may create folders here
+      - /dev/mqueue:size=4k,mode=0755  # writable for everyone by default
+    volumes: ["sandbox_socket:/run/sandbox"]
+    healthcheck:
+      test: ["CMD", "test", "-S", "/run/sandbox/sandbox.sock"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  # Real anonymised orders for the SQL agent. Empty until `make orders`. No port to the outside
+  orders:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_PASSWORD: ${ORDERS_ADMIN_PASSWORD:-local}
+    volumes: ["orders_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "orders", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    user: ${HOST_USER:-1000:1000}
+    group_add: ["1000"]  # this group may use the sandbox socket
+    ports: ["127.0.0.1:8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      SANDBOX_SOCKET: /run/sandbox/sandbox.sock
+      SITE_TOKEN: ${SITE_TOKEN:-local}  # the API port is open to this computer only
+      ORDERS_URL: postgresql://reader:${ORDERS_READER_PASSWORD:-local}@orders:5432/orders
+    volumes:
+      - sandbox_socket:/run/sandbox
+      - ./data/documents:/srv/data/documents:ro
+      - cache:/srv/.cache
+    depends_on:
+      orders:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      sandbox:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      BACKEND_URL: http://backend:8000
+      SITE_TOKEN: ${SITE_TOKEN:-local}
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/ask').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  # `make ingest` and the evaluations run in here, on the files of this folder
+  tools:
+    build: { context: ./backend, target: dev }
+    profiles: [tools]
+    user: ${HOST_USER:-1000:1000}
+    group_add: ["1000"]  # this group may use the sandbox socket
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      SANDBOX_SOCKET: /run/sandbox/sandbox.sock
+      PYTHONPATH: /srv/backend:/srv
+      ORDERS_URL: postgresql://reader:${ORDERS_READER_PASSWORD:-local}@orders:5432/orders
+      ORDERS_ADMIN_URL: postgresql://postgres:${ORDERS_ADMIN_PASSWORD:-local}@orders:5432/orders
+      GIT_SHA: ${GIT_SHA:-}
+    volumes:
+      - sandbox_socket:/run/sandbox
+      - ./data:/srv/data
+      - ./evals:/srv/evals
+      - cache:/srv/.cache
+    depends_on:
+      orders:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      sandbox:
+        condition: service_healthy
+
+  # Only for `make test-attacks`
+  tests:
+    build: { context: ./backend, target: dev }
+    profiles: [test]
+    environment:
+      SANDBOX_SOCKET: /run/sandbox/sandbox.sock
+      ORDERS_URL: postgresql://reader:${ORDERS_READER_PASSWORD:-local}@orders:5432/orders
+      ORDERS_ADMIN_URL: postgresql://postgres:${ORDERS_ADMIN_PASSWORD:-local}@orders:5432/orders
+    volumes: ["sandbox_socket:/run/sandbox"]
+    depends_on:
+      orders:
+        condition: service_healthy
+      sandbox:
+        condition: service_healthy
+    command: ["pytest", "-q", "-m", "sandbox or database", "tests/test_sandbox_escape.py", "tests/test_orders_attacks.py"]
+
+volumes:
+  orders_data:
+  qdrant_data:
+  sandbox_socket:
+  cache:

@@ -1,0 +1,539 @@
+{
+  "version": "u5-before",
+  "created": "2026-12-23T13:02:36+00:00",
+  "git_sha": "9e7b2f5",
+  "kind": "answers",
+  "dataset": "v1_40",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunk_tokens": 400,
+    "chunk_overlap": 50,
+    "llm_model": "gemini/gemini-3.5-flash-lite",
+    "llm_cache": true,
+    "top_k": 5,
+    "search": "hybrid",
+    "rerank": true
+  },
+  "metrics": {
+    "correct_by_code": "0/3",
+    "correct_by_hand": "Not graded yet",
+    "faithful_by_hand": "Not graded yet",
+    "correct_refusals": "0/0",
+    "wrong_refusals": "3/3",
+    "routing": "0/0",
+    "errors": 0,
+    "latency_ms_p50": null,
+    "latency_ms_p95": null,
+    "llm_calls_total": 6,
+    "llm_calls_per_question": 2.0,
+    "tokens_per_question": 2111,
+    "by_type": {
+      "multi_part": "0/3"
+    }
+  },
+  "questions": [
+    {
+      "id": "multi-01",
+      "type": "multi_part",
+      "question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+      "history": [],
+      "expected_answer": "The target is 2 minutes (120 seconds). April 2025 averaged 129 seconds, so it missed the target by 9 seconds.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [],
+      "route": "code",
+      "route_ok": null,
+      "error": null,
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 1.0,
+      "latency_ms": -3863.5,
+      "llm_calls": 2,
+      "tokens": 1702,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+        "full_question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+        "route": "code",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 6.5,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 7.3,
+            "duration_ms": 1.3,
+            "detail": {
+              "route": "code"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 9.9,
+            "duration_ms": 681.1,
+            "detail": {
+              "query": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,829\nEmail 4,435\nPhone 3,724\nThe average first response time in chat was 129 seconds in April 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 476,000\nCarriers R$ 759,000\nPackaging R$ 239,000\nWarehouse rent and energy R$ 151,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 4.589491367340088
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,308\nEmail 3,687\nPhone 2,658\nThe average first response time in chat was 109 seconds in March 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 473,000\nCarriers R$ 650,000\nPackaging R$ 193,000\nWarehouse rent and energy R$ 96,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.670215129852295
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.5224123001098633
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 11,322\nEmail 5,030\nPhone 3,508\nThe average first response time in chat was 181 seconds in January 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 505,000\nCarriers R$ 678,000\nPackaging R$ 162,000\nWarehouse rent and energy R$ 154,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.3404290676116943
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 10,019\nEmail 3,202\nPhone 2,104\nThe average first response time in chat was 85 seconds in February 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 517,000\nCarriers R$ 714,000\nPackaging R$ 222,000\nWarehouse rent and energy R$ 113,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.2302439212799072
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 691.1,
+            "duration_ms": 1.6,
+            "detail": {
+              "enough_evidence": false
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 199,
+            "output_tokens": 11,
+            "latency_ms": 665.7,
+            "waited_ms": 623.9,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1448,
+            "output_tokens": 44,
+            "latency_ms": 4054.2,
+            "waited_ms": 3932.3,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,829\nEmail 4,435\nPhone 3,724\nThe average first response time in chat was 129 seconds in April 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 476,000\nCarriers R$ 759,000\nPackaging R$ 239,000\nWarehouse rent and energy R$ 151,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 4.589491367340088
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,308\nEmail 3,687\nPhone 2,658\nThe average first response time in chat was 109 seconds in March 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 473,000\nCarriers R$ 650,000\nPackaging R$ 193,000\nWarehouse rent and energy R$ 96,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 2.670215129852295
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 2.5224123001098633
+          },
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 11,322\nEmail 5,030\nPhone 3,508\nThe average first response time in chat was 181 seconds in January 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 505,000\nCarriers R$ 678,000\nPackaging R$ 162,000\nWarehouse rent and energy R$ 154,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 2.3404290676116943
+          },
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 10,019\nEmail 3,202\nPhone 2,104\nThe average first response time in chat was 85 seconds in February 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 517,000\nCarriers R$ 714,000\nPackaging R$ 222,000\nWarehouse rent and energy R$ 113,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 2.2302439212799072
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The passages do not contain the target for the first answer in chat.",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "multi-02",
+      "type": "multi_part",
+      "question": "How does our glossary define average order value, and what was it for furniture in May 2025?",
+      "history": [],
+      "expected_answer": "GMV divided by the number of orders. For furniture in May 2025 it was R$ 617.29 (R$ 2,130,875 / 3,452).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [],
+      "route": "retrieval",
+      "route_ok": null,
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 19098.9,
+      "llm_calls": 2,
+      "tokens": 2218,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How does our glossary define average order value, and what was it for furniture in May 2025?",
+        "full_question": "How does our glossary define average order value, and what was it for furniture in May 2025?",
+        "route": "retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 1.1,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 1.5,
+            "duration_ms": 3625.0,
+            "detail": {
+              "route": "retrieval"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 3637.6,
+            "duration_ms": 369.6,
+            "detail": {
+              "query": "How does our glossary define average order value, and what was it for furniture in May 2025?",
+              "passages": [
+                {
+                  "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+                  "file": "GLO-001_company-glossary.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCompany Glossary GLO-001\nHow to use this glossary\nDocument ID: GLO-001. Last review: May 2025. Owner: Data Team. Use these meanings in reports,\ndashboards and messages. If a team needs another meaning, it must give the measure another\nname.\nMoney terms\n GMV: the total value of items ordered, before discounts, refunds and cancellations. Shipping is not\nincluded.\n Net revenue: commission plus seller fees plus sales of our own items, after refunds.\n AOV: average order value, which is GMV divided by the number of orders.\n Refund rate: refunded value divided by GMV of the same month.\n Take rate: net revenue divided by GMV.\nCustomer terms\n Active customer: a customer with at least one order in the last 12 months.\n Repeat customer: a customer with two or more delivered orders in the last 180 days.\n NPS: share of promoters minus share of detractors, from the survey sent 10 days after delivery.",
+                  "score": 2.6506242752075195
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 2.6204943656921387
+                },
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.1316893994808197
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.04175636172294617
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -0.023553960025310516
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 4007.2,
+            "duration_ms": 15091.7,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 194,
+            "output_tokens": 13,
+            "latency_ms": 3623.6,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1968,
+            "output_tokens": 43,
+            "latency_ms": 5150.9,
+            "waited_ms": 0.0,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+            "file": "GLO-001_company-glossary.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCompany Glossary GLO-001\nHow to use this glossary\nDocument ID: GLO-001. Last review: May 2025. Owner: Data Team. Use these meanings in reports,\ndashboards and messages. If a team needs another meaning, it must give the measure another\nname.\nMoney terms\n GMV: the total value of items ordered, before discounts, refunds and cancellations. Shipping is not\nincluded.\n Net revenue: commission plus seller fees plus sales of our own items, after refunds.\n AOV: average order value, which is GMV divided by the number of orders.\n Refund rate: refunded value divided by GMV of the same month.\n Take rate: net revenue divided by GMV.\nCustomer terms\n Active customer: a customer with at least one order in the last 12 months.\n Repeat customer: a customer with two or more delivered orders in the last 180 days.\n NPS: share of promoters minus share of detractors, from the survey sent 10 days after delivery.",
+            "score": 2.6506242752075195
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 2.6204943656921387
+          },
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.1316893994808197
+          },
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.04175636172294617
+          },
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": -0.023553960025310516
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The passages do not state the average order value for furniture in May 2025.",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "multi-03",
+      "type": "multi_part",
+      "question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+      "history": [],
+      "expected_answer": "8% (11% minus 3 percentage points), which is R$ 160.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [],
+      "route": "retrieval",
+      "route_ok": null,
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 929.5,
+      "llm_calls": 2,
+      "tokens": 2412,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+        "full_question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+        "route": "retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 0.9,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 1.4,
+            "duration_ms": 0.7,
+            "detail": {
+              "route": "retrieval"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 3.1,
+            "duration_ms": 925.0,
+            "detail": {
+              "query": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+              "passages": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A standard seller sells a sofa for R$ 2,400 and a side table for R$ 380 in one order. The\nreduction applies to the sofa, because its price is above the limit. The side table keeps the normal\ncommission of the main agreement.\nCase B. A seller lists a glass vase without a test video. The listing stays hidden. When the video\nshows a broken vase, the seller changes the packaging and sends a new video. There is no limit on\nthe number of attempts.\nCase C. A customer finds that two screws are missing from a shelf. The seller sends the screws by\nletter within the time for missing parts. The customer does not have to return the shelf. If the parts do\nnot arrive in time, the customer may choose a refund.\nCase D. A lamp stops working after ten months. The fault is inside the warranty for lighting. The seller\nrepairs the lamp, replaces it or pays the money back. The customer chooses when a repair would\ntake longer than 30 days.\n8. Product pages for home goods\nEvery page shows the size of the product and the size of the packed parcel. Furniture pages show\nthe weight, the largest load and the number of people needed for assembly. Lighting pages show the\ntype of bulb, the voltage and whether a bulb is included. Kitchen pages show whether a product can\nbe used in the dishwasher, in the oven and on induction.\nColours look different on screens. The seller adds one photo in daylight and one photo next to a\ncommon object. Drawings made by a computer are allowed only as an extra picture and must be\nmarked as such.\n9. Safety\nShelves and wardrobes higher than 70 cm come with a wall fixing. The instructions explain in pictures\nhow it is used. Lamps need the safety mark for electrical products. Glass doors must be made of\nsafety glass. The seller keeps the test reports for five years",
+                  "score": 2.6119823455810547
+                },
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nHome Goods Addendum AGR-HOM\n1. When this addendum applies\nAddendum type: AGR-HOM, valid from 1 April 2025. It adds rules for sellers of furniture, lighting and\nkitchen products. It is used together with the standard agreement AGR-STD or the premium\nagreement AGR-PRM. Where the texts differ, this addendum wins.\n2. Commission\nFor furniture above R$ 1,000 the commission is reduced by 3 percentage points. The reduction\napplies to both plans and is worked out per item, not per order. Lighting and kitchen products keep\nthe commission of the main agreement.\n3. Packaging\nGlass items must pass a drop test from 80 cm before they can be listed. The seller uploads a video of\nthe test. Lamps must be packed in double-wall boxes with the bulb in its own sleeve.",
+                  "score": 2.1035499572753906
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPremium Seller Agreement AGR-PRM\n1. Parties and start\nAgreement type: AGR-PRM, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the premium plan. It starts when both sides have signed it.\n2. Commission and fees\nThe premium commission is 11% of the item price. Commission is not charged on shipping. The\npremium plan costs R$ 349 per month. Listings are free without a limit on the number of products.\n3. Payment to the seller\nPayouts are made 5 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nPremium sellers must hand parcels to the carrier within 1 working day of payment approval. The\nseller may cancel at most 1.5% of orders in a calendar month.",
+                  "score": -0.5448092818260193
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 2,300 products. There is no extra listing cost on this plan. The seller pays only\nthe monthly fee and the commission.\nCase C. A seller cancels 5 of 250 orders in a month. This is above the limit of this plan, although it\nwould be allowed on the standard plan. The account manager calls the seller in the same week and\nagrees on steps.\nCase D. A seller falls back to the standard plan. The change starts on the first day of the next month.\nThe monthly fee for the running month is not paid back, and unused advertising credit is lost.\n9. Seller duties\nThe seller checks the stock at least twice per day and connects the stock system through the\ninterface when more than 1,000 products are listed. The seller answers customer questions within\nfour working hours. Invoices are sent with every parcel. The seller tells Quintal Market about a recall\non the same day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The second warning within a year ends the premium plan.\n10. Working with the account manager\nThe account manager and the seller meet once per month. They look at sales, cancellations, reviews\nand stock. Before large campaigns the seller sends a stock plan at least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not",
+                  "score": -1.5699269771575928
+                },
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+                  "score": -1.9868489503860474
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 928.2,
+            "duration_ms": 1.3,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 207,
+            "output_tokens": 13,
+            "latency_ms": 3169.5,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2147,
+            "output_tokens": 45,
+            "latency_ms": 794.2,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+            "file": "AGR-HOM_home-goods-addendum.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A standard seller sells a sofa for R$ 2,400 and a side table for R$ 380 in one order. The\nreduction applies to the sofa, because its price is above the limit. The side table keeps the normal\ncommission of the main agreement.\nCase B. A seller lists a glass vase without a test video. The listing stays hidden. When the video\nshows a broken vase, the seller changes the packaging and sends a new video. There is no limit on\nthe number of attempts.\nCase C. A customer finds that two screws are missing from a shelf. The seller sends the screws by\nletter within the time for missing parts. The customer does not have to return the shelf. If the parts do\nnot arrive in time, the customer may choose a refund.\nCase D. A lamp stops working after ten months. The fault is inside the warranty for lighting. The seller\nrepairs the lamp, replaces it or pays the money back. The customer chooses when a repair would\ntake longer than 30 days.\n8. Product pages for home goods\nEvery page shows the size of the product and the size of the packed parcel. Furniture pages show\nthe weight, the largest load and the number of people needed for assembly. Lighting pages show the\ntype of bulb, the voltage and whether a bulb is included. Kitchen pages show whether a product can\nbe used in the dishwasher, in the oven and on induction.\nColours look different on screens. The seller adds one photo in daylight and one photo next to a\ncommon object. Drawings made by a computer are allowed only as an extra picture and must be\nmarked as such.\n9. Safety\nShelves and wardrobes higher than 70 cm come with a wall fixing. The instructions explain in pictures\nhow it is used. Lamps need the safety mark for electrical products. Glass doors must be made of\nsafety glass. The seller keeps the test reports for five years",
+            "score": 2.6119823455810547
+          },
+          {
+            "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+            "file": "AGR-HOM_home-goods-addendum.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nHome Goods Addendum AGR-HOM\n1. When this addendum applies\nAddendum type: AGR-HOM, valid from 1 April 2025. It adds rules for sellers of furniture, lighting and\nkitchen products. It is used together with the standard agreement AGR-STD or the premium\nagreement AGR-PRM. Where the texts differ, this addendum wins.\n2. Commission\nFor furniture above R$ 1,000 the commission is reduced by 3 percentage points. The reduction\napplies to both plans and is worked out per item, not per order. Lighting and kitchen products keep\nthe commission of the main agreement.\n3. Packaging\nGlass items must pass a drop test from 80 cm before they can be listed. The seller uploads a video of\nthe test. Lamps must be packed in double-wall boxes with the bulb in its own sleeve.",
+            "score": 2.1035499572753906
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPremium Seller Agreement AGR-PRM\n1. Parties and start\nAgreement type: AGR-PRM, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the premium plan. It starts when both sides have signed it.\n2. Commission and fees\nThe premium commission is 11% of the item price. Commission is not charged on shipping. The\npremium plan costs R$ 349 per month. Listings are free without a limit on the number of products.\n3. Payment to the seller\nPayouts are made 5 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nPremium sellers must hand parcels to the carrier within 1 working day of payment approval. The\nseller may cancel at most 1.5% of orders in a calendar month.",
+            "score": -0.5448092818260193
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 2,300 products. There is no extra listing cost on this plan. The seller pays only\nthe monthly fee and the commission.\nCase C. A seller cancels 5 of 250 orders in a month. This is above the limit of this plan, although it\nwould be allowed on the standard plan. The account manager calls the seller in the same week and\nagrees on steps.\nCase D. A seller falls back to the standard plan. The change starts on the first day of the next month.\nThe monthly fee for the running month is not paid back, and unused advertising credit is lost.\n9. Seller duties\nThe seller checks the stock at least twice per day and connects the stock system through the\ninterface when more than 1,000 products are listed. The seller answers customer questions within\nfour working hours. Invoices are sent with every parcel. The seller tells Quintal Market about a recall\non the same day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The second warning within a year ends the premium plan.\n10. Working with the account manager\nThe account manager and the seller meet once per month. They look at sales, cancellations, reviews\nand stock. Before large campaigns the seller sends a stock plan at least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not",
+            "score": -1.5699269771575928
+          },
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+            "score": -1.9868489503860474
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The passages do not state the exact percentage of the premium commission rate or the reduced commission rate for furniture.",
+          "calculation": null
+        }
+      }
+    }
+  ]
+}

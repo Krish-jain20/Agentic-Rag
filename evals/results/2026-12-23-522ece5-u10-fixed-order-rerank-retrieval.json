@@ -1,0 +1,2252 @@
+{
+  "version": "u10-fixed-order-rerank-retrieval",
+  "created": "2026-12-23T14:09:30+00:00",
+  "git_sha": "522ece5",
+  "kind": "retrieval",
+  "dataset": "v1_40",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunk_tokens": 400,
+    "chunk_overlap": 50,
+    "search": "hybrid",
+    "search_depth": 20,
+    "rrf_k": 60,
+    "rerank": true,
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "rerank_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "rerank_depth": 10
+  },
+  "metrics": {
+    "questions": 28,
+    "recall_at_5": 0.9464,
+    "all_pages_found": 26,
+    "mrr": 0.869,
+    "precision_at_5": 0.2357,
+    "latency_ms_p50": 492.0,
+    "latency_ms_p95": 644.4,
+    "by_type": {
+      "single_fact": {
+        "questions": 8,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "calculation": {
+        "questions": 6,
+        "recall_at_5": 1.0,
+        "mrr": 0.9167
+      },
+      "follow_up": {
+        "questions": 4,
+        "recall_at_5": 0.75,
+        "mrr": 0.4583
+      },
+      "exact_code": {
+        "questions": 3,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "similar_documents": {
+        "questions": 2,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "multi_part": {
+        "questions": 3,
+        "recall_at_5": 0.8333,
+        "mrr": 0.8333
+      },
+      "old_vs_new": {
+        "questions": 2,
+        "recall_at_5": 1.0,
+        "mrr": 0.75
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "fact-01",
+      "type": "single_fact",
+      "question": "How many days after a trip ends can I still send my expense claim?",
+      "expected": [
+        {
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 2,
+          "score": 7.006442546844482
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 3,
+          "score": -5.05147123336792
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1,
+          "score": -5.799294471740723
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#1",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 3,
+          "score": -6.161959648132324
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#1",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 3,
+          "score": -6.953115940093994
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 3,
+          "score": -7.156576156616211
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p3#1",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 3,
+          "score": -7.340219497680664
+        },
+        {
+          "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#1",
+          "file": "AGR-STD_standard-seller-agreement.pdf",
+          "page": 3,
+          "score": -7.58070182800293
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#1",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 3,
+          "score": -8.54644775390625
+        },
+        {
+          "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p3#1",
+          "file": "CAT-LUM_lighting-product-codes.pdf",
+          "page": 3,
+          "score": -10.821682929992676
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 492.0
+    },
+    {
+      "id": "fact-02",
+      "type": "single_fact",
+      "question": "What bonus does a customer get when they take store credit instead of money, and when does the credit expire?",
+      "expected": [
+        {
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p2#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 2,
+          "score": 3.826955556869507
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p3#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 3,
+          "score": -4.649596691131592
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p2#0",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 2,
+          "score": -5.860611915588379
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -6.130908012390137
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#0",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 3,
+          "score": -6.474020481109619
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p1#0",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 1,
+          "score": -7.0987958908081055
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p2#0",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 2,
+          "score": -8.72749137878418
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p2#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 2,
+          "score": -9.51935863494873
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p3#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 3,
+          "score": -9.732948303222656
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 1,
+          "score": -10.171456336975098
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 502.3
+    },
+    {
+      "id": "fact-03",
+      "type": "single_fact",
+      "question": "How long is a boleto valid after it is issued?",
+      "expected": [
+        {
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p1#0",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 1,
+          "score": 2.775418758392334
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p1#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 1,
+          "score": 2.2929739952087402
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#0",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 3,
+          "score": 2.0327610969543457
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 1,
+          "score": -0.9377350807189941
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p3#1",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 3,
+          "score": -7.017870903015137
+        },
+        {
+          "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p2#0",
+          "file": "AGR-STD_standard-seller-agreement.pdf",
+          "page": 2,
+          "score": -8.053169250488281
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#1",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 3,
+          "score": -8.12925910949707
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p2#0",
+          "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+          "page": 2,
+          "score": -8.990219116210938
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p2#0",
+          "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+          "page": 2,
+          "score": -9.143632888793945
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#1",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -9.325263977050781
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 427.5
+    },
+    {
+      "id": "fact-04",
+      "type": "single_fact",
+      "question": "For how long do we keep support chat transcripts?",
+      "expected": [
+        {
+          "file": "POL-PRV-003_customer-data-privacy.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+          "file": "POL-PRV-003_customer-data-privacy.pdf",
+          "page": 1,
+          "score": 4.6933979988098145
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -1.7054102420806885
+        },
+        {
+          "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 3,
+          "score": -4.206113338470459
+        },
+        {
+          "chunk_id": "HBK-SUP_support-handbook.pdf#p4#1",
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 4,
+          "score": -6.404109954833984
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 2,
+          "score": -6.955722808837891
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p2#0",
+          "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+          "page": 2,
+          "score": -7.032644748687744
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p2#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 2,
+          "score": -7.127257823944092
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p2#0",
+          "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+          "page": 2,
+          "score": -7.145401954650879
+        },
+        {
+          "chunk_id": "POL-WRK-002_remote-work.pdf#p3#1",
+          "file": "POL-WRK-002_remote-work.pdf",
+          "page": 3,
+          "score": -8.190893173217773
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p3#1",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 3,
+          "score": -9.524092674255371
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 395.8
+    },
+    {
+      "id": "fact-05",
+      "type": "single_fact",
+      "question": "Who has to approve a refund of R$ 2,000?",
+      "expected": [
+        {
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p2#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 2,
+          "score": 5.6232428550720215
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p2#0",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 2,
+          "score": -0.12838901579380035
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p3#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 3,
+          "score": -0.14034117758274078
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p2#0",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 2,
+          "score": -1.2569217681884766
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p2#0",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 2,
+          "score": -1.4143309593200684
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": -5.713356971740723
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": -5.828779697418213
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": -6.156868934631348
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": -6.230900764465332
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1,
+          "score": -7.4436492919921875
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 610.6
+    },
+    {
+      "id": "fact-06",
+      "type": "single_fact",
+      "question": "What was the root cause of the card payment outage in March 2025?",
+      "expected": [
+        {
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 1,
+          "score": 6.720181941986084
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": 2.017381191253662
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p2#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 2,
+          "score": 0.16644978523254395
+        },
+        {
+          "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p1#0",
+          "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+          "page": 1,
+          "score": -4.000704765319824
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p1#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 1,
+          "score": -6.918736934661865
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1,
+          "score": -7.021456718444824
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#1",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 3,
+          "score": -8.634636878967285
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p1#0",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 1,
+          "score": -8.821595191955566
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -10.077375411987305
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#0",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 3,
+          "score": -10.430109024047852
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 458.0
+    },
+    {
+      "id": "fact-07",
+      "type": "single_fact",
+      "question": "At which site are returned parcels inspected?",
+      "expected": [
+        {
+          "file": "OPS-WHS_warehouse-directory.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+          "file": "OPS-WHS_warehouse-directory.pdf",
+          "page": 1,
+          "score": 4.213379383087158
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p1#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 1,
+          "score": -1.8718150854110718
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p3#0",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 3,
+          "score": -3.539153575897217
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#0",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 3,
+          "score": -3.7791495323181152
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 1,
+          "score": -5.150991439819336
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#1",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 3,
+          "score": -5.234775543212891
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#1",
+          "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+          "page": 3,
+          "score": -6.009920120239258
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#1",
+          "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+          "page": 3,
+          "score": -6.232626438140869
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p1#0",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 1,
+          "score": -6.502155303955078
+        },
+        {
+          "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p1#0",
+          "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+          "page": 1,
+          "score": -6.66657829284668
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 539.1
+    },
+    {
+      "id": "fact-08",
+      "type": "single_fact",
+      "question": "How many days per year may I work from another country?",
+      "expected": [
+        {
+          "file": "POL-WRK-002_remote-work.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-WRK-002_remote-work.pdf#p2#0",
+          "file": "POL-WRK-002_remote-work.pdf",
+          "page": 2,
+          "score": 7.216250419616699
+        },
+        {
+          "chunk_id": "POL-WRK-002_remote-work.pdf#p3#0",
+          "file": "POL-WRK-002_remote-work.pdf",
+          "page": 3,
+          "score": -4.988033771514893
+        },
+        {
+          "chunk_id": "POL-WRK-002_remote-work.pdf#p1#0",
+          "file": "POL-WRK-002_remote-work.pdf",
+          "page": 1,
+          "score": -5.93471622467041
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 3,
+          "score": -8.727319717407227
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 2,
+          "score": -9.327468872070312
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#1",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 3,
+          "score": -9.37965202331543
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1,
+          "score": -10.762040138244629
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -10.776494026184082
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#1",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -11.161714553833008
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1,
+          "score": -11.229421615600586
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 423.9
+    },
+    {
+      "id": "calc-01",
+      "type": "calculation",
+      "question": "What was the average order value for kitchen products in March 2025?",
+      "expected": [
+        {
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": 3.8645315170288086
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": 1.8799769878387451
+        },
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p1#0",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 1,
+          "score": 1.4438581466674805
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1,
+          "score": 0.5725354552268982
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": 0.4431363344192505
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": -0.2130308896303177
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 1,
+          "score": -0.5427102446556091
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 1,
+          "score": -1.1482993364334106
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 2,
+          "score": -2.2020139694213867
+        },
+        {
+          "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+          "file": "CAT-KIT_kitchen-product-codes.pdf",
+          "page": 1,
+          "score": -4.398856163024902
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 273.6
+    },
+    {
+      "id": "calc-02",
+      "type": "calculation",
+      "question": "What percentage of lighting GMV was refunded in June 2025?",
+      "expected": [
+        {
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 1,
+          "score": 5.63086462020874
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": 2.322206497192383
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": 2.2117862701416016
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": 2.0695624351501465
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1,
+          "score": 1.8659892082214355
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": 1.7076218128204346
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 1,
+          "score": -2.2221741676330566
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 1,
+          "score": -4.671504497528076
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p3#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 3,
+          "score": -6.822689533233643
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p1#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 1,
+          "score": -7.447131156921387
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 388.0
+    },
+    {
+      "id": "calc-03",
+      "type": "calculation",
+      "question": "What was the total fulfilment cost in April 2025?",
+      "expected": [
+        {
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 2,
+          "score": 6.143364906311035
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 2,
+          "score": 4.4642181396484375
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 2,
+          "score": 3.6179704666137695
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p2#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 2,
+          "score": 3.4429819583892822
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 2,
+          "score": 3.2430830001831055
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 2,
+          "score": 3.021665096282959
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": -0.5655869841575623
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": -4.721860885620117
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1,
+          "score": -5.319023132324219
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": -7.2237629890441895
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 300.7
+    },
+    {
+      "id": "calc-04",
+      "type": "calculation",
+      "question": "By what percentage did total GMV change from January 2025 to June 2025?",
+      "expected": [
+        {
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1
+        },
+        {
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 1,
+          "score": 0.7389934659004211
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": -0.03344034031033516
+        },
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p2#0",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 2,
+          "score": -2.1686806678771973
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": -3.163264274597168
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": -3.324859142303467
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 1,
+          "score": -3.378652572631836
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": -3.4810240268707275
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1,
+          "score": -3.689150333404541
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1,
+          "score": -7.632800102233887
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p3#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 3,
+          "score": -8.088872909545898
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 446.9
+    },
+    {
+      "id": "calc-05",
+      "type": "calculation",
+      "question": "How many kitchen orders were placed in the first three months of 2025 in total?",
+      "expected": [
+        {
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1
+        },
+        {
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1
+        },
+        {
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p1#0",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 1,
+          "score": -1.0481290817260742
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": -2.7283592224121094
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1,
+          "score": -3.5280799865722656
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": -4.057199478149414
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": -4.4521026611328125
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 1,
+          "score": -4.898958683013916
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": -5.2641425132751465
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 1,
+          "score": -6.966992378234863
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#0",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 3,
+          "score": -8.539785385131836
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p3#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 3,
+          "score": -10.725934982299805
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.6,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 532.3
+    },
+    {
+      "id": "calc-06",
+      "type": "calculation",
+      "question": "What share of all support contacts in May 2025 came through chat?",
+      "expected": [
+        {
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 2,
+          "score": 3.120856761932373
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p2#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 2,
+          "score": 1.1653783321380615
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 2,
+          "score": 0.7046288251876831
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 2,
+          "score": 0.5403472185134888
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 2,
+          "score": 0.5259009599685669
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 2,
+          "score": -0.15287619829177856
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -5.597979545593262
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 1,
+          "score": -9.240778923034668
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p2#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 2,
+          "score": -9.748632431030273
+        },
+        {
+          "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 3,
+          "score": -10.159172058105469
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 610.2
+    },
+    {
+      "id": "follow-01",
+      "type": "follow_up",
+      "question": "And if they have already opened it?",
+      "expected": [
+        {
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p3#0",
+          "file": "POL-DMG-009_damaged-goods-policy.pdf",
+          "page": 3,
+          "score": -6.012457847595215
+        },
+        {
+          "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#1",
+          "file": "POL-PAY-018_payment-methods.pdf",
+          "page": 3,
+          "score": -7.693759441375732
+        },
+        {
+          "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p3#1",
+          "file": "POL-DMG-009_damaged-goods-policy.pdf",
+          "page": 3,
+          "score": -8.240133285522461
+        },
+        {
+          "chunk_id": "HBK-SUP_support-handbook.pdf#p4#0",
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 4,
+          "score": -8.317733764648438
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p3#1",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 3,
+          "score": -8.610719680786133
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p3#1",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 3,
+          "score": -8.610719680786133
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p3#1",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 3,
+          "score": -8.736902236938477
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p3#1",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 3,
+          "score": -8.821798324584961
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p3#1",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 3,
+          "score": -8.821798324584961
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p3#1",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 3,
+          "score": -8.956280708312988
+        }
+      ],
+      "recall_at_5": 0.0,
+      "precision_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 479.6
+    },
+    {
+      "id": "follow-02",
+      "type": "follow_up",
+      "question": "What about meals there?",
+      "expected": [
+        {
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 3,
+          "score": -7.491229057312012
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 1,
+          "score": -10.339668273925781
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 2,
+          "score": -10.579336166381836
+        },
+        {
+          "chunk_id": "OPS-WHS_warehouse-directory.pdf#p3#1",
+          "file": "OPS-WHS_warehouse-directory.pdf",
+          "page": 3,
+          "score": -11.272809982299805
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p3#1",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 3,
+          "score": -11.387813568115234
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p3#1",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 3,
+          "score": -11.387813568115234
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p3#1",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 3,
+          "score": -11.388047218322754
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p3#1",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 3,
+          "score": -11.392887115478516
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p3#1",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 3,
+          "score": -11.401366233825684
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p3#1",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 3,
+          "score": -11.401366233825684
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 373.5
+    },
+    {
+      "id": "follow-03",
+      "type": "follow_up",
+      "question": "And on the premium plan?",
+      "expected": [
+        {
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 1,
+          "score": 0.0022239163517951965
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 3,
+          "score": -4.7322235107421875
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p2#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 2,
+          "score": -5.638190269470215
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 1,
+          "score": -6.7790656089782715
+        },
+        {
+          "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+          "file": "AGR-STD_standard-seller-agreement.pdf",
+          "page": 1,
+          "score": -9.306760787963867
+        },
+        {
+          "chunk_id": "POL-WRK-002_remote-work.pdf#p3#0",
+          "file": "POL-WRK-002_remote-work.pdf",
+          "page": 3,
+          "score": -10.630241394042969
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 3,
+          "score": -10.850509643554688
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p3#1",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 3,
+          "score": -10.941041946411133
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p3#1",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 3,
+          "score": -10.941041946411133
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p3#1",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 3,
+          "score": -11.062389373779297
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 387.7
+    },
+    {
+      "id": "follow-04",
+      "type": "follow_up",
+      "question": "How about textiles?",
+      "expected": [
+        {
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 1,
+          "score": -8.155778884887695
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": -9.186288833618164
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": -9.190914154052734
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1,
+          "score": -9.327815055847168
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": -9.372504234313965
+        },
+        {
+          "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p3#0",
+          "file": "CAT-KIT_kitchen-product-codes.pdf",
+          "page": 3,
+          "score": -9.513797760009766
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": -9.527469635009766
+        },
+        {
+          "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p3#0",
+          "file": "CAT-LUM_lighting-product-codes.pdf",
+          "page": 3,
+          "score": -9.572510719299316
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 3,
+          "score": -9.90188980102539
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 1,
+          "score": -10.685547828674316
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.3333333333333333,
+      "latency_ms": 524.1
+    },
+    {
+      "id": "code-01",
+      "type": "exact_code",
+      "question": "What is the price of LUM-3301-B?",
+      "expected": [
+        {
+          "file": "CAT-LUM_lighting-product-codes.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p2#0",
+          "file": "CAT-LUM_lighting-product-codes.pdf",
+          "page": 2,
+          "score": 6.829061985015869
+        },
+        {
+          "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p1#0",
+          "file": "CAT-LUM_lighting-product-codes.pdf",
+          "page": 1,
+          "score": 2.7226204872131348
+        },
+        {
+          "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p2#0",
+          "file": "CAT-KIT_kitchen-product-codes.pdf",
+          "page": 2,
+          "score": -7.813770771026611
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p3#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 3,
+          "score": -8.400491714477539
+        },
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p1#0",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 1,
+          "score": -8.449872016906738
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p2#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 2,
+          "score": -9.076654434204102
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 1,
+          "score": -9.618226051330566
+        },
+        {
+          "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+          "file": "CAT-KIT_kitchen-product-codes.pdf",
+          "page": 1,
+          "score": -9.771681785583496
+        },
+        {
+          "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p3#0",
+          "file": "POL-DMG-009_damaged-goods-policy.pdf",
+          "page": 3,
+          "score": -10.818428039550781
+        },
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p3#1",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 3,
+          "score": -11.27515983581543
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 515.7
+    },
+    {
+      "id": "code-02",
+      "type": "exact_code",
+      "question": "Which supplier makes KIT-6402-02?",
+      "expected": [
+        {
+          "file": "CAT-KIT_kitchen-product-codes.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p2#0",
+          "file": "CAT-KIT_kitchen-product-codes.pdf",
+          "page": 2,
+          "score": 5.543974876403809
+        },
+        {
+          "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+          "file": "CAT-KIT_kitchen-product-codes.pdf",
+          "page": 1,
+          "score": -1.5119235515594482
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p2#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 2,
+          "score": -7.506373405456543
+        },
+        {
+          "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p2#0",
+          "file": "CAT-LUM_lighting-product-codes.pdf",
+          "page": 2,
+          "score": -8.737053871154785
+        },
+        {
+          "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p3#0",
+          "file": "CAT-LUM_lighting-product-codes.pdf",
+          "page": 3,
+          "score": -9.470722198486328
+        },
+        {
+          "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p1#0",
+          "file": "CAT-LUM_lighting-product-codes.pdf",
+          "page": 1,
+          "score": -9.750701904296875
+        },
+        {
+          "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p1#0",
+          "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+          "page": 1,
+          "score": -10.009235382080078
+        },
+        {
+          "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p3#0",
+          "file": "CAT-KIT_kitchen-product-codes.pdf",
+          "page": 3,
+          "score": -10.170806884765625
+        },
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p1#0",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 1,
+          "score": -10.553064346313477
+        },
+        {
+          "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 3,
+          "score": -11.357166290283203
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 395.9
+    },
+    {
+      "id": "code-03",
+      "type": "exact_code",
+      "question": "What did error PGW-4031 turn out to mean?",
+      "expected": [
+        {
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 1,
+          "score": 2.933758020401001
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -8.58724308013916
+        },
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p1#0",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 1,
+          "score": -8.780634880065918
+        },
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p3#0",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 3,
+          "score": -9.269962310791016
+        },
+        {
+          "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p1#0",
+          "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+          "page": 1,
+          "score": -9.875008583068848
+        },
+        {
+          "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p3#1",
+          "file": "INC-2025-0527_wrong-price-import.pdf",
+          "page": 3,
+          "score": -10.019791603088379
+        },
+        {
+          "chunk_id": "HBK-SUP_support-handbook.pdf#p2#0",
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 2,
+          "score": -10.257404327392578
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 1,
+          "score": -10.586302757263184
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p3#1",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 3,
+          "score": -10.947834014892578
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#1",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -11.23513126373291
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 554.2
+    },
+    {
+      "id": "similar-01",
+      "type": "similar_documents",
+      "question": "How many days after delivery does a premium seller get paid?",
+      "expected": [
+        {
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 1,
+          "score": 4.477312088012695
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p2#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 2,
+          "score": 3.333042860031128
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p2#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 2,
+          "score": 1.116505742073059
+        },
+        {
+          "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+          "file": "AGR-STD_standard-seller-agreement.pdf",
+          "page": 3,
+          "score": 0.08640412241220474
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 3,
+          "score": -0.42463749647140503
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 3,
+          "score": -1.801483154296875
+        },
+        {
+          "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+          "file": "POL-TRV-005_travel-and-expenses.pdf",
+          "page": 2,
+          "score": -2.016895294189453
+        },
+        {
+          "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p3#0",
+          "file": "POL-DLV-011_delivery-performance-standard.pdf",
+          "page": 3,
+          "score": -3.5545990467071533
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+          "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+          "page": 1,
+          "score": -4.112488746643066
+        },
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p3#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 3,
+          "score": -9.955947875976562
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 644.4
+    },
+    {
+      "id": "similar-02",
+      "type": "similar_documents",
+      "question": "A customer was in hospital and reports a broken item 15 days after delivery. Who can accept the report?",
+      "expected": [
+        {
+          "file": "POL-DMG-009_damaged-goods-policy.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p1#0",
+          "file": "POL-DMG-009_damaged-goods-policy.pdf",
+          "page": 1,
+          "score": 4.57596492767334
+        },
+        {
+          "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p3#0",
+          "file": "POL-DMG-009_damaged-goods-policy.pdf",
+          "page": 3,
+          "score": -2.9833693504333496
+        },
+        {
+          "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p2#0",
+          "file": "POL-PRV-003_customer-data-privacy.pdf",
+          "page": 2,
+          "score": -2.9853875637054443
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 1,
+          "score": -5.43110990524292
+        },
+        {
+          "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p3#0",
+          "file": "POL-DLV-011_delivery-performance-standard.pdf",
+          "page": 3,
+          "score": -5.593959331512451
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p1#0",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 1,
+          "score": -5.877337455749512
+        },
+        {
+          "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+          "file": "AGR-STD_standard-seller-agreement.pdf",
+          "page": 1,
+          "score": -6.8985185623168945
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 3,
+          "score": -9.483451843261719
+        },
+        {
+          "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p2#0",
+          "file": "POL-DMG-009_damaged-goods-policy.pdf",
+          "page": 2,
+          "score": -9.686511993408203
+        },
+        {
+          "chunk_id": "HBK-SUP_support-handbook.pdf#p1#0",
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 1,
+          "score": -10.073312759399414
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 580.5
+    },
+    {
+      "id": "multi-01",
+      "type": "multi_part",
+      "question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+      "expected": [
+        {
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 1
+        },
+        {
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 2
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 2,
+          "score": 4.589491367340088
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 2,
+          "score": 2.670215129852295
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 2,
+          "score": 2.5224123001098633
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 2,
+          "score": 2.3404290676116943
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 2,
+          "score": 2.2302439212799072
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p2#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 2,
+          "score": 2.0086119174957275
+        },
+        {
+          "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+          "file": "INC-2025-0312_payment-gateway-outage.pdf",
+          "page": 3,
+          "score": -3.88703989982605
+        },
+        {
+          "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p2#0",
+          "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+          "page": 2,
+          "score": -5.641932487487793
+        },
+        {
+          "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p2#0",
+          "file": "POL-DLV-011_delivery-performance-standard.pdf",
+          "page": 2,
+          "score": -9.112417221069336
+        },
+        {
+          "chunk_id": "HBK-SUP_support-handbook.pdf#p4#1",
+          "file": "HBK-SUP_support-handbook.pdf",
+          "page": 4,
+          "score": -10.812906265258789
+        }
+      ],
+      "recall_at_5": 0.5,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 571.8
+    },
+    {
+      "id": "multi-02",
+      "type": "multi_part",
+      "question": "How does our glossary define average order value, and what was it for furniture in May 2025?",
+      "expected": [
+        {
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 1
+        },
+        {
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+          "file": "GLO-001_company-glossary.pdf",
+          "page": 1,
+          "score": 2.6506242752075195
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1,
+          "score": 2.6204943656921387
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": 0.1316893994808197
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 1,
+          "score": 0.04175636172294617
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": -0.023553960025310516
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 1,
+          "score": -0.08154576271772385
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": -0.22256118059158325
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 1,
+          "score": -3.858780860900879
+        },
+        {
+          "chunk_id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+          "file": "POL-DLV-011_delivery-performance-standard.pdf",
+          "page": 1,
+          "score": -7.247020721435547
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p2#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 2,
+          "score": -10.494243621826172
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 369.4
+    },
+    {
+      "id": "multi-03",
+      "type": "multi_part",
+      "question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+      "expected": [
+        {
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 1
+        },
+        {
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 3,
+          "score": 2.6119823455810547
+        },
+        {
+          "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+          "file": "AGR-HOM_home-goods-addendum.pdf",
+          "page": 1,
+          "score": 2.1035499572753906
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 1,
+          "score": -0.5448092818260193
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 3,
+          "score": -1.5699269771575928
+        },
+        {
+          "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+          "file": "AGR-STD_standard-seller-agreement.pdf",
+          "page": 3,
+          "score": -1.9868489503860474
+        },
+        {
+          "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+          "file": "AGR-STD_standard-seller-agreement.pdf",
+          "page": 1,
+          "score": -4.097700119018555
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p2#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 2,
+          "score": -6.203886032104492
+        },
+        {
+          "chunk_id": "REV-2025-06_monthly-review-june.pdf#p2#0",
+          "file": "REV-2025-06_monthly-review-june.pdf",
+          "page": 2,
+          "score": -9.384267807006836
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 2,
+          "score": -9.40670108795166
+        },
+        {
+          "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+          "file": "REV-2025-03_monthly-review-march.pdf",
+          "page": 2,
+          "score": -9.455530166625977
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 648.4
+    },
+    {
+      "id": "version-01",
+      "type": "old_vs_new",
+      "question": "From which order value is standard shipping free today, and what was the limit under the 2023 version?",
+      "expected": [
+        {
+          "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+          "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+          "page": 1,
+          "score": 4.490245342254639
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+          "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+          "page": 1,
+          "score": 4.080056190490723
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#0",
+          "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+          "page": 3,
+          "score": -0.8742436170578003
+        },
+        {
+          "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#0",
+          "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+          "page": 3,
+          "score": -1.2875823974609375
+        },
+        {
+          "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+          "file": "AGR-STD_standard-seller-agreement.pdf",
+          "page": 1,
+          "score": -4.010374069213867
+        },
+        {
+          "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+          "file": "REV-2025-04_monthly-review-april.pdf",
+          "page": 1,
+          "score": -4.373361110687256
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 1,
+          "score": -4.9267354011535645
+        },
+        {
+          "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+          "file": "AGR-PRM_premium-seller-agreement.pdf",
+          "page": 1,
+          "score": -5.736049652099609
+        },
+        {
+          "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+          "file": "REV-2025-05_monthly-review-may.pdf",
+          "page": 1,
+          "score": -7.504600524902344
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": -7.794732570648193
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 589.7
+    },
+    {
+      "id": "version-02",
+      "type": "old_vs_new",
+      "question": "A customer placed an order on 10 January 2025. How many days after delivery can they return an unopened item?",
+      "expected": [
+        {
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 1
+        }
+      ],
+      "found": [
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p1#0",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 1,
+          "score": 5.374326229095459
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 1,
+          "score": 4.659545421600342
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#0",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 3,
+          "score": 3.892749547958374
+        },
+        {
+          "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p1#0",
+          "file": "POL-DMG-009_damaged-goods-policy.pdf",
+          "page": 1,
+          "score": 1.5251905918121338
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p3#0",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 3,
+          "score": -0.1740160584449768
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p2#0",
+          "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+          "page": 2,
+          "score": -1.5717343091964722
+        },
+        {
+          "chunk_id": "POL-REF-021_refund-policy.pdf#p1#0",
+          "file": "POL-REF-021_refund-policy.pdf",
+          "page": 1,
+          "score": -1.7016559839248657
+        },
+        {
+          "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p3#1",
+          "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+          "page": 3,
+          "score": -2.7469167709350586
+        },
+        {
+          "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+          "file": "REV-2025-01_monthly-review-january.pdf",
+          "page": 1,
+          "score": -2.757262706756592
+        },
+        {
+          "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+          "file": "REV-2025-02_monthly-review-february.pdf",
+          "page": 1,
+          "score": -5.284035682678223
+        }
+      ],
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 566.9
+    }
+  ]
+}

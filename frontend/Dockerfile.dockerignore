@@ -1,0 +1,5 @@
+*
+!evals
+!frontend
+frontend/node_modules
+frontend/.next

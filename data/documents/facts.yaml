@@ -1,0 +1,1070 @@
+# Synthetic. Written by data/generator/generate.py. For checking answers only, never system input.
+synthetic: true
+seed: 20250114
+facts:
+- id: hom_commission
+  file: AGR-HOM_home-goods-addendum.pdf
+  page: 1
+  text: For furniture above R$ 1,000 the commission is reduced by 3 percentage points.
+- id: hom_glass
+  file: AGR-HOM_home-goods-addendum.pdf
+  page: 1
+  text: Glass items must pass a drop test from 80 cm before they can be listed.
+- id: hom_parts
+  file: AGR-HOM_home-goods-addendum.pdf
+  page: 2
+  text: Missing parts must be sent to the customer within 4 working days.
+- id: hom_warranty
+  file: AGR-HOM_home-goods-addendum.pdf
+  page: 2
+  text: Sellers of furniture give a warranty of 24 months; sellers of lighting give
+    12 months.
+- id: prm_commission
+  file: AGR-PRM_premium-seller-agreement.pdf
+  page: 1
+  text: The premium commission is 11% of the item price.
+- id: prm_monthly
+  file: AGR-PRM_premium-seller-agreement.pdf
+  page: 1
+  text: The premium plan costs R$ 349 per month.
+- id: prm_payout
+  file: AGR-PRM_premium-seller-agreement.pdf
+  page: 1
+  text: Payouts are made 5 days after delivery is confirmed.
+- id: prm_handling
+  file: AGR-PRM_premium-seller-agreement.pdf
+  page: 1
+  text: Premium sellers must hand parcels to the carrier within 1 working day of payment
+    approval.
+- id: prm_cancel
+  file: AGR-PRM_premium-seller-agreement.pdf
+  page: 1
+  text: The seller may cancel at most 1.5% of orders in a calendar month.
+- id: prm_review
+  file: AGR-PRM_premium-seller-agreement.pdf
+  page: 2
+  text: A premium seller whose average review score is below 4.1 for two months in
+    a row moves back to the standard plan.
+- id: prm_notice
+  file: AGR-PRM_premium-seller-agreement.pdf
+  page: 2
+  text: Either side may end this agreement with 60 days' notice.
+- id: prm_ads
+  file: AGR-PRM_premium-seller-agreement.pdf
+  page: 2
+  text: The plan includes R$ 200 of advertising credit each month.
+- id: std_commission
+  file: AGR-STD_standard-seller-agreement.pdf
+  page: 1
+  text: The standard commission is 14% of the item price.
+- id: std_monthly
+  file: AGR-STD_standard-seller-agreement.pdf
+  page: 1
+  text: There is no monthly fee on the standard plan.
+- id: std_payout
+  file: AGR-STD_standard-seller-agreement.pdf
+  page: 1
+  text: Payouts are made 14 days after delivery is confirmed.
+- id: std_cancel
+  file: AGR-STD_standard-seller-agreement.pdf
+  page: 1
+  text: The seller may cancel at most 3% of orders in a calendar month.
+- id: std_review
+  file: AGR-STD_standard-seller-agreement.pdf
+  page: 2
+  text: A seller whose average review score is below 3.6 for two months in a row is
+    put on a quality plan.
+- id: std_notice
+  file: AGR-STD_standard-seller-agreement.pdf
+  page: 2
+  text: Either side may end this agreement with 30 days' notice.
+- id: kit_5201
+  file: CAT-KIT_kitchen-product-codes.pdf
+  page: 1
+  text: KIT-5201-05 | Barro stock pot 5 l | R$ 210 | WH-REC1 | Olaria Boa Terra
+- id: kit_6402
+  file: CAT-KIT_kitchen-product-codes.pdf
+  page: 2
+  text: KIT-6402-02 | Manhã coffee maker 2 l | R$ 329 | WH-CWB3 | Elétrica Araucária
+- id: kit_voltage
+  file: CAT-KIT_kitchen-product-codes.pdf
+  page: 2
+  text: The Manhã coffee maker is sold only in 220 V.
+- id: lum_2240
+  file: CAT-LUM_lighting-product-codes.pdf
+  page: 1
+  text: LUM-2240-C | Ipê floor lamp | R$ 459 | 6.4 kg | Fábrica Sol Nascente
+- id: lum_3301
+  file: CAT-LUM_lighting-product-codes.pdf
+  page: 2
+  text: LUM-3301-B | Angico pendant, large | R$ 389 | 3.8 kg | Oficina Clara
+- id: lum_recall
+  file: CAT-LUM_lighting-product-codes.pdf
+  page: 2
+  text: Code LUM-2261-W is under recall since 4 June 2025 because the switch can overheat.
+- id: glo_gmv
+  file: GLO-001_company-glossary.pdf
+  page: 1
+  text: 'GMV: the total value of items ordered, before discounts, refunds and cancellations.
+    Shipping is not included.'
+- id: glo_net
+  file: GLO-001_company-glossary.pdf
+  page: 1
+  text: 'Net revenue: commission plus seller fees plus sales of our own items, after
+    refunds.'
+- id: glo_aov
+  file: GLO-001_company-glossary.pdf
+  page: 1
+  text: 'AOV: average order value, which is GMV divided by the number of orders.'
+- id: glo_refund_rate
+  file: GLO-001_company-glossary.pdf
+  page: 1
+  text: 'Refund rate: refunded value divided by GMV of the same month.'
+- id: glo_repeat
+  file: GLO-001_company-glossary.pdf
+  page: 1
+  text: 'Repeat customer: a customer with two or more delivered orders in the last
+    180 days.'
+- id: glo_otd
+  file: GLO-001_company-glossary.pdf
+  page: 2
+  text: 'OTD: on-time delivery, the share of delivered orders that are not late under
+    POL-DLV-011.'
+- id: glo_backlog
+  file: GLO-001_company-glossary.pdf
+  page: 2
+  text: 'Backlog: paid orders that have not been handed to a carrier after 48 hours.'
+- id: glo_gold
+  file: GLO-001_company-glossary.pdf
+  page: 2
+  text: 'Gold badge: given to sellers with at least 200 orders in a quarter, a review
+    average of 4.5 or more, and no open quality plan.'
+- id: hbk_chat
+  file: HBK-SUP_support-handbook.pdf
+  page: 1
+  text: 2 minutes
+- id: hbk_phone
+  file: HBK-SUP_support-handbook.pdf
+  page: 1
+  text: 45 seconds
+- id: hbk_email
+  file: HBK-SUP_support-handbook.pdf
+  page: 1
+  text: 8 working hours
+- id: hbk_p1
+  file: HBK-SUP_support-handbook.pdf
+  page: 1
+  text: P1 cases must be passed to the duty manager within 15 minutes.
+- id: hbk_r35
+  file: HBK-SUP_support-handbook.pdf
+  page: 2
+  text: R35
+- id: hbk_voucher
+  file: HBK-SUP_support-handbook.pdf
+  page: 2
+  text: An agent may give one goodwill voucher of up to R$ 30 per order; a team lead
+    may give up to R$ 120.
+- id: hbk_break
+  file: HBK-SUP_support-handbook.pdf
+  page: 3
+  text: After a threatening call the agent takes a 15-minute break, which counts as
+    working time.
+- id: hbk_hours
+  file: HBK-SUP_support-handbook.pdf
+  page: 3
+  text: Phone support is open from 08:00 to 20:00 on weekdays and from 09:00 to 15:00
+    on Saturdays.
+- id: inc312_duration
+  file: INC-2025-0312_payment-gateway-outage.pdf
+  page: 1
+  text: Card payments failed for 94 minutes, from 14:06 to 15:40.
+- id: inc312_orders
+  file: INC-2025-0312_payment-gateway-outage.pdf
+  page: 1
+  text: 1,870 orders could not be completed during the outage.
+- id: inc312_code
+  file: INC-2025-0312_payment-gateway-outage.pdf
+  page: 1
+  text: PGW-4031
+- id: inc312_cause
+  file: INC-2025-0312_payment-gateway-outage.pdf
+  page: 1
+  text: The client certificate for the payment gateway had expired.
+- id: inc312_alert
+  file: INC-2025-0312_payment-gateway-outage.pdf
+  page: 2
+  text: Alert 30 days and 7 days before any certificate expires.
+- id: inc419_site
+  file: INC-2025-0419_warehouse-scanner-failure.pdf
+  page: 1
+  text: Handheld scanners stopped working at the Campinas warehouse (site code WH-CPQ2).
+- id: inc419_parcels
+  file: INC-2025-0419_warehouse-scanner-failure.pdf
+  page: 1
+  text: 4,260 parcels left one day late.
+- id: inc419_cause
+  file: INC-2025-0419_warehouse-scanner-failure.pdf
+  page: 1
+  text: Scanner firmware 7.2.1 could not read labels printed in the older Code 39
+    format.
+- id: inc419_fix
+  file: INC-2025-0419_warehouse-scanner-failure.pdf
+  page: 2
+  text: Return all scanners to firmware 7.1.8.
+- id: inc527_products
+  file: INC-2025-0527_wrong-price-import.pdf
+  page: 1
+  text: 318 kitchen products were shown at one tenth of their real price for 52 minutes.
+- id: inc527_orders
+  file: INC-2025-0527_wrong-price-import.pdf
+  page: 1
+  text: Customers placed 903 orders at the wrong price.
+- id: inc527_honour
+  file: INC-2025-0527_wrong-price-import.pdf
+  page: 1
+  text: Orders up to R$ 150 were honoured at the wrong price; larger orders were cancelled
+    with a voucher of R$ 40.
+- id: inc527_cause
+  file: INC-2025-0527_wrong-price-import.pdf
+  page: 2
+  text: The price import guessed the number format instead of asking the seller for
+    it.
+- id: inc527_guard
+  file: INC-2025-0527_wrong-price-import.pdf
+  page: 2
+  text: Hold any import that changes a price by more than 40% until a person confirms
+    it.
+- id: whs_cpq
+  file: OPS-WHS_warehouse-directory.pdf
+  page: 1
+  text: 21,000 parcels
+- id: whs_mgr_cpq
+  file: OPS-WHS_warehouse-directory.pdf
+  page: 1
+  text: Helena Prado
+- id: whs_mgr_rec
+  file: OPS-WHS_warehouse-directory.pdf
+  page: 1
+  text: Davi Nogueira
+- id: whs_mgr_cwb
+  file: OPS-WHS_warehouse-directory.pdf
+  page: 1
+  text: Sofia Lemos
+- id: whs_cutoff
+  file: OPS-WHS_warehouse-directory.pdf
+  page: 1
+  text: Orders paid before 13:00 leave the warehouse on the same working day.
+- id: whs_returns
+  file: OPS-WHS_warehouse-directory.pdf
+  page: 1
+  text: All returned parcels are inspected in Curitiba (WH-CWB3).
+- id: whs_drill
+  file: OPS-WHS_warehouse-directory.pdf
+  page: 2
+  text: Each site holds an evacuation drill every 4 months.
+- id: whs_diff
+  file: OPS-WHS_warehouse-directory.pdf
+  page: 2
+  text: A stock difference above 0.8% of the counted value is reported to Finance.
+- id: dlv_late
+  file: POL-DLV-011_delivery-performance-standard.pdf
+  page: 1
+  text: An order is late when the customer receives it after the estimated delivery
+    date shown at purchase.
+- id: dlv_time
+  file: POL-DLV-011_delivery-performance-standard.pdf
+  page: 1
+  text: Delivery time is counted in calendar days from the purchase date to the date
+    the customer receives the order.
+- id: dlv_lowreview
+  file: POL-DLV-011_delivery-performance-standard.pdf
+  page: 1
+  text: A low review is a review score of 1 or 2.
+- id: dlv_target_late
+  file: POL-DLV-011_delivery-performance-standard.pdf
+  page: 1
+  text: At most 6% of delivered orders
+- id: dlv_target_time
+  file: POL-DLV-011_delivery-performance-standard.pdf
+  page: 1
+  text: At most 11 calendar days
+- id: dlv_target_low
+  file: POL-DLV-011_delivery-performance-standard.pdf
+  page: 1
+  text: At most 12% of all reviews
+- id: dlv_escalate
+  file: POL-DLV-011_delivery-performance-standard.pdf
+  page: 2
+  text: A late share above 10% in any month is escalated to the operations director
+    within 2 working days.
+- id: dmg_window
+  file: POL-DMG-009_damaged-goods-policy.pdf
+  page: 1
+  text: Damage must be reported within 7 days of delivery.
+- id: dmg_photos
+  file: POL-DMG-009_damaged-goods-policy.pdf
+  page: 1
+  text: 'The report needs three photos: the item, the inner packaging and the shipping
+    label.'
+- id: dmg_exception
+  file: POL-DMG-009_damaged-goods-policy.pdf
+  page: 1
+  text: An operations manager may accept a damage report up to 20 days after delivery
+    when the customer was travelling or in hospital.
+- id: dmg_noreturn
+  file: POL-DMG-009_damaged-goods-policy.pdf
+  page: 1
+  text: Damaged items worth less than R$ 80 do not have to be sent back.
+- id: dmg_unknown
+  file: POL-DMG-009_damaged-goods-policy.pdf
+  page: 2
+  text: Cost shared equally by seller and Quintal Market
+- id: dmg_repeat
+  file: POL-DMG-009_damaged-goods-policy.pdf
+  page: 2
+  text: A seller with a damage rate above 2.5% in a calendar month must submit a packaging
+    plan within 10 working days.
+- id: pay_instalments
+  file: POL-PAY-018_payment-methods.pdf
+  page: 1
+  text: Credit card orders of R$ 120 or more may be paid in up to 10 instalments without
+    interest.
+- id: pay_long
+  file: POL-PAY-018_payment-methods.pdf
+  page: 1
+  text: A purchase with more than 6 instalments is called a long-instalment purchase
+    and is reviewed by Finance every quarter.
+- id: pay_boleto
+  file: POL-PAY-018_payment-methods.pdf
+  page: 1
+  text: A boleto expires 3 calendar days after it is issued.
+- id: pay_voucher
+  file: POL-PAY-018_payment-methods.pdf
+  page: 1
+  text: At most 2 vouchers can be used on one order.
+- id: pay_fraud
+  file: POL-PAY-018_payment-methods.pdf
+  page: 2
+  text: Orders above R$ 2,500 paid by credit card are checked by hand before payment
+    is approved.
+- id: prv_orders
+  file: POL-PRV-003_customer-data-privacy.pdf
+  page: 1
+  text: 10 years
+- id: prv_chat
+  file: POL-PRV-003_customer-data-privacy.pdf
+  page: 1
+  text: 24 months
+- id: prv_calls
+  file: POL-PRV-003_customer-data-privacy.pdf
+  page: 1
+  text: 90 days
+- id: prv_request
+  file: POL-PRV-003_customer-data-privacy.pdf
+  page: 1
+  text: A customer request to see or delete personal data must be answered within
+    15 calendar days.
+- id: prv_phone
+  file: POL-PRV-003_customer-data-privacy.pdf
+  page: 2
+  text: Sellers never receive the customer's phone number or email address.
+- id: prv_incident
+  file: POL-PRV-003_customer-data-privacy.pdf
+  page: 2
+  text: Any suspected data incident must be reported to the privacy desk within 4
+    hours of discovery.
+- id: ref_card
+  file: POL-REF-021_refund-policy.pdf
+  page: 1
+  text: Card refunds are sent to the card issuer within 5 working days after the returned
+    item passes inspection.
+- id: ref_pix
+  file: POL-REF-021_refund-policy.pdf
+  page: 1
+  text: Pix refunds are paid within 24 hours after inspection.
+- id: ref_boleto
+  file: POL-REF-021_refund-policy.pdf
+  page: 1
+  text: Boleto payments are refunded by bank transfer within 7 working days, once
+    the customer has given valid bank details.
+- id: ref_shipping
+  file: POL-REF-021_refund-policy.pdf
+  page: 1
+  text: Original shipping is refunded only when the whole order is returned.
+- id: ref_limits
+  file: POL-REF-021_refund-policy.pdf
+  page: 2
+  text: Support agents may approve refunds up to R$ 500; refunds from R$ 500.01 to
+    R$ 3,000 need a team lead; anything above R$ 3,000 needs the Finance duty manager.
+- id: ref_credit
+  file: POL-REF-021_refund-policy.pdf
+  page: 2
+  text: Store credit adds a 5% bonus and expires after 18 months.
+- id: ret_v1_status
+  file: POL-RET-014_returns-policy_v1-2023.pdf
+  page: 1
+  text: This version was replaced by version 2 on 1 February 2025 and is kept for
+    orders placed before that date.
+- id: ret_v1_window
+  file: POL-RET-014_returns-policy_v1-2023.pdf
+  page: 1
+  text: Customers may return an unopened item within 14 days of delivery.
+- id: ret_v1_fee
+  file: POL-RET-014_returns-policy_v1-2023.pdf
+  page: 2
+  text: The customer pays a flat return fee of R$ 19.90, which is deducted from the
+    refund.
+- id: ret_v2_effective
+  file: POL-RET-014_returns-policy_v2-2025.pdf
+  page: 1
+  text: Effective from 1 February 2025.
+- id: ret_v2_window
+  file: POL-RET-014_returns-policy_v2-2025.pdf
+  page: 1
+  text: Customers may return an unopened item within 30 days of delivery.
+- id: ret_v2_opened
+  file: POL-RET-014_returns-policy_v2-2025.pdf
+  page: 1
+  text: Opened items may be returned within 10 days of delivery if they are clean
+    and complete.
+- id: ret_v2_fee
+  file: POL-RET-014_returns-policy_v2-2025.pdf
+  page: 2
+  text: The first return of each calendar year is free; every later return costs the
+    customer R$ 12.50.
+- id: ret_v2_label
+  file: POL-RET-014_returns-policy_v2-2025.pdf
+  page: 2
+  text: Return labels expire after 15 days.
+- id: ret_v2_mattress
+  file: POL-RET-014_returns-policy_v2-2025.pdf
+  page: 2
+  text: Mattresses whose protective film has been removed
+- id: ret_v2_exception
+  file: POL-RET-014_returns-policy_v2-2025.pdf
+  page: 2
+  text: A team lead may approve up to two exceptions per customer in any 12-month
+    period.
+- id: shp_v1_status
+  file: POL-SHP-007_shipping-policy_v1-2023.pdf
+  page: 1
+  text: This version was replaced by version 2 on 1 April 2025.
+- id: shp_v1_free
+  file: POL-SHP-007_shipping-policy_v1-2023.pdf
+  page: 1
+  text: Standard shipping is free for orders of R$ 199 or more.
+- id: shp_v1_handling
+  file: POL-SHP-007_shipping-policy_v1-2023.pdf
+  page: 1
+  text: Sellers must hand parcels to the carrier within 3 working days of payment
+    approval.
+- id: shp_v1_lost
+  file: POL-SHP-007_shipping-policy_v1-2023.pdf
+  page: 2
+  text: A parcel is treated as lost when there is no carrier scan for 15 days.
+- id: shp_v2_effective
+  file: POL-SHP-007_shipping-policy_v2-2025.pdf
+  page: 1
+  text: Effective from 1 April 2025.
+- id: shp_v2_express
+  file: POL-SHP-007_shipping-policy_v2-2025.pdf
+  page: 1
+  text: Standard price plus R$ 29
+- id: shp_v2_free
+  file: POL-SHP-007_shipping-policy_v2-2025.pdf
+  page: 1
+  text: Standard shipping is free for orders of R$ 249 or more.
+- id: shp_v2_heavy
+  file: POL-SHP-007_shipping-policy_v2-2025.pdf
+  page: 1
+  text: Items above 25 kg are never included in free shipping.
+- id: shp_v2_handling
+  file: POL-SHP-007_shipping-policy_v2-2025.pdf
+  page: 1
+  text: Sellers must hand parcels to the carrier within 2 working days of payment
+    approval.
+- id: shp_v2_lost
+  file: POL-SHP-007_shipping-policy_v2-2025.pdf
+  page: 2
+  text: A parcel is treated as lost when there is no carrier scan for 10 days.
+- id: trv_approval
+  file: POL-TRV-005_travel-and-expenses.pdf
+  page: 1
+  text: Trips that cost more than R$ 4,000 in total need approval from a director.
+- id: trv_hotel_capital
+  file: POL-TRV-005_travel-and-expenses.pdf
+  page: 1
+  text: R$ 420
+- id: trv_hotel_other
+  file: POL-TRV-005_travel-and-expenses.pdf
+  page: 1
+  text: R$ 310
+- id: trv_meals_capital
+  file: POL-TRV-005_travel-and-expenses.pdf
+  page: 1
+  text: R$ 130
+- id: trv_meals_other
+  file: POL-TRV-005_travel-and-expenses.pdf
+  page: 1
+  text: R$ 95
+- id: trv_deadline
+  file: POL-TRV-005_travel-and-expenses.pdf
+  page: 2
+  text: Claims must be sent within 20 calendar days after the trip ends.
+- id: trv_km
+  file: POL-TRV-005_travel-and-expenses.pdf
+  page: 2
+  text: Private car use is paid at R$ 1.15 per kilometre.
+- id: wrk_days
+  file: POL-WRK-002_remote-work.pdf
+  page: 1
+  text: Office staff may work remotely up to 3 days per week.
+- id: wrk_budget
+  file: POL-WRK-002_remote-work.pdf
+  page: 1
+  text: Each remote employee receives a one-time home office budget of R$ 1,800.
+- id: wrk_core
+  file: POL-WRK-002_remote-work.pdf
+  page: 1
+  text: Core hours are 10:00 to 15:00, São Paulo time.
+- id: wrk_abroad
+  file: POL-WRK-002_remote-work.pdf
+  page: 2
+  text: Working from another country is allowed for up to 20 working days per calendar
+    year.
+- id: rev1_furniture
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 1
+  text: Furniture | 3,444 | R$ 2,237,236 | R$ 42,126
+- id: rev1_lighting
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 1
+  text: Lighting | 4,707 | R$ 1,027,842 | R$ 22,946
+- id: rev1_kitchen
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 1
+  text: Kitchen | 9,825 | R$ 1,647,479 | R$ 83,900
+- id: rev1_garden
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 1
+  text: Garden | 2,311 | R$ 441,889 | R$ 22,563
+- id: rev1_textiles
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 1
+  text: Textiles | 6,258 | R$ 745,617 | R$ 29,055
+- id: rev1_total
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 1
+  text: Total | 26,545 | R$ 6,100,063 | R$ 200,590
+- id: rev1_chat
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 2
+  text: Chat | 11,322
+- id: rev1_email
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 2
+  text: Email | 5,030
+- id: rev1_phone
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 2
+  text: Phone | 3,508
+- id: rev1_wait
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 2
+  text: The average first response time in chat was 181 seconds in January 2025.
+- id: rev1_cost0
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 2
+  text: Warehouse staff | R$ 505,000
+- id: rev1_cost1
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 2
+  text: Carriers | R$ 678,000
+- id: rev1_cost2
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 2
+  text: Packaging | R$ 162,000
+- id: rev1_cost3
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 2
+  text: Warehouse rent and energy | R$ 154,000
+- id: rev1_region0
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 3
+  text: Southeast | 11,722 | 8.5 days
+- id: rev1_region1
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 3
+  text: South | 4,483 | 9.8 days
+- id: rev1_region2
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 3
+  text: Northeast | 4,270 | 15.1 days
+- id: rev1_region3
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 3
+  text: Centre-West | 2,186 | 12.5 days
+- id: rev1_region4
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 3
+  text: North | 3,884 | 13.5 days
+- id: rev1_carrier0
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 3
+  text: Rota Azul | 9,842 | 121
+- id: rev1_carrier1
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 3
+  text: Veloz Cargas | 9,672 | 67
+- id: rev1_carrier2
+  file: REV-2025-01_monthly-review-january.pdf
+  page: 3
+  text: Ponte Expressa | 11,108 | 142
+- id: rev2_furniture
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 1
+  text: Furniture | 2,900 | R$ 1,824,066 | R$ 68,832
+- id: rev2_lighting
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 1
+  text: Lighting | 6,159 | R$ 1,315,808 | R$ 60,043
+- id: rev2_kitchen
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 1
+  text: Kitchen | 8,835 | R$ 1,389,239 | R$ 50,253
+- id: rev2_garden
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 1
+  text: Garden | 2,278 | R$ 418,670 | R$ 19,602
+- id: rev2_textiles
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 1
+  text: Textiles | 6,280 | R$ 742,165 | R$ 40,980
+- id: rev2_total
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 1
+  text: Total | 26,452 | R$ 5,689,948 | R$ 239,710
+- id: rev2_chat
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 2
+  text: Chat | 10,019
+- id: rev2_email
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 2
+  text: Email | 3,202
+- id: rev2_phone
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 2
+  text: Phone | 2,104
+- id: rev2_wait
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 2
+  text: The average first response time in chat was 85 seconds in February 2025.
+- id: rev2_cost0
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 2
+  text: Warehouse staff | R$ 517,000
+- id: rev2_cost1
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 2
+  text: Carriers | R$ 714,000
+- id: rev2_cost2
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 2
+  text: Packaging | R$ 222,000
+- id: rev2_cost3
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 2
+  text: Warehouse rent and energy | R$ 113,000
+- id: rev2_region0
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 3
+  text: Southeast | 12,366 | 15.0 days
+- id: rev2_region1
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 3
+  text: South | 4,554 | 7.3 days
+- id: rev2_region2
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 3
+  text: Northeast | 4,706 | 6.0 days
+- id: rev2_region3
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 3
+  text: Centre-West | 2,336 | 12.3 days
+- id: rev2_region4
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 3
+  text: North | 2,490 | 11.1 days
+- id: rev2_carrier0
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 3
+  text: Rota Azul | 11,545 | 155
+- id: rev2_carrier1
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 3
+  text: Veloz Cargas | 9,273 | 55
+- id: rev2_carrier2
+  file: REV-2025-02_monthly-review-february.pdf
+  page: 3
+  text: Ponte Expressa | 8,329 | 41
+- id: rev3_furniture
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 1
+  text: Furniture | 3,602 | R$ 2,325,719 | R$ 83,862
+- id: rev3_lighting
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 1
+  text: Lighting | 5,123 | R$ 1,054,912 | R$ 23,969
+- id: rev3_kitchen
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 1
+  text: Kitchen | 8,265 | R$ 1,334,777 | R$ 59,389
+- id: rev3_garden
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 1
+  text: Garden | 2,541 | R$ 492,487 | R$ 15,008
+- id: rev3_textiles
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 1
+  text: Textiles | 5,340 | R$ 671,283 | R$ 29,027
+- id: rev3_total
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 1
+  text: Total | 24,871 | R$ 5,879,178 | R$ 211,255
+- id: rev3_chat
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 2
+  text: Chat | 9,308
+- id: rev3_email
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 2
+  text: Email | 3,687
+- id: rev3_phone
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 2
+  text: Phone | 2,658
+- id: rev3_wait
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 2
+  text: The average first response time in chat was 109 seconds in March 2025.
+- id: rev3_cost0
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 2
+  text: Warehouse staff | R$ 473,000
+- id: rev3_cost1
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 2
+  text: Carriers | R$ 650,000
+- id: rev3_cost2
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 2
+  text: Packaging | R$ 193,000
+- id: rev3_cost3
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 2
+  text: Warehouse rent and energy | R$ 96,000
+- id: rev3_region0
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 3
+  text: Southeast | 11,364 | 11.6 days
+- id: rev3_region1
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 3
+  text: South | 4,149 | 15.4 days
+- id: rev3_region2
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 3
+  text: Northeast | 4,458 | 15.4 days
+- id: rev3_region3
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 3
+  text: Centre-West | 2,092 | 8.8 days
+- id: rev3_region4
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 3
+  text: North | 2,808 | 6.0 days
+- id: rev3_carrier0
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 3
+  text: Rota Azul | 4,500 | 36
+- id: rev3_carrier1
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 3
+  text: Veloz Cargas | 10,648 | 25
+- id: rev3_carrier2
+  file: REV-2025-03_monthly-review-march.pdf
+  page: 3
+  text: Ponte Expressa | 8,839 | 26
+- id: rev4_furniture
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 1
+  text: Furniture | 3,428 | R$ 2,198,364 | R$ 76,039
+- id: rev4_lighting
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 1
+  text: Lighting | 6,134 | R$ 1,275,939 | R$ 24,923
+- id: rev4_kitchen
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 1
+  text: Kitchen | 9,787 | R$ 1,629,883 | R$ 84,996
+- id: rev4_garden
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 1
+  text: Garden | 2,561 | R$ 508,301 | R$ 21,535
+- id: rev4_textiles
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 1
+  text: Textiles | 6,147 | R$ 749,016 | R$ 25,876
+- id: rev4_total
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 1
+  text: Total | 28,057 | R$ 6,361,503 | R$ 233,369
+- id: rev4_chat
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 2
+  text: Chat | 13,829
+- id: rev4_email
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 2
+  text: Email | 4,435
+- id: rev4_phone
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 2
+  text: Phone | 3,724
+- id: rev4_wait
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 2
+  text: The average first response time in chat was 129 seconds in April 2025.
+- id: rev4_cost0
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 2
+  text: Warehouse staff | R$ 476,000
+- id: rev4_cost1
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 2
+  text: Carriers | R$ 759,000
+- id: rev4_cost2
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 2
+  text: Packaging | R$ 239,000
+- id: rev4_cost3
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 2
+  text: Warehouse rent and energy | R$ 151,000
+- id: rev4_region0
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 3
+  text: Southeast | 13,867 | 15.9 days
+- id: rev4_region1
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 3
+  text: South | 4,618 | 7.2 days
+- id: rev4_region2
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 3
+  text: Northeast | 4,964 | 9.9 days
+- id: rev4_region3
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 3
+  text: Centre-West | 2,377 | 11.0 days
+- id: rev4_region4
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 3
+  text: North | 2,231 | 5.6 days
+- id: rev4_carrier0
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 3
+  text: Rota Azul | 6,229 | 41
+- id: rev4_carrier1
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 3
+  text: Veloz Cargas | 9,719 | 80
+- id: rev4_carrier2
+  file: REV-2025-04_monthly-review-april.pdf
+  page: 3
+  text: Ponte Expressa | 10,245 | 122
+- id: rev5_furniture
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 1
+  text: Furniture | 3,452 | R$ 2,130,875 | R$ 61,220
+- id: rev5_lighting
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 1
+  text: Lighting | 5,345 | R$ 1,166,147 | R$ 54,632
+- id: rev5_kitchen
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 1
+  text: Kitchen | 9,964 | R$ 1,656,878 | R$ 100,263
+- id: rev5_garden
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 1
+  text: Garden | 2,378 | R$ 458,657 | R$ 10,243
+- id: rev5_textiles
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 1
+  text: Textiles | 5,473 | R$ 673,233 | R$ 14,234
+- id: rev5_total
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 1
+  text: Total | 26,612 | R$ 6,085,790 | R$ 240,592
+- id: rev5_chat
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 2
+  text: Chat | 13,210
+- id: rev5_email
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 2
+  text: Email | 4,688
+- id: rev5_phone
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 2
+  text: Phone | 2,536
+- id: rev5_wait
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 2
+  text: The average first response time in chat was 93 seconds in May 2025.
+- id: rev5_cost0
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 2
+  text: Warehouse staff | R$ 469,000
+- id: rev5_cost1
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 2
+  text: Carriers | R$ 735,000
+- id: rev5_cost2
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 2
+  text: Packaging | R$ 205,000
+- id: rev5_cost3
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 2
+  text: Warehouse rent and energy | R$ 144,000
+- id: rev5_region0
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 3
+  text: Southeast | 13,636 | 9.3 days
+- id: rev5_region1
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 3
+  text: South | 4,268 | 7.0 days
+- id: rev5_region2
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 3
+  text: Northeast | 4,411 | 9.1 days
+- id: rev5_region3
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 3
+  text: Centre-West | 2,404 | 12.6 days
+- id: rev5_region4
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 3
+  text: North | 1,893 | 6.4 days
+- id: rev5_carrier0
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 3
+  text: Rota Azul | 9,182 | 42
+- id: rev5_carrier1
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 3
+  text: Veloz Cargas | 6,064 | 81
+- id: rev5_carrier2
+  file: REV-2025-05_monthly-review-may.pdf
+  page: 3
+  text: Ponte Expressa | 9,470 | 21
+- id: rev6_furniture
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 1
+  text: Furniture | 3,195 | R$ 1,979,338 | R$ 41,151
+- id: rev6_lighting
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 1
+  text: Lighting | 4,784 | R$ 963,844 | R$ 51,412
+- id: rev6_kitchen
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 1
+  text: Kitchen | 9,725 | R$ 1,673,820 | R$ 96,588
+- id: rev6_garden
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 1
+  text: Garden | 2,205 | R$ 414,452 | R$ 24,223
+- id: rev6_textiles
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 1
+  text: Textiles | 5,503 | R$ 663,314 | R$ 25,698
+- id: rev6_total
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 1
+  text: Total | 25,412 | R$ 5,694,768 | R$ 239,072
+- id: rev6_chat
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 2
+  text: Chat | 9,283
+- id: rev6_email
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 2
+  text: Email | 4,296
+- id: rev6_phone
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 2
+  text: Phone | 2,536
+- id: rev6_wait
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 2
+  text: The average first response time in chat was 175 seconds in June 2025.
+- id: rev6_cost0
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 2
+  text: Warehouse staff | R$ 437,000
+- id: rev6_cost1
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 2
+  text: Carriers | R$ 761,000
+- id: rev6_cost2
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 2
+  text: Packaging | R$ 226,000
+- id: rev6_cost3
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 2
+  text: Warehouse rent and energy | R$ 104,000
+- id: rev6_region0
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 3
+  text: Southeast | 12,194 | 5.8 days
+- id: rev6_region1
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 3
+  text: South | 4,828 | 12.4 days
+- id: rev6_region2
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 3
+  text: Northeast | 3,803 | 12.9 days
+- id: rev6_region3
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 3
+  text: Centre-West | 1,840 | 8.3 days
+- id: rev6_region4
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 3
+  text: North | 2,747 | 12.6 days
+- id: rev6_carrier0
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 3
+  text: Rota Azul | 6,779 | 37
+- id: rev6_carrier1
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 3
+  text: Veloz Cargas | 11,000 | 86
+- id: rev6_carrier2
+  file: REV-2025-06_monthly-review-june.pdf
+  page: 3
+  text: Ponte Expressa | 8,313 | 80
+deliberately_missing:
+- The name of the chief executive or any director
+- Office address or number of employees
+- Parental leave, salaries or bonuses
+- Monthly results for July 2025 or later, or before January 2025
+- Delivery to other countries and customs duties
+- The commission of any competitor
+- Marketing spend

@@ -1,0 +1,1224 @@
+{
+  "version": "dev-b4-calculation",
+  "created": "2026-12-23T10:53:43+00:00",
+  "git_sha": "bed3d88",
+  "kind": "answers",
+  "dataset": "v1_40",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunk_tokens": 400,
+    "chunk_overlap": 50,
+    "llm_model": "gemini/gemini-3.5-flash-lite",
+    "llm_cache": true,
+    "top_k": 5
+  },
+  "metrics": {
+    "correct_by_code": "6/6",
+    "correct_by_hand": "Not graded yet",
+    "faithful_by_hand": "Not graded yet",
+    "correct_refusals": "0/0",
+    "wrong_refusals": "0/6",
+    "errors": 0,
+    "latency_ms_p50": 3946.4,
+    "latency_ms_p95": 47358.1,
+    "llm_calls_total": 12,
+    "llm_calls_per_question": 2.0,
+    "tokens_per_question": 3957,
+    "by_type": {
+      "calculation": "6/6"
+    }
+  },
+  "questions": [
+    {
+      "id": "calc-01",
+      "type": "calculation",
+      "question": "What was the average order value for kitchen products in March 2025?",
+      "history": [],
+      "expected_answer": "R$ 161.50 (R$ 1,334,777 / 8,265 orders).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "latency_ms": 4121.5,
+      "llm_calls": 2,
+      "tokens": 4192,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What was the average order value for kitchen products in March 2025?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 153.5,
+            "detail": {
+              "query": "What was the average order value for kitchen products in March 2025?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.65977335
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.65957606
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.654033
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6328062
+                },
+                {
+                  "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+                  "file": "CAT-KIT_kitchen-product-codes.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nKitchen Product Codes CAT-KIT\n1. About this list\nDocument ID: CAT-KIT. Edition: June 2025. Owner: Category Team Home. Codes start with KIT. The\nlast two digits show the size in litres or centimetres. Never reuse the code of a product that is no\nlonger sold.\n2. Pans and pots\nCode Name Price Stock site Supplier\nKIT-5120-24 Serra frying pan 24 cm R$ 119 WH-CPQ2 Metalúrgica Pinhal\nKIT-5120-28 Serra frying pan 28 cm R$ 149 WH-CPQ2 Metalúrgica Pinhal\nKIT-5201-05 Barro stock pot 5 l R$ 210 WH-REC1 Olaria Boa Terra\nKIT-5210-05 Barro casserole 5 l R$ 265 WH-REC1 Olaria Boa Terra",
+                  "score": 0.631959
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 153.6,
+            "duration_ms": 3192.5,
+            "detail": {
+              "enough_evidence": true
+            }
+          },
+          {
+            "name": "run_code",
+            "started_ms": 3346.2,
+            "duration_ms": 39.1,
+            "detail": {
+              "attempt": 1,
+              "code": "gmv_march_kitchen = 1334777\norders_march_kitchen = 8265\n\naov_kitchen = gmv_march_kitchen / orders_march_kitchen\nprint(f\"aov_kitchen = R$ {aov_kitchen:.2f}\")\n",
+              "status": "ok",
+              "stdout": "aov_kitchen = R$ 161.50\n",
+              "stderr": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 3385.4,
+            "duration_ms": 736.1,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1979,
+            "output_tokens": 150,
+            "latency_ms": 1053.5,
+            "retries": 1,
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1990,
+            "output_tokens": 73,
+            "latency_ms": 734.2,
+            "retries": 0,
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.65977335
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.65957606
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.654033
+          },
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6328062
+          },
+          {
+            "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+            "file": "CAT-KIT_kitchen-product-codes.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nKitchen Product Codes CAT-KIT\n1. About this list\nDocument ID: CAT-KIT. Edition: June 2025. Owner: Category Team Home. Codes start with KIT. The\nlast two digits show the size in litres or centimetres. Never reuse the code of a product that is no\nlonger sold.\n2. Pans and pots\nCode Name Price Stock site Supplier\nKIT-5120-24 Serra frying pan 24 cm R$ 119 WH-CPQ2 Metalúrgica Pinhal\nKIT-5120-28 Serra frying pan 28 cm R$ 149 WH-CPQ2 Metalúrgica Pinhal\nKIT-5201-05 Barro stock pot 5 l R$ 210 WH-REC1 Olaria Boa Terra\nKIT-5210-05 Barro casserole 5 l R$ 265 WH-REC1 Olaria Boa Terra",
+            "score": 0.631959
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The average order value for kitchen products in March 2025 was R$ 161.50",
+              "citations": [
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": "",
+          "calculation": {
+            "code": "gmv_march_kitchen = 1334777\norders_march_kitchen = 8265\n\naov_kitchen = gmv_march_kitchen / orders_march_kitchen\nprint(f\"aov_kitchen = R$ {aov_kitchen:.2f}\")\n",
+            "output": "aov_kitchen = R$ 161.50",
+            "attempts": 1,
+            "inputs": [
+              {
+                "name": "gmv_march_kitchen",
+                "value": 1334777.0,
+                "file": "REV-2025-03_monthly-review-march.pdf",
+                "page": 1
+              },
+              {
+                "name": "orders_march_kitchen",
+                "value": 8265.0,
+                "file": "REV-2025-03_monthly-review-march.pdf",
+                "page": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "calc-02",
+      "type": "calculation",
+      "question": "What percentage of lighting GMV was refunded in June 2025?",
+      "history": [],
+      "expected_answer": "5.33% (R$ 51,412 / R$ 963,844).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1694.5,
+      "llm_calls": 2,
+      "tokens": 4427,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What percentage of lighting GMV was refunded in June 2025?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 39.9,
+            "detail": {
+              "query": "What percentage of lighting GMV was refunded in June 2025?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.76292586
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.7047529
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.7012272
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6995586
+                },
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.69469047
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 39.9,
+            "duration_ms": 792.8,
+            "detail": {
+              "enough_evidence": true
+            }
+          },
+          {
+            "name": "run_code",
+            "started_ms": 832.7,
+            "duration_ms": 39.9,
+            "detail": {
+              "attempt": 1,
+              "code": "lighting_gmv_june = 963844\nlighting_refunded_june = 51412\n\nrefund_rate = (lighting_refunded_june / lighting_gmv_june) * 100\nprint(f\"lighting_refund_percentage = {refund_rate:.2f}%\")\n",
+              "status": "ok",
+              "stdout": "lighting_refund_percentage = 5.33%\n",
+              "stderr": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 872.6,
+            "duration_ms": 821.9,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2086,
+            "output_tokens": 161,
+            "latency_ms": 791.0,
+            "retries": 0,
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2106,
+            "output_tokens": 74,
+            "latency_ms": 819.5,
+            "retries": 0,
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.76292586
+          },
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.7047529
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.7012272
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6995586
+          },
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.69469047
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The percentage of lighting GMV refunded in June 2025 was 5.33%.",
+              "citations": [
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": "",
+          "calculation": {
+            "code": "lighting_gmv_june = 963844\nlighting_refunded_june = 51412\n\nrefund_rate = (lighting_refunded_june / lighting_gmv_june) * 100\nprint(f\"lighting_refund_percentage = {refund_rate:.2f}%\")\n",
+            "output": "lighting_refund_percentage = 5.33%",
+            "attempts": 1,
+            "inputs": [
+              {
+                "name": "lighting_gmv_june",
+                "value": 963844.0,
+                "file": "REV-2025-06_monthly-review-june.pdf",
+                "page": 1
+              },
+              {
+                "name": "lighting_refunded_june",
+                "value": 51412.0,
+                "file": "REV-2025-06_monthly-review-june.pdf",
+                "page": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "calc-03",
+      "type": "calculation",
+      "question": "What was the total fulfilment cost in April 2025?",
+      "history": [],
+      "expected_answer": "R$ 1,625,000 (R$ 476,000 + R$ 759,000 + R$ 239,000 + R$ 151,000).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "latency_ms": 6774.7,
+      "llm_calls": 2,
+      "tokens": 3768,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What was the total fulfilment cost in April 2025?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 58.3,
+            "detail": {
+              "query": "What was the total fulfilment cost in April 2025?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6237093
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6082941
+                },
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,829\nEmail 4,435\nPhone 3,724\nThe average first response time in chat was 129 seconds in April 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 476,000\nCarriers R$ 759,000\nPackaging R$ 239,000\nWarehouse rent and energy R$ 151,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 0.608178
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 0.6019521
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,308\nEmail 3,687\nPhone 2,658\nThe average first response time in chat was 109 seconds in March 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 473,000\nCarriers R$ 650,000\nPackaging R$ 193,000\nWarehouse rent and energy R$ 96,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 0.5934864
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 58.3,
+            "duration_ms": 5810.9,
+            "detail": {
+              "enough_evidence": true
+            }
+          },
+          {
+            "name": "run_code",
+            "started_ms": 5869.3,
+            "duration_ms": 21.9,
+            "detail": {
+              "attempt": 1,
+              "code": "warehouse_staff_april = 476000\ncarriers_april = 759000\npackaging_april = 239000\nwarehouse_rent_energy_april = 151000\n\ntotal_fulfilment_cost_april = warehouse_staff_april + carriers_april + packaging_april + warehouse_rent_energy_april\nprint(f\"total_fulfilment_cost_april = R$ {total_fulfilment_cost_april:,}\")\n",
+              "status": "ok",
+              "stdout": "total_fulfilment_cost_april = R$ 1,625,000\n",
+              "stderr": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 5891.3,
+            "duration_ms": 883.4,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1691,
+            "output_tokens": 246,
+            "latency_ms": 989.3,
+            "retries": 2,
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1758,
+            "output_tokens": 73,
+            "latency_ms": 881.4,
+            "retries": 0,
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6237093
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6082941
+          },
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,829\nEmail 4,435\nPhone 3,724\nThe average first response time in chat was 129 seconds in April 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 476,000\nCarriers R$ 759,000\nPackaging R$ 239,000\nWarehouse rent and energy R$ 151,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 0.608178
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 0.6019521
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,308\nEmail 3,687\nPhone 2,658\nThe average first response time in chat was 109 seconds in March 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 473,000\nCarriers R$ 650,000\nPackaging R$ 193,000\nWarehouse rent and energy R$ 96,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 0.5934864
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The total fulfilment cost in April 2025 was R$ 1,625,000.",
+              "citations": [
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 2
+                }
+              ]
+            }
+          ],
+          "reason": "",
+          "calculation": {
+            "code": "warehouse_staff_april = 476000\ncarriers_april = 759000\npackaging_april = 239000\nwarehouse_rent_energy_april = 151000\n\ntotal_fulfilment_cost_april = warehouse_staff_april + carriers_april + packaging_april + warehouse_rent_energy_april\nprint(f\"total_fulfilment_cost_april = R$ {total_fulfilment_cost_april:,}\")\n",
+            "output": "total_fulfilment_cost_april = R$ 1,625,000",
+            "attempts": 1,
+            "inputs": [
+              {
+                "name": "warehouse_staff_april",
+                "value": 476000.0,
+                "file": "REV-2025-04_monthly-review-april.pdf",
+                "page": 2
+              },
+              {
+                "name": "carriers_april",
+                "value": 759000.0,
+                "file": "REV-2025-04_monthly-review-april.pdf",
+                "page": 2
+              },
+              {
+                "name": "packaging_april",
+                "value": 239000.0,
+                "file": "REV-2025-04_monthly-review-april.pdf",
+                "page": 2
+              },
+              {
+                "name": "warehouse_rent_energy_april",
+                "value": 151000.0,
+                "file": "REV-2025-04_monthly-review-april.pdf",
+                "page": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "calc-04",
+      "type": "calculation",
+      "question": "By what percentage did total GMV change from January 2025 to June 2025?",
+      "history": [],
+      "expected_answer": "Down 6.64% (from R$ 6,100,063 to R$ 5,694,768).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "latency_ms": 3246.1,
+      "llm_calls": 2,
+      "tokens": 4495,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "By what percentage did total GMV change from January 2025 to June 2025?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 52.2,
+            "detail": {
+              "query": "By what percentage did total GMV change from January 2025 to June 2025?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6856751
+                },
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.68059886
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6785368
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6766957
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.67484933
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 52.2,
+            "duration_ms": 2428.1,
+            "detail": {
+              "enough_evidence": true
+            }
+          },
+          {
+            "name": "run_code",
+            "started_ms": 2480.3,
+            "duration_ms": 21.8,
+            "detail": {
+              "attempt": 1,
+              "code": "gmv_jan = 6100063\ngmv_jun = 5694768\n\nchange = ((gmv_jun - gmv_jan) / gmv_jan) * 100\ndirection = \"decrease\" if change < 0 else \"increase\"\nprint(f\"gmv_change_percent = {change:.2f}%\")\nprint(f\"direction = {direction}\")\n",
+              "status": "ok",
+              "stdout": "gmv_change_percent = -6.64%\ndirection = decrease\n",
+              "stderr": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 2502.2,
+            "duration_ms": 743.9,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2094,
+            "output_tokens": 182,
+            "latency_ms": 2426.4,
+            "retries": 0,
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2138,
+            "output_tokens": 81,
+            "latency_ms": 742.0,
+            "retries": 0,
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6856751
+          },
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.68059886
+          },
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6785368
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6766957
+          },
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.67484933
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The total GMV decreased by 6.64% from January 2025 to June 2025.",
+              "citations": [
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": "",
+          "calculation": {
+            "code": "gmv_jan = 6100063\ngmv_jun = 5694768\n\nchange = ((gmv_jun - gmv_jan) / gmv_jan) * 100\ndirection = \"decrease\" if change < 0 else \"increase\"\nprint(f\"gmv_change_percent = {change:.2f}%\")\nprint(f\"direction = {direction}\")\n",
+            "output": "gmv_change_percent = -6.64%\ndirection = decrease",
+            "attempts": 1,
+            "inputs": [
+              {
+                "name": "gmv_jan",
+                "value": 6100063.0,
+                "file": "REV-2025-01_monthly-review-january.pdf",
+                "page": 1
+              },
+              {
+                "name": "gmv_jun",
+                "value": 5694768.0,
+                "file": "REV-2025-06_monthly-review-june.pdf",
+                "page": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "calc-05",
+      "type": "calculation",
+      "question": "How many kitchen orders were placed in the first three months of 2025 in total?",
+      "history": [],
+      "expected_answer": "26,925 (9,825 + 8,835 + 8,265).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 47358.1,
+      "llm_calls": 2,
+      "tokens": 4462,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How many kitchen orders were placed in the first three months of 2025 in total?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 53.1,
+            "detail": {
+              "query": "How many kitchen orders were placed in the first three months of 2025 in total?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.63593
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6244209
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.59701836
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.59516466
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.58833826
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 53.1,
+            "duration_ms": 46047.8,
+            "detail": {
+              "enough_evidence": true
+            }
+          },
+          {
+            "name": "run_code",
+            "started_ms": 46100.9,
+            "duration_ms": 40.0,
+            "detail": {
+              "attempt": 1,
+              "code": "kitchen_orders_jan = 9825\nkitchen_orders_feb = 8835\nkitchen_orders_mar = 8265\n\ntotal_kitchen_orders = kitchen_orders_jan + kitchen_orders_feb + kitchen_orders_mar\nprint(f\"total_kitchen_orders = {total_kitchen_orders}\")\n",
+              "status": "ok",
+              "stdout": "total_kitchen_orders = 26925\n",
+              "stderr": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 46141.0,
+            "duration_ms": 1217.1,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2088,
+            "output_tokens": 186,
+            "latency_ms": 1780.7,
+            "retries": 1,
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2108,
+            "output_tokens": 80,
+            "latency_ms": 904.3,
+            "retries": 0,
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.63593
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6244209
+          },
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.59701836
+          },
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.59516466
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.58833826
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "A total of 26,925 kitchen orders were placed in the first three months of 2025.",
+              "citations": [
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": "",
+          "calculation": {
+            "code": "kitchen_orders_jan = 9825\nkitchen_orders_feb = 8835\nkitchen_orders_mar = 8265\n\ntotal_kitchen_orders = kitchen_orders_jan + kitchen_orders_feb + kitchen_orders_mar\nprint(f\"total_kitchen_orders = {total_kitchen_orders}\")\n",
+            "output": "total_kitchen_orders = 26925",
+            "attempts": 1,
+            "inputs": [
+              {
+                "name": "kitchen_orders_jan",
+                "value": 9825.0,
+                "file": "REV-2025-01_monthly-review-january.pdf",
+                "page": 1
+              },
+              {
+                "name": "kitchen_orders_feb",
+                "value": 8835.0,
+                "file": "REV-2025-02_monthly-review-february.pdf",
+                "page": 1
+              },
+              {
+                "name": "kitchen_orders_mar",
+                "value": 8265.0,
+                "file": "REV-2025-03_monthly-review-march.pdf",
+                "page": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "calc-06",
+      "type": "calculation",
+      "question": "What share of all support contacts in May 2025 came through chat?",
+      "history": [],
+      "expected_answer": "64.6% (13,210 of 20,434).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 3946.4,
+      "llm_calls": 2,
+      "tokens": 2398,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What share of all support contacts in May 2025 came through chat?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 56.3,
+            "detail": {
+              "query": "What share of all support contacts in May 2025 came through chat?",
+              "passages": [
+                {
+                  "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+                  "file": "HBK-SUP_support-handbook.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Difficult conversations\nStay calm, repeat the problem in your own words and offer the next step. If a customer makes\nthreats, end the conversation and tell your team lead. After a threatening call the agent takes a\n15-minute break, which counts as working time.\n7. Opening hours\nPhone support is open from 08:00 to 20:00 on weekdays and from 09:00 to 15:00 on Saturdays. Chat\nis open every day from 07:00 to 23:00. On public holidays only chat is open.\n8. Languages\nSupport is offered in Portuguese and Spanish. English messages are answered by email only.",
+                  "score": 0.5806705
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 0.55977106
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p3#1",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 3,
+                  "text": "in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later.\nQuestions about this review go to the channel of Finance Operations. Please name the table and the\nrow. Screenshots without a page number are hard to follow.",
+                  "score": 0.55630416
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p3#1",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 3,
+                  "text": "in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later.\nQuestions about this review go to the channel of Finance Operations. Please name the table and the\nrow. Screenshots without a page number are hard to follow.",
+                  "score": 0.55630416
+                },
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p3#1",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 3,
+                  "text": "who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later.\nQuestions about this review go to the channel of Finance Operations. Please name the table and the\nrow. Screenshots without a page number are hard to follow.",
+                  "score": 0.5499252
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 56.3,
+            "duration_ms": 3128.9,
+            "detail": {
+              "enough_evidence": true
+            }
+          },
+          {
+            "name": "run_code",
+            "started_ms": 3185.3,
+            "duration_ms": 40.0,
+            "detail": {
+              "attempt": 1,
+              "code": "chat_contacts = 13210\nemail_contacts = 4688\nphone_contacts = 2536\n\ntotal_contacts = chat_contacts + email_contacts + phone_contacts\nshare = (chat_contacts / total_contacts) * 100\nprint(f\"chat_share_percent = {share:.2f}%\")\n",
+              "status": "ok",
+              "stdout": "chat_share_percent = 64.65%\n",
+              "stderr": ""
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 3225.4,
+            "duration_ms": 721.0,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1053,
+            "output_tokens": 190,
+            "latency_ms": 1133.6,
+            "retries": 1,
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1078,
+            "output_tokens": 77,
+            "latency_ms": 718.9,
+            "retries": 0,
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+            "file": "HBK-SUP_support-handbook.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Difficult conversations\nStay calm, repeat the problem in your own words and offer the next step. If a customer makes\nthreats, end the conversation and tell your team lead. After a threatening call the agent takes a\n15-minute break, which counts as working time.\n7. Opening hours\nPhone support is open from 08:00 to 20:00 on weekdays and from 09:00 to 15:00 on Saturdays. Chat\nis open every day from 07:00 to 23:00. On public holidays only chat is open.\n8. Languages\nSupport is offered in Portuguese and Spanish. English messages are answered by email only.",
+            "score": 0.5806705
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 0.55977106
+          },
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p3#1",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 3,
+            "text": "in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later.\nQuestions about this review go to the channel of Finance Operations. Please name the table and the\nrow. Screenshots without a page number are hard to follow.",
+            "score": 0.55630416
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p3#1",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 3,
+            "text": "in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later.\nQuestions about this review go to the channel of Finance Operations. Please name the table and the\nrow. Screenshots without a page number are hard to follow.",
+            "score": 0.55630416
+          },
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p3#1",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 3,
+            "text": "who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later.\nQuestions about this review go to the channel of Finance Operations. Please name the table and the\nrow. Screenshots without a page number are hard to follow.",
+            "score": 0.5499252
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The share of support contacts that came through chat in May 2025 was 64.65%.",
+              "citations": [
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 2
+                }
+              ]
+            }
+          ],
+          "reason": "",
+          "calculation": {
+            "code": "chat_contacts = 13210\nemail_contacts = 4688\nphone_contacts = 2536\n\ntotal_contacts = chat_contacts + email_contacts + phone_contacts\nshare = (chat_contacts / total_contacts) * 100\nprint(f\"chat_share_percent = {share:.2f}%\")\n",
+            "output": "chat_share_percent = 64.65%",
+            "attempts": 1,
+            "inputs": [
+              {
+                "name": "chat_contacts",
+                "value": 13210.0,
+                "file": "REV-2025-05_monthly-review-may.pdf",
+                "page": 2
+              },
+              {
+                "name": "email_contacts",
+                "value": 4688.0,
+                "file": "REV-2025-05_monthly-review-may.pdf",
+                "page": 2
+              },
+              {
+                "name": "phone_contacts",
+                "value": 2536.0,
+                "file": "REV-2025-05_monthly-review-may.pdf",
+                "page": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+data/raw/
+CLAUDE.local.md
+.claude/settings.local.json
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local working files
+.cache/
+runs/
+docker-compose.override.yml
+
+# Written again by every `next dev`
+frontend/AGENTS.md

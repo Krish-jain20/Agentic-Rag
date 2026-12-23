@@ -1,0 +1,44 @@
+{
+  "answers": [
+    {
+      "id": "dev-b3",
+      "label": "Reading only",
+      "built": "A development version: it can search and read, but it cannot calculate or follow a conversation.",
+      "answers": "2026-12-23-7ececf9-dev-b3.json"
+    },
+    {
+      "id": "base-v1",
+      "label": "Base",
+      "built": "The complete base system: a router, a reading agent, a calculating agent and follow-up questions.",
+      "answers": "2026-12-23-d11753f-base-v1.json"
+    }
+  ],
+  "retrieval": [
+    { "label": "Meaning only (dense)", "file": "2026-12-23-c52b813-base-retrieval.json" },
+    { "label": "+ exact words (hybrid)", "file": "2026-12-23-522ece5-u10-fixed-order-hybrid-retrieval.json" },
+    { "label": "+ reranking", "file": "2026-12-23-522ece5-u10-fixed-order-rerank-retrieval.json" }
+  ],
+  "examples": [
+    { "file": "2026-12-23-d11753f-base-v1.json", "ids": ["similar-02", "calc-04", "follow-01", "version-02"] },
+    { "file": "2026-12-23-f1b2a2b-u11-sql.json", "ids": ["sql-04"] },
+    { "file": "2026-12-23-ca54263-u6-live.json", "ids": ["multi-03"] },
+    { "file": "2026-12-23-d11753f-base-v1.json", "ids": ["code-03", "none-02"] }
+  ],
+  "traces": [
+    { "label": "Current version", "file": "2026-12-23-ca54263-u6-live-trace.json" },
+    { "label": "Base", "file": "2026-12-23-ca54263-base-v1-trace.json" }
+  ],
+  "fallback": "2026-12-23-072b78c-u7-fallback.json",
+  "speed": "2026-12-23-ce4749c-u9-speed.json",
+  "ranks": "2026-12-23-c58f770-pipeline.json",
+  "guard": "2026-12-23-3564e4b-u8-guard.json",
+  "attacks": null,
+  "upgrades": [
+    { "name": "Planner and second search", "asks": "Questions with several parts, right by code", "before": ["2026-12-23-9e7b2f5-u5-before.json", "multi_part"], "after": ["2026-12-23-bc9b35e-u3-again.json", "multi_part"] },
+    { "name": "Second search", "asks": "Questions without an answer, still refused", "before": null, "after": ["2026-12-23-bc9b35e-u3-again.json", "correct_refusals"] },
+    { "name": "Claim check", "asks": "Claims with a wrong page, noticed", "before": null, "after": ["2026-12-23-0d81762-u4-fast-claims.json", "wrong_page_caught"] },
+    { "name": "Claim check", "asks": "Claims with a changed number, noticed", "before": null, "after": ["2026-12-23-0d81762-u4-fast-claims.json", "wrong_number_caught"] },
+    { "name": "Claim check", "asks": "Real claims that got a warning, fewer is better", "before": ["2026-12-23-acf89b9-u4-claims.json", "saved_claims_flagged"], "after": ["2026-12-23-0d81762-u4-fast-claims.json", "saved_claims_flagged"] },
+    { "name": "Order database", "asks": "SQL questions right by code. The sixth is not measured yet", "before": null, "after": ["2026-12-23-f1b2a2b-u11-sql.json", "correct_by_code"] }
+  ]
+}

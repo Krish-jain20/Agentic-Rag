@@ -1,0 +1,398 @@
+{
+  "version": "u9-speed",
+  "created": "2026-12-23T13:53:56+00:00",
+  "git_sha": "ce4749c",
+  "kind": "speed",
+  "dataset": "v1_40",
+  "config": {
+    "llm_model": "gemini/gemini-3.5-flash-lite",
+    "llm_fallback_model": "gemini/gemini-3.1-flash-lite",
+    "llm_cache": false
+  },
+  "metrics": {
+    "questions": 5,
+    "first_words_ms_p50": 2796.2,
+    "finished_ms_p50": 5588.3,
+    "first_words_earlier_p50": 0.135,
+    "repeated_ms_p50": 6.6,
+    "repeated_ms_max": 8.7,
+    "repeated_answers_are_the_same": true,
+    "correct_by_code": "5/5",
+    "llm_calls_total": 13
+  },
+  "questions": [
+    {
+      "id": "fact-02",
+      "question": "What bonus does a customer get when they take store credit instead of money, and when does the credit expire?",
+      "correct_by_code": true,
+      "first_words_ms": 2796.2,
+      "finished_ms": 3114.0,
+      "repeated_ms": 8.7,
+      "repeated_was_saved": true,
+      "repeated_is_the_same": true,
+      "llm_calls": 2,
+      "models": [
+        "gemini/gemini-3.5-flash-lite"
+      ],
+      "retries": 0,
+      "run": null,
+      "note": "These times were printed by the run on commit db17c55, which stopped at the fifth question before it wrote its file. The run itself was lost."
+    },
+    {
+      "id": "code-01",
+      "question": "What is the price of LUM-3301-B?",
+      "correct_by_code": true,
+      "first_words_ms": 2035.5,
+      "finished_ms": 2354.2,
+      "repeated_ms": 6.2,
+      "repeated_was_saved": true,
+      "repeated_is_the_same": true,
+      "llm_calls": 2,
+      "models": [
+        "gemini/gemini-3.5-flash-lite"
+      ],
+      "retries": 0,
+      "run": null,
+      "note": "These times were printed by the run on commit db17c55, which stopped at the fifth question before it wrote its file. The run itself was lost."
+    },
+    {
+      "id": "calc-01",
+      "question": "What was the average order value for kitchen products in March 2025?",
+      "correct_by_code": true,
+      "first_words_ms": 2661.0,
+      "finished_ms": 6264.2,
+      "repeated_ms": 6.6,
+      "repeated_was_saved": true,
+      "repeated_is_the_same": true,
+      "llm_calls": 4,
+      "models": [
+        "gemini/gemini-3.5-flash-lite"
+      ],
+      "retries": 0,
+      "run": null,
+      "note": "These times were printed by the run on commit db17c55, which stopped at the fifth question before it wrote its file. The run itself was lost."
+    },
+    {
+      "id": "similar-01",
+      "question": "How many days after delivery does a premium seller get paid?",
+      "correct_by_code": true,
+      "first_words_ms": 5248.0,
+      "finished_ms": 5588.3,
+      "repeated_ms": 5.7,
+      "repeated_was_saved": true,
+      "repeated_is_the_same": true,
+      "llm_calls": 2,
+      "models": [
+        "gemini/gemini-3.5-flash-lite"
+      ],
+      "retries": 0,
+      "run": null,
+      "note": "These times were printed by the run on commit db17c55, which stopped at the fifth question before it wrote its file. The run itself was lost."
+    },
+    {
+      "id": "version-01",
+      "question": "From which order value is standard shipping free today, and what was the limit under the 2023 version?",
+      "correct_by_code": true,
+      "first_words_ms": 6542.3,
+      "finished_ms": 9100.3,
+      "repeated_ms": 8.4,
+      "repeated_was_saved": true,
+      "repeated_is_the_same": true,
+      "llm_calls": 3,
+      "models": [
+        "gemini/gemini-3.5-flash-lite"
+      ],
+      "retries": 0,
+      "run": {
+        "question": "From which order value is standard shipping free today, and what was the limit under the 2023 version?",
+        "full_question": "From which order value is standard shipping free today, and what was the limit under the 2023 version?",
+        "route": "retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 10.8,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "plan",
+            "started_ms": 12.2,
+            "duration_ms": 1486.3,
+            "detail": {
+              "steps": [
+                {
+                  "agent": "retrieval",
+                  "question": "From which order value is standard shipping free today?"
+                },
+                {
+                  "agent": "retrieval",
+                  "question": "What was the free standard shipping order value limit under the 2023 version?"
+                }
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 1519.0,
+            "duration_ms": 1072.6,
+            "detail": {
+              "query": "From which order value is standard shipping free today?",
+              "passages": [
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 2 (2025)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 2. Effective from 1 April 2025. Owner: Logistics. This version\nreplaces version 1 from April 2023.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 6 to 9 working days By weight and distance\nStandard 3 to 5 working days By weight and distance\nExpress 1 working day Standard price plus R$ 29\n2. Free shipping\nStandard shipping is free for orders of R$ 249 or more. The limit is checked after discounts. Items\nabove 25 kg are never included in free shipping.\n3. Handling time\nSellers must hand parcels to the carrier within 2 working days of payment approval. Pre-order items\nfollow the date shown on the product page. Premium sellers have a shorter limit, set in their\nagreement.",
+                  "score": 2.266815185546875
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+                  "score": 1.855961561203003
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 215 and has a voucher of R$ 20. The value after the discount is R$ 195,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a wardrobe of 42 kg and a lamp. The wardrobe is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within three working days. If the parcel is found, the carrier gives a new delivery date.\nIf it is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper. Do not use old boxes with another carrier's label. Put the packing list on top of the items. Seal\nthe box with two strips of tape, one along the opening and one across it. Fragile items need a sticker\non two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe",
+                  "score": -1.0564732551574707
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 260 and has a voucher of R$ 20. The value after the discount is R$ 240,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a bookcase of 28 kg and a lamp. The bookcase is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within two working days. If the parcel is found, the carrier gives a new delivery date. If\nit is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper; plastic filling is no longer used. Put the packing list on top of the items. Seal the box with two\nstrips of tape, one along the opening and one across it. Fragile items need a sticker on two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe carrier tries twice",
+                  "score": -1.1818972826004028
+                },
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+                  "score": -2.537550449371338
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 2591.9,
+            "duration_ms": 4529.0,
+            "detail": {
+              "first_words_ms": 6517.1,
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 7124.6,
+            "duration_ms": 664.9,
+            "detail": {
+              "query": "What was the free standard shipping order value limit under the 2023 version?",
+              "passages": [
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 2 (2025)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 2. Effective from 1 April 2025. Owner: Logistics. This version\nreplaces version 1 from April 2023.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 6 to 9 working days By weight and distance\nStandard 3 to 5 working days By weight and distance\nExpress 1 working day Standard price plus R$ 29\n2. Free shipping\nStandard shipping is free for orders of R$ 249 or more. The limit is checked after discounts. Items\nabove 25 kg are never included in free shipping.\n3. Handling time\nSellers must hand parcels to the carrier within 2 working days of payment approval. Pre-order items\nfollow the date shown on the product page. Premium sellers have a shorter limit, set in their\nagreement.",
+                  "score": 5.499517440795898
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+                  "score": 5.160644054412842
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 215 and has a voucher of R$ 20. The value after the discount is R$ 195,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a wardrobe of 42 kg and a lamp. The wardrobe is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within three working days. If the parcel is found, the carrier gives a new delivery date.\nIf it is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper. Do not use old boxes with another carrier's label. Put the packing list on top of the items. Seal\nthe box with two strips of tape, one along the opening and one across it. Fragile items need a sticker\non two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe",
+                  "score": -2.432025671005249
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 260 and has a voucher of R$ 20. The value after the discount is R$ 240,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a bookcase of 28 kg and a lamp. The bookcase is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within two working days. If the parcel is found, the carrier gives a new delivery date. If\nit is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper; plastic filling is no longer used. Put the packing list on top of the items. Seal the box with two\nstrips of tape, one along the opening and one across it. Fragile items need a sticker on two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe carrier tries twice",
+                  "score": -2.863481044769287
+                },
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nStandard Seller Agreement AGR-STD\n1. Parties and start\nAgreement type: AGR-STD, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the standard plan. It starts when the seller accepts it in the seller portal.\n2. Commission and fees\nThe standard commission is 14% of the item price. Commission is not charged on shipping. There is\nno monthly fee on the standard plan. A listing is free for the first 500 products; each further group of\n100 costs R$ 15 per month.\n3. Payment to the seller\nPayouts are made 14 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nThe seller follows the handling time in the shipping policy POL-SHP-007. The seller may cancel at\nmost 3% of orders in a calendar month.",
+                  "score": -2.8860106468200684
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 7789.7,
+            "duration_ms": 986.6,
+            "detail": {
+              "first_words_ms": 8671.2,
+              "outcome": "answered"
+            }
+          },
+          {
+            "name": "check_claims",
+            "started_ms": 8779.5,
+            "duration_ms": 290.0,
+            "detail": {
+              "verdicts": [
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": null
+                },
+                {
+                  "supported": true,
+                  "reason": "",
+                  "entailment": 0.9895
+                }
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "plan",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 526,
+            "output_tokens": 84,
+            "latency_ms": 1483.4,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 1483.4
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2238,
+            "output_tokens": 64,
+            "latency_ms": 4525.3,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 4525.3
+              }
+            ],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2029,
+            "output_tokens": 76,
+            "latency_ms": 984.5,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "tries": [
+              {
+                "model": "gemini/gemini-3.5-flash-lite",
+                "problem": "",
+                "latency_ms": 984.5
+              }
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+            "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 2 (2025)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 2. Effective from 1 April 2025. Owner: Logistics. This version\nreplaces version 1 from April 2023.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 6 to 9 working days By weight and distance\nStandard 3 to 5 working days By weight and distance\nExpress 1 working day Standard price plus R$ 29\n2. Free shipping\nStandard shipping is free for orders of R$ 249 or more. The limit is checked after discounts. Items\nabove 25 kg are never included in free shipping.\n3. Handling time\nSellers must hand parcels to the carrier within 2 working days of payment approval. Pre-order items\nfollow the date shown on the product page. Premium sellers have a shorter limit, set in their\nagreement.",
+            "score": 2.266815185546875
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+            "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+            "score": 1.855961561203003
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#0",
+            "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 215 and has a voucher of R$ 20. The value after the discount is R$ 195,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a wardrobe of 42 kg and a lamp. The wardrobe is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within three working days. If the parcel is found, the carrier gives a new delivery date.\nIf it is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper. Do not use old boxes with another carrier's label. Put the packing list on top of the items. Seal\nthe box with two strips of tape, one along the opening and one across it. Fragile items need a sticker\non two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe",
+            "score": -1.0564732551574707
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#0",
+            "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 260 and has a voucher of R$ 20. The value after the discount is R$ 240,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a bookcase of 28 kg and a lamp. The bookcase is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within two working days. If the parcel is found, the carrier gives a new delivery date. If\nit is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper; plastic filling is no longer used. Put the packing list on top of the items. Seal the box with two\nstrips of tape, one along the opening and one across it. Fragile items need a sticker on two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe carrier tries twice",
+            "score": -1.1818972826004028
+          },
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+            "score": -2.537550449371338
+          },
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nStandard Seller Agreement AGR-STD\n1. Parties and start\nAgreement type: AGR-STD, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the standard plan. It starts when the seller accepts it in the seller portal.\n2. Commission and fees\nThe standard commission is 14% of the item price. Commission is not charged on shipping. There is\nno monthly fee on the standard plan. A listing is free for the first 500 products; each further group of\n100 costs R$ 15 per month.\n3. Payment to the seller\nPayouts are made 14 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nThe seller follows the handling time in the shipping policy POL-SHP-007. The seller may cancel at\nmost 3% of orders in a calendar month.",
+            "score": -2.8860106468200684
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "Standard shipping is free for orders of R$ 249 or more.",
+              "citations": [
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            },
+            {
+              "text": "Standard shipping is free for orders of R$ 199 or more under the 2023 version.",
+              "citations": [
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 1
+                }
+              ],
+              "supported": true,
+              "warning": ""
+            }
+          ],
+          "reason": "",
+          "calculation": null
+        }
+      }
+    }
+  ]
+}

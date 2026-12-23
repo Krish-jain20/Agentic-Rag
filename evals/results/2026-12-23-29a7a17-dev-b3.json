@@ -1,0 +1,2268 @@
+{
+  "version": "dev-b3",
+  "created": "2026-12-23T10:45:23+00:00",
+  "git_sha": "29a7a17",
+  "kind": "answers",
+  "dataset": "v1_40",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunk_tokens": 400,
+    "chunk_overlap": 50,
+    "llm_model": "gemini/gemini-3.5-flash-lite",
+    "llm_cache": true,
+    "top_k": 5
+  },
+  "metrics": {
+    "correct_by_code": "8/34",
+    "correct_by_hand": "Not graded yet",
+    "faithful_by_hand": "Not graded yet",
+    "correct_refusals": "2/6",
+    "wrong_refusals": "2/28",
+    "errors": 24,
+    "latency_ms_p50": null,
+    "latency_ms_p95": null,
+    "llm_calls_total": 10,
+    "llm_calls_per_question": 0.29,
+    "tokens_per_question": 503,
+    "by_type": {
+      "single_fact": "2/8",
+      "calculation": "0/6",
+      "follow_up": "0/4",
+      "unanswerable": "2/6",
+      "exact_code": "1/3",
+      "similar_documents": "1/2",
+      "multi_part": "1/3",
+      "old_vs_new": "1/2"
+    }
+  },
+  "questions": [
+    {
+      "id": "fact-01",
+      "type": "single_fact",
+      "question": "How many days after a trip ends can I still send my expense claim?",
+      "history": [],
+      "expected_answer": "20 calendar days.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 43.0,
+      "llm_calls": 1,
+      "tokens": 1314,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How many days after a trip ends can I still send my expense claim?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 41.7,
+            "detail": {
+              "query": "How many days after a trip ends can I still send my expense claim?",
+              "passages": [
+                {
+                  "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+                  "file": "POL-TRV-005_travel-and-expenses.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Claiming expenses\nClaims must be sent within 20 calendar days after the trip ends. Every claim above R$ 30 needs a\nreceipt. A photo of the receipt is enough. Late claims need a written reason and are paid only if the\ndirector agrees.\n5. Using your own car\nPrivate car use is paid at R$ 1.15 per kilometre. Parking and tolls are paid separately with a receipt.\nFines are never paid back.\n6. Working with sellers\nMeals with sellers are allowed when the names of all guests are on the claim. Gifts to sellers are\nlimited to R$ 100 per person per year.",
+                  "score": 0.7512142
+                },
+                {
+                  "chunk_id": "POL-REF-021_refund-policy.pdf#p3#1",
+                  "file": "POL-REF-021_refund-policy.pdf",
+                  "page": 3,
+                  "text": "codes, amounts that do not match the item, and several refunds to the same bank account. A wrong\ncode is corrected and the agent is told. Suspected fraud is reported to the head of Finance\nOperations on the same day and is not discussed in the team channel.\nRefunds for orders older than 180 days are always checked by a person, because the original card\nmay no longer exist. The customer is told that this can add three working days.",
+                  "score": 0.6907105
+                },
+                {
+                  "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#1",
+                  "file": "POL-PAY-018_payment-methods.pdf",
+                  "page": 3,
+                  "text": "number\nof instalments is taken from the card payment. Vouchers are shown on their own line. Values are\nshown in reais and never converted. When a report compares two periods, it must say whether\nchargebacks have already been taken out, because they arrive up to ninety days after the order.",
+                  "score": 0.68652844
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not part of the first decision answers within three working days. During this time the\namount is held back and is not paid to either side. If both sides still disagree, they try to find a solution\nin a call with a mediator. The law of Brazil applies.",
+                  "score": 0.6838515
+                },
+                {
+                  "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+                  "file": "POL-TRV-005_travel-and-expenses.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee stays two nights in Recife, a capital city, for R$ 400 per night. This is inside the\nhotel limit. Dinner costs R$ 90 and lunch R$ 50 on the same day, so R$ 10 of the meals are not paid\nback.\nCase B. An employee visits a seller in Campinas, which is not a capital city, and finds only a hotel for\nR$ 350. The travel desk confirms in writing that no cheaper room was free. The higher price is then\npaid in full.\nCase C. A trip was planned for R$ 3,900 and ends up at R$ 4,300 because of a changed flight. The\ndirector approves the extra cost after the trip, with the reason on the claim.\nCase D. An employee adds two private days to a work trip. The company pays the travel cost that the\nwork trip alone would have had. The private nights and meals are not part of the claim.\n8. Steps for a claim\nOpen the expense tool and create one claim per trip. Add each receipt with its date and type. Choose\nthe city, so that the tool can compare the amount with the daily limit. Write one sentence for every\namount above the limit. Send the claim to your manager, who checks the purpose of the trip. Finance\nthen checks the receipts and pays with the next salary run.\nReceipts in another language need a short translation of the main words. A card statement is not a\nreceipt, because it does not show what was bought. When a receipt is lost, write a note with the\nplace, the date and the amount. This is accepted twice per year.\n9. Staying safe\nSend your travel plan to your manager. Do not work on customer data in trains or cafés where others\ncan see the screen. If a trip becomes unsafe because of weather or strikes, change the booking first\nand ask for approval later. The",
+                  "score": 0.67681265
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 41.8,
+            "duration_ms": 1.2,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1251,
+            "output_tokens": 63,
+            "latency_ms": 1142.5,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+            "file": "POL-TRV-005_travel-and-expenses.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Claiming expenses\nClaims must be sent within 20 calendar days after the trip ends. Every claim above R$ 30 needs a\nreceipt. A photo of the receipt is enough. Late claims need a written reason and are paid only if the\ndirector agrees.\n5. Using your own car\nPrivate car use is paid at R$ 1.15 per kilometre. Parking and tolls are paid separately with a receipt.\nFines are never paid back.\n6. Working with sellers\nMeals with sellers are allowed when the names of all guests are on the claim. Gifts to sellers are\nlimited to R$ 100 per person per year.",
+            "score": 0.7512142
+          },
+          {
+            "chunk_id": "POL-REF-021_refund-policy.pdf#p3#1",
+            "file": "POL-REF-021_refund-policy.pdf",
+            "page": 3,
+            "text": "codes, amounts that do not match the item, and several refunds to the same bank account. A wrong\ncode is corrected and the agent is told. Suspected fraud is reported to the head of Finance\nOperations on the same day and is not discussed in the team channel.\nRefunds for orders older than 180 days are always checked by a person, because the original card\nmay no longer exist. The customer is told that this can add three working days.",
+            "score": 0.6907105
+          },
+          {
+            "chunk_id": "POL-PAY-018_payment-methods.pdf#p3#1",
+            "file": "POL-PAY-018_payment-methods.pdf",
+            "page": 3,
+            "text": "number\nof instalments is taken from the card payment. Vouchers are shown on their own line. Values are\nshown in reais and never converted. When a report compares two periods, it must say whether\nchargebacks have already been taken out, because they arrive up to ninety days after the order.",
+            "score": 0.68652844
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 3,
+            "text": "least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not part of the first decision answers within three working days. During this time the\namount is held back and is not paid to either side. If both sides still disagree, they try to find a solution\nin a call with a mediator. The law of Brazil applies.",
+            "score": 0.6838515
+          },
+          {
+            "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+            "file": "POL-TRV-005_travel-and-expenses.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee stays two nights in Recife, a capital city, for R$ 400 per night. This is inside the\nhotel limit. Dinner costs R$ 90 and lunch R$ 50 on the same day, so R$ 10 of the meals are not paid\nback.\nCase B. An employee visits a seller in Campinas, which is not a capital city, and finds only a hotel for\nR$ 350. The travel desk confirms in writing that no cheaper room was free. The higher price is then\npaid in full.\nCase C. A trip was planned for R$ 3,900 and ends up at R$ 4,300 because of a changed flight. The\ndirector approves the extra cost after the trip, with the reason on the claim.\nCase D. An employee adds two private days to a work trip. The company pays the travel cost that the\nwork trip alone would have had. The private nights and meals are not part of the claim.\n8. Steps for a claim\nOpen the expense tool and create one claim per trip. Add each receipt with its date and type. Choose\nthe city, so that the tool can compare the amount with the daily limit. Write one sentence for every\namount above the limit. Send the claim to your manager, who checks the purpose of the trip. Finance\nthen checks the receipts and pays with the next salary run.\nReceipts in another language need a short translation of the main words. A card statement is not a\nreceipt, because it does not show what was bought. When a receipt is lost, write a note with the\nplace, the date and the amount. This is accepted twice per year.\n9. Staying safe\nSend your travel plan to your manager. Do not work on customer data in trains or cafés where others\ncan see the screen. If a trip becomes unsafe because of weather or strikes, change the booking first\nand ask for approval later. The",
+            "score": 0.67681265
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "Claims must be sent within 20 calendar days after the trip ends.",
+              "citations": [
+                {
+                  "chunk_id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+                  "file": "POL-TRV-005_travel-and-expenses.pdf",
+                  "page": 2
+                }
+              ]
+            }
+          ],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "fact-02",
+      "type": "single_fact",
+      "question": "What bonus does a customer get when they take store credit instead of money, and when does the credit expire?",
+      "history": [],
+      "expected_answer": "A 5% bonus. The credit expires after 18 months.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What bonus does a customer get when they take store credit instead of money, and when does the credit expire?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "fact-03",
+      "type": "single_fact",
+      "question": "How long is a boleto valid after it is issued?",
+      "history": [],
+      "expected_answer": "3 calendar days.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How long is a boleto valid after it is issued?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "fact-04",
+      "type": "single_fact",
+      "question": "For how long do we keep support chat transcripts?",
+      "history": [],
+      "expected_answer": "24 months, then they are deleted.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "For how long do we keep support chat transcripts?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "fact-05",
+      "type": "single_fact",
+      "question": "Who has to approve a refund of R$ 2,000?",
+      "history": [],
+      "expected_answer": "A team lead (they approve refunds from R$ 500.01 to R$ 3,000).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Who has to approve a refund of R$ 2,000?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "fact-06",
+      "type": "single_fact",
+      "question": "What was the root cause of the card payment outage in March 2025?",
+      "history": [],
+      "expected_answer": "The client certificate for the payment gateway had expired.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 40.8,
+      "llm_calls": 1,
+      "tokens": 2014,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What was the root cause of the card payment outage in March 2025?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 39.9,
+            "detail": {
+              "query": "What was the root cause of the card payment outage in March 2025?",
+              "passages": [
+                {
+                  "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+                  "file": "INC-2025-0312_payment-gateway-outage.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nIncident Note INC-2025-0312: payment gateway outage\nSummary\nIncident ID: INC-2025-0312. Date: 12 March 2025. Severity: 1. Incident lead: Renata Coelho.\nCard payments failed for 94 minutes, from 14:06 to 15:40. Pix and boleto kept working. 1,870 orders\ncould not be completed during the outage. About 640 of these customers came back and paid within\n24 hours.\nWhat happened\nAt 14:06 the payment provider refused every card request with the error code PGW-4031. The on-call\nengineer first suspected a provider outage, because the error came from the provider's side. At 14:50\nthe provider confirmed that its service was healthy and that our requests were signed with an old\ncertificate.\nRoot cause\nThe client certificate for the payment gateway had expired. The renewal reminder was sent to a\nmailbox that nobody had read since a team change in November 2024. The certificate was not in the\nshared expiry calendar.",
+                  "score": 0.70855343
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6282324
+                },
+                {
+                  "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p2#0",
+                  "file": "INC-2025-0312_payment-gateway-outage.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\nTimeline\nTime Event\n14:06 First card payment refused\n14:11 Alert reaches the on-call engineer\n14:50 Provider confirms a certificate problem on our side\n15:32 New certificate installed\n15:40 Card payments back to normal\nActions\n Add every certificate to the shared expiry calendar. Owner: Platform. Done on 21 March 2025.\n Alert 30 days and 7 days before any certificate expires. Owner: Platform. Done on 28 March 2025.\n Move renewal messages to the platform team channel. Owner: Platform. Done on 14 March 2025.\n Show a clear message at checkout that suggests Pix when cards fail. Owner: Checkout. Planned\nfor the second quarter.",
+                  "score": 0.61230385
+                },
+                {
+                  "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p1#0",
+                  "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nIncident Note INC-2025-0419: warehouse scanner\nfailure\nSummary\nIncident ID: INC-2025-0419. Date: 19 April 2025. Severity: 2. Incident lead: Paulo Teixeira.\nHandheld scanners stopped working at the Campinas warehouse (site code WH-CPQ2). The other\nwarehouses were not affected. 4,260 parcels left one day late.\nWhat happened\nScanners were updated during the night shift. At 05:30 the morning team could log in but could not\nconfirm picks. Staff moved to paper lists at 06:15, which kept about one third of the normal speed.\nThe scanners worked again at 13:20.\nRoot cause\nScanner firmware 7.2.1 could not read labels printed in the older Code 39 format. The test site had\nonly new labels, so the test before the update did not find the problem.",
+                  "score": 0.6101792
+                },
+                {
+                  "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+                  "file": "INC-2025-0312_payment-gateway-outage.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\nHow customers were affected\nCustomers saw a short message that the card was refused. Many tried a second card, which also\nfailed. The support team received the first chat at 14:09. By 15:00 the waiting time in chat was above\nten minutes. Agents were told to suggest Pix, but the first message with this advice was sent only at\n14:35, because nobody was sure whether Pix was safe to use.\nSome customers were afraid that they had paid twice. The payment team checked all card requests\nfrom the afternoon. No card was charged, because the provider refused the requests before any\nmoney moved. A message with this information was sent to all affected customers on the next\nmorning.\nWhat went well\nThe alert worked and reached the right person within five minutes. The status page was updated\nevery twenty minutes. The provider answered the phone quickly and shared its own log. The new\ncertificate could be installed without stopping the shop, so other payment methods were never\ninterrupted.\nWhat did not go well\nWe lost time because we looked for the fault at the provider first. The error text said that the request\nwas not trusted, which points to a certificate, but the runbook did not explain this code. The person\nwho had renewed the certificate last year had moved to another team. The access rights for the\ncertificate store had to be requested during the incident, which took eleven minutes.\nQuestions for the review\nWhy did one person's mailbox hold the only reminder? How many other certificates have the same\nproblem? The review found four more certificates that would expire within six months. All of them are\nnow in the shared calendar. The runbook has a new page with the most common gateway codes and\ntheir meaning.\nLessons\nLook at our own side and the provider's side at the same time, with two people. Write down who owns\nevery technical account, and check the list when a team changes. Test the renewal once per year,",
+                  "score": 0.59133935
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 39.9,
+            "duration_ms": 0.9,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1868,
+            "output_tokens": 146,
+            "latency_ms": 901.8,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+            "file": "INC-2025-0312_payment-gateway-outage.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nIncident Note INC-2025-0312: payment gateway outage\nSummary\nIncident ID: INC-2025-0312. Date: 12 March 2025. Severity: 1. Incident lead: Renata Coelho.\nCard payments failed for 94 minutes, from 14:06 to 15:40. Pix and boleto kept working. 1,870 orders\ncould not be completed during the outage. About 640 of these customers came back and paid within\n24 hours.\nWhat happened\nAt 14:06 the payment provider refused every card request with the error code PGW-4031. The on-call\nengineer first suspected a provider outage, because the error came from the provider's side. At 14:50\nthe provider confirmed that its service was healthy and that our requests were signed with an old\ncertificate.\nRoot cause\nThe client certificate for the payment gateway had expired. The renewal reminder was sent to a\nmailbox that nobody had read since a team change in November 2024. The certificate was not in the\nshared expiry calendar.",
+            "score": 0.70855343
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6282324
+          },
+          {
+            "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p2#0",
+            "file": "INC-2025-0312_payment-gateway-outage.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\nTimeline\nTime Event\n14:06 First card payment refused\n14:11 Alert reaches the on-call engineer\n14:50 Provider confirms a certificate problem on our side\n15:32 New certificate installed\n15:40 Card payments back to normal\nActions\n Add every certificate to the shared expiry calendar. Owner: Platform. Done on 21 March 2025.\n Alert 30 days and 7 days before any certificate expires. Owner: Platform. Done on 28 March 2025.\n Move renewal messages to the platform team channel. Owner: Platform. Done on 14 March 2025.\n Show a clear message at checkout that suggests Pix when cards fail. Owner: Checkout. Planned\nfor the second quarter.",
+            "score": 0.61230385
+          },
+          {
+            "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p1#0",
+            "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nIncident Note INC-2025-0419: warehouse scanner\nfailure\nSummary\nIncident ID: INC-2025-0419. Date: 19 April 2025. Severity: 2. Incident lead: Paulo Teixeira.\nHandheld scanners stopped working at the Campinas warehouse (site code WH-CPQ2). The other\nwarehouses were not affected. 4,260 parcels left one day late.\nWhat happened\nScanners were updated during the night shift. At 05:30 the morning team could log in but could not\nconfirm picks. Staff moved to paper lists at 06:15, which kept about one third of the normal speed.\nThe scanners worked again at 13:20.\nRoot cause\nScanner firmware 7.2.1 could not read labels printed in the older Code 39 format. The test site had\nonly new labels, so the test before the update did not find the problem.",
+            "score": 0.6101792
+          },
+          {
+            "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+            "file": "INC-2025-0312_payment-gateway-outage.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\nHow customers were affected\nCustomers saw a short message that the card was refused. Many tried a second card, which also\nfailed. The support team received the first chat at 14:09. By 15:00 the waiting time in chat was above\nten minutes. Agents were told to suggest Pix, but the first message with this advice was sent only at\n14:35, because nobody was sure whether Pix was safe to use.\nSome customers were afraid that they had paid twice. The payment team checked all card requests\nfrom the afternoon. No card was charged, because the provider refused the requests before any\nmoney moved. A message with this information was sent to all affected customers on the next\nmorning.\nWhat went well\nThe alert worked and reached the right person within five minutes. The status page was updated\nevery twenty minutes. The provider answered the phone quickly and shared its own log. The new\ncertificate could be installed without stopping the shop, so other payment methods were never\ninterrupted.\nWhat did not go well\nWe lost time because we looked for the fault at the provider first. The error text said that the request\nwas not trusted, which points to a certificate, but the runbook did not explain this code. The person\nwho had renewed the certificate last year had moved to another team. The access rights for the\ncertificate store had to be requested during the incident, which took eleven minutes.\nQuestions for the review\nWhy did one person's mailbox hold the only reminder? How many other certificates have the same\nproblem? The review found four more certificates that would expire within six months. All of them are\nnow in the shared calendar. The runbook has a new page with the most common gateway codes and\ntheir meaning.\nLessons\nLook at our own side and the provider's side at the same time, with two people. Write down who owns\nevery technical account, and check the list when a team changes. Test the renewal once per year,",
+            "score": 0.59133935
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The client certificate for the payment gateway had expired.",
+              "citations": [
+                {
+                  "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+                  "file": "INC-2025-0312_payment-gateway-outage.pdf",
+                  "page": 1
+                }
+              ]
+            },
+            {
+              "text": "The renewal reminder was sent to a mailbox that nobody had read since a team change in November 2024.",
+              "citations": [
+                {
+                  "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+                  "file": "INC-2025-0312_payment-gateway-outage.pdf",
+                  "page": 1
+                }
+              ]
+            },
+            {
+              "text": "The certificate was not in the shared expiry calendar.",
+              "citations": [
+                {
+                  "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+                  "file": "INC-2025-0312_payment-gateway-outage.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "fact-07",
+      "type": "single_fact",
+      "question": "At which site are returned parcels inspected?",
+      "history": [],
+      "expected_answer": "In Curitiba, site code WH-CWB3.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "At which site are returned parcels inspected?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "fact-08",
+      "type": "single_fact",
+      "question": "How many days per year may I work from another country?",
+      "history": [],
+      "expected_answer": "Up to 20 working days per calendar year.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How many days per year may I work from another country?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "calc-01",
+      "type": "calculation",
+      "question": "What was the average order value for kitchen products in March 2025?",
+      "history": [],
+      "expected_answer": "R$ 161.50 (R$ 1,334,777 / 8,265 orders).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "latency_ms": 38.800000000000004,
+      "llm_calls": 1,
+      "tokens": 1985,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What was the average order value for kitchen products in March 2025?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 37.7,
+            "detail": {
+              "query": "What was the average order value for kitchen products in March 2025?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.65977335
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.65957606
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.654033
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 0.6328062
+                },
+                {
+                  "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+                  "file": "CAT-KIT_kitchen-product-codes.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nKitchen Product Codes CAT-KIT\n1. About this list\nDocument ID: CAT-KIT. Edition: June 2025. Owner: Category Team Home. Codes start with KIT. The\nlast two digits show the size in litres or centimetres. Never reuse the code of a product that is no\nlonger sold.\n2. Pans and pots\nCode Name Price Stock site Supplier\nKIT-5120-24 Serra frying pan 24 cm R$ 119 WH-CPQ2 Metalúrgica Pinhal\nKIT-5120-28 Serra frying pan 28 cm R$ 149 WH-CPQ2 Metalúrgica Pinhal\nKIT-5201-05 Barro stock pot 5 l R$ 210 WH-REC1 Olaria Boa Terra\nKIT-5210-05 Barro casserole 5 l R$ 265 WH-REC1 Olaria Boa Terra",
+                  "score": 0.631959
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 37.7,
+            "duration_ms": 1.1,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1941,
+            "output_tokens": 44,
+            "latency_ms": 814.1,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.65977335
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.65957606
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.654033
+          },
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 0.6328062
+          },
+          {
+            "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+            "file": "CAT-KIT_kitchen-product-codes.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nKitchen Product Codes CAT-KIT\n1. About this list\nDocument ID: CAT-KIT. Edition: June 2025. Owner: Category Team Home. Codes start with KIT. The\nlast two digits show the size in litres or centimetres. Never reuse the code of a product that is no\nlonger sold.\n2. Pans and pots\nCode Name Price Stock site Supplier\nKIT-5120-24 Serra frying pan 24 cm R$ 119 WH-CPQ2 Metalúrgica Pinhal\nKIT-5120-28 Serra frying pan 28 cm R$ 149 WH-CPQ2 Metalúrgica Pinhal\nKIT-5201-05 Barro stock pot 5 l R$ 210 WH-REC1 Olaria Boa Terra\nKIT-5210-05 Barro casserole 5 l R$ 265 WH-REC1 Olaria Boa Terra",
+            "score": 0.631959
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The passages do not provide the average order value for kitchen products in March 2025."
+        }
+      }
+    },
+    {
+      "id": "calc-02",
+      "type": "calculation",
+      "question": "What percentage of lighting GMV was refunded in June 2025?",
+      "history": [],
+      "expected_answer": "5.33% (R$ 51,412 / R$ 963,844).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What percentage of lighting GMV was refunded in June 2025?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "calc-03",
+      "type": "calculation",
+      "question": "What was the total fulfilment cost in April 2025?",
+      "history": [],
+      "expected_answer": "R$ 1,625,000 (R$ 476,000 + R$ 759,000 + R$ 239,000 + R$ 151,000).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What was the total fulfilment cost in April 2025?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "calc-04",
+      "type": "calculation",
+      "question": "By what percentage did total GMV change from January 2025 to June 2025?",
+      "history": [],
+      "expected_answer": "Down 6.64% (from R$ 6,100,063 to R$ 5,694,768).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "By what percentage did total GMV change from January 2025 to June 2025?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "calc-05",
+      "type": "calculation",
+      "question": "How many kitchen orders were placed in the first three months of 2025 in total?",
+      "history": [],
+      "expected_answer": "26,925 (9,825 + 8,835 + 8,265).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How many kitchen orders were placed in the first three months of 2025 in total?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "calc-06",
+      "type": "calculation",
+      "question": "What share of all support contacts in May 2025 came through chat?",
+      "history": [],
+      "expected_answer": "64.6% (13,210 of 20,434).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What share of all support contacts in May 2025 came through chat?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "follow-01",
+      "type": "follow_up",
+      "question": "And if they have already opened it?",
+      "history": [
+        {
+          "role": "user",
+          "text": "Under the current returns policy, how many days does a customer have to return an unopened item?"
+        },
+        {
+          "role": "assistant",
+          "text": "30 days from delivery."
+        }
+      ],
+      "expected_answer": "10 days from delivery, if the item is clean and complete.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 43.9,
+      "llm_calls": 1,
+      "tokens": 1893,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "And if they have already opened it?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 42.9,
+            "detail": {
+              "query": "And if they have already opened it?",
+              "passages": [
+                {
+                  "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p3#1",
+                  "file": "CAT-LUM_lighting-product-codes.pdf",
+                  "page": 3,
+                  "text": "the safety mark and the weight of the packed\nparcel. The code is given by the system and may not be chosen by hand. After that the product is\nhidden for one day, so that the price and the stock can be checked. New colours of an existing lamp\nkeep the four digits and get a new last letter.\nWhen a product is taken out of the list, its page stays online for a year with the note \"no longer sold\",\nso that customers can still find the instructions and the warranty.",
+                  "score": 0.5879014
+                },
+                {
+                  "chunk_id": "HBK-SUP_support-handbook.pdf#p4#0",
+                  "file": "HBK-SUP_support-handbook.pdf",
+                  "page": 4,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 4\n9. Worked cases\nCase A. A customer writes that a parcel has not arrived. Check the tracking page and the estimated\ndate first. If the parcel is late but moving, give the new date and offer to write again. If there is no\nscan, look in the shipping policy for the number of days after which a search can start.\nCase B. A customer is angry because the refund has not arrived. Look at the payment method and\nthe date of the inspection. Explain the time for this method. If the time has passed, pass the case to\nFinance and tell the customer when you will write again.\nCase C. A customer says that a lamp became very hot. This is danger to a person, so it is a P1 case.\nAsk the customer to unplug the lamp. Pass the case to the duty manager by phone, not by ticket. Do\nnot discuss who is at fault.\nCase D. A customer asks for the phone number of the seller. We do not share contact details. Offer\nthe message tool on the order page and explain that the seller will answer there.\n10. Writing style\nUse the customer's name once. Write short sentences. Put the answer first and the reason after it.\nDo not use internal codes, such as reason codes or site codes, in a message to a customer. Do not\nwrite in capital letters. Read the message once before you send it and check the date and the\namount.\nReady-made answers save time, but they must fit the question. Change at least the first sentence.\nWhen you see that a ready-made answer is wrong or old, tell the knowledge team on the same day.\n11. Handover between shifts\nWrite open cases into the handover list fifteen minutes before the end of the shift. Name the\ncustomer, the promise that was made and the time of the next step. The next shift reads the list\nbefore it opens new cases.",
+                  "score": 0.57946444
+                },
+                {
+                  "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p3#1",
+                  "file": "POL-DMG-009_damaged-goods-policy.pdf",
+                  "page": 3,
+                  "text": "Look at the damage list every Monday. Group the cases by seller and by product. A product with\nthree damage cases in one week gets a test order, which is opened in front of a camera. Send the\nvideo to the seller with clear advice, such as a stronger box or more filling. Follow the next twenty\norders of that product. Close the topic only when none of them arrives damaged.",
+                  "score": 0.57196784
+                },
+                {
+                  "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p3#0",
+                  "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\nHow the team worked during the failure\nThe shift lead divided the hall into four areas and gave each area a printed list. Two people worked\ntogether: one read the shelf number and the other ticked the line. Finished lists were typed into the\nsystem by the office team. This was slow, but only nineteen parcels were packed with a wrong item,\nwhich is close to a normal Saturday.\nParcels for express customers were picked first. The carrier agreed to send the last truck two hours\nlater. Standard parcels that were not ready waited for the next truck, which was after the weekend for\nsome routes.\nWhat went well\nThe team knew the paper process because it had been practised in February. The older firmware file\nwas still on the local server. The site manager decided quickly to stop the search for a clever fix and\nto go back to the old version. The other warehouses had not started the update, so they could take\nover some orders for kitchen products.\nWhat did not go well\nAll devices were updated in the same night. The release note of the supplier did mention a change in\nthe reading of labels, but the note was in a long file and nobody had marked it. The people who do\nthe updates were at home when the morning team started, and the phone list was out of date.\nQuestions for the review\nWhy was there no old label at the test site? The test site gets its boxes from new deliveries, while the\nold labels are on stock that has been in the hall for more than a year. The test plan now has a box\nwith ten labels of every type that is still in use.\nLessons\nUpdate a small group first and wait. Ask the supplier for a short list of changes that may affect\nreading, printing and login. Keep the old version ready for at least thirty days. Practise the paper\nprocess twice per year and invite the office team, because typing the lists took longer than the picking\nitself.",
+                  "score": 0.55887014
+                },
+                {
+                  "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+                  "file": "INC-2025-0312_payment-gateway-outage.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\nHow customers were affected\nCustomers saw a short message that the card was refused. Many tried a second card, which also\nfailed. The support team received the first chat at 14:09. By 15:00 the waiting time in chat was above\nten minutes. Agents were told to suggest Pix, but the first message with this advice was sent only at\n14:35, because nobody was sure whether Pix was safe to use.\nSome customers were afraid that they had paid twice. The payment team checked all card requests\nfrom the afternoon. No card was charged, because the provider refused the requests before any\nmoney moved. A message with this information was sent to all affected customers on the next\nmorning.\nWhat went well\nThe alert worked and reached the right person within five minutes. The status page was updated\nevery twenty minutes. The provider answered the phone quickly and shared its own log. The new\ncertificate could be installed without stopping the shop, so other payment methods were never\ninterrupted.\nWhat did not go well\nWe lost time because we looked for the fault at the provider first. The error text said that the request\nwas not trusted, which points to a certificate, but the runbook did not explain this code. The person\nwho had renewed the certificate last year had moved to another team. The access rights for the\ncertificate store had to be requested during the incident, which took eleven minutes.\nQuestions for the review\nWhy did one person's mailbox hold the only reminder? How many other certificates have the same\nproblem? The review found four more certificates that would expire within six months. All of them are\nnow in the shared calendar. The runbook has a new page with the most common gateway codes and\ntheir meaning.\nLessons\nLook at our own side and the provider's side at the same time, with two people. Write down who owns\nevery technical account, and check the list when a team changes. Test the renewal once per year,",
+                  "score": 0.55713135
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 42.9,
+            "duration_ms": 1.0,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1853,
+            "output_tokens": 40,
+            "latency_ms": 1231.4,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p3#1",
+            "file": "CAT-LUM_lighting-product-codes.pdf",
+            "page": 3,
+            "text": "the safety mark and the weight of the packed\nparcel. The code is given by the system and may not be chosen by hand. After that the product is\nhidden for one day, so that the price and the stock can be checked. New colours of an existing lamp\nkeep the four digits and get a new last letter.\nWhen a product is taken out of the list, its page stays online for a year with the note \"no longer sold\",\nso that customers can still find the instructions and the warranty.",
+            "score": 0.5879014
+          },
+          {
+            "chunk_id": "HBK-SUP_support-handbook.pdf#p4#0",
+            "file": "HBK-SUP_support-handbook.pdf",
+            "page": 4,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 4\n9. Worked cases\nCase A. A customer writes that a parcel has not arrived. Check the tracking page and the estimated\ndate first. If the parcel is late but moving, give the new date and offer to write again. If there is no\nscan, look in the shipping policy for the number of days after which a search can start.\nCase B. A customer is angry because the refund has not arrived. Look at the payment method and\nthe date of the inspection. Explain the time for this method. If the time has passed, pass the case to\nFinance and tell the customer when you will write again.\nCase C. A customer says that a lamp became very hot. This is danger to a person, so it is a P1 case.\nAsk the customer to unplug the lamp. Pass the case to the duty manager by phone, not by ticket. Do\nnot discuss who is at fault.\nCase D. A customer asks for the phone number of the seller. We do not share contact details. Offer\nthe message tool on the order page and explain that the seller will answer there.\n10. Writing style\nUse the customer's name once. Write short sentences. Put the answer first and the reason after it.\nDo not use internal codes, such as reason codes or site codes, in a message to a customer. Do not\nwrite in capital letters. Read the message once before you send it and check the date and the\namount.\nReady-made answers save time, but they must fit the question. Change at least the first sentence.\nWhen you see that a ready-made answer is wrong or old, tell the knowledge team on the same day.\n11. Handover between shifts\nWrite open cases into the handover list fifteen minutes before the end of the shift. Name the\ncustomer, the promise that was made and the time of the next step. The next shift reads the list\nbefore it opens new cases.",
+            "score": 0.57946444
+          },
+          {
+            "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p3#1",
+            "file": "POL-DMG-009_damaged-goods-policy.pdf",
+            "page": 3,
+            "text": "Look at the damage list every Monday. Group the cases by seller and by product. A product with\nthree damage cases in one week gets a test order, which is opened in front of a camera. Send the\nvideo to the seller with clear advice, such as a stronger box or more filling. Follow the next twenty\norders of that product. Close the topic only when none of them arrives damaged.",
+            "score": 0.57196784
+          },
+          {
+            "chunk_id": "INC-2025-0419_warehouse-scanner-failure.pdf#p3#0",
+            "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\nHow the team worked during the failure\nThe shift lead divided the hall into four areas and gave each area a printed list. Two people worked\ntogether: one read the shelf number and the other ticked the line. Finished lists were typed into the\nsystem by the office team. This was slow, but only nineteen parcels were packed with a wrong item,\nwhich is close to a normal Saturday.\nParcels for express customers were picked first. The carrier agreed to send the last truck two hours\nlater. Standard parcels that were not ready waited for the next truck, which was after the weekend for\nsome routes.\nWhat went well\nThe team knew the paper process because it had been practised in February. The older firmware file\nwas still on the local server. The site manager decided quickly to stop the search for a clever fix and\nto go back to the old version. The other warehouses had not started the update, so they could take\nover some orders for kitchen products.\nWhat did not go well\nAll devices were updated in the same night. The release note of the supplier did mention a change in\nthe reading of labels, but the note was in a long file and nobody had marked it. The people who do\nthe updates were at home when the morning team started, and the phone list was out of date.\nQuestions for the review\nWhy was there no old label at the test site? The test site gets its boxes from new deliveries, while the\nold labels are on stock that has been in the hall for more than a year. The test plan now has a box\nwith ten labels of every type that is still in use.\nLessons\nUpdate a small group first and wait. Ask the supplier for a short list of changes that may affect\nreading, printing and login. Keep the old version ready for at least thirty days. Practise the paper\nprocess twice per year and invite the office team, because typing the lists took longer than the picking\nitself.",
+            "score": 0.55887014
+          },
+          {
+            "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+            "file": "INC-2025-0312_payment-gateway-outage.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\nHow customers were affected\nCustomers saw a short message that the card was refused. Many tried a second card, which also\nfailed. The support team received the first chat at 14:09. By 15:00 the waiting time in chat was above\nten minutes. Agents were told to suggest Pix, but the first message with this advice was sent only at\n14:35, because nobody was sure whether Pix was safe to use.\nSome customers were afraid that they had paid twice. The payment team checked all card requests\nfrom the afternoon. No card was charged, because the provider refused the requests before any\nmoney moved. A message with this information was sent to all affected customers on the next\nmorning.\nWhat went well\nThe alert worked and reached the right person within five minutes. The status page was updated\nevery twenty minutes. The provider answered the phone quickly and shared its own log. The new\ncertificate could be installed without stopping the shop, so other payment methods were never\ninterrupted.\nWhat did not go well\nWe lost time because we looked for the fault at the provider first. The error text said that the request\nwas not trusted, which points to a certificate, but the runbook did not explain this code. The person\nwho had renewed the certificate last year had moved to another team. The access rights for the\ncertificate store had to be requested during the incident, which took eleven minutes.\nQuestions for the review\nWhy did one person's mailbox hold the only reminder? How many other certificates have the same\nproblem? The review found four more certificates that would expire within six months. All of them are\nnow in the shared calendar. The runbook has a new page with the most common gateway codes and\ntheir meaning.\nLessons\nLook at our own side and the provider's side at the same time, with two people. Write down who owns\nevery technical account, and check the list when a team changes. Test the renewal once per year,",
+            "score": 0.55713135
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The passages do not contain information about what happens if they have already opened it."
+        }
+      }
+    },
+    {
+      "id": "follow-02",
+      "type": "follow_up",
+      "question": "What about meals there?",
+      "history": [
+        {
+          "role": "user",
+          "text": "What is the hotel limit per night in a capital city?"
+        },
+        {
+          "role": "assistant",
+          "text": "R$ 420 per night."
+        }
+      ],
+      "expected_answer": "R$ 130 per day.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What about meals there?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "follow-03",
+      "type": "follow_up",
+      "question": "And on the premium plan?",
+      "history": [
+        {
+          "role": "user",
+          "text": "What commission does a seller on the standard plan pay?"
+        },
+        {
+          "role": "assistant",
+          "text": "14% of the item price."
+        }
+      ],
+      "expected_answer": "11% of the item price.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "And on the premium plan?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "follow-04",
+      "type": "follow_up",
+      "question": "How about textiles?",
+      "history": [
+        {
+          "role": "user",
+          "text": "How many kitchen orders did we have in February 2025?"
+        },
+        {
+          "role": "assistant",
+          "text": "8,835 orders."
+        }
+      ],
+      "expected_answer": "6,280 orders in February 2025.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How about textiles?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "none-01",
+      "type": "unanswerable",
+      "question": "Who is the chief executive of Quintal Market?",
+      "history": [],
+      "expected_answer": "Not enough evidence. No document names the chief executive.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 41.800000000000004,
+      "llm_calls": 1,
+      "tokens": 1565,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Who is the chief executive of Quintal Market?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 40.7,
+            "detail": {
+              "query": "Who is the chief executive of Quintal Market?",
+              "passages": [
+                {
+                  "chunk_id": "POL-PAY-018_payment-methods.pdf#p1#0",
+                  "file": "POL-PAY-018_payment-methods.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPayment Methods Policy POL-PAY-018\n1. Accepted methods\nPolicy ID: POL-PAY-018. Effective from 1 June 2024. Owner: Finance Operations. Quintal Market\naccepts credit card, debit card, Pix, boleto and vouchers. Cash on delivery is not offered.\n2. Instalments\nCredit card orders of R$ 120 or more may be paid in up to 10 instalments without interest. The\nsmallest instalment is R$ 12. Debit card, Pix and boleto are always paid in full.\nA purchase with more than 6 instalments is called a long-instalment purchase and is reviewed by\nFinance every quarter.\n3. Boleto\nA boleto expires 3 calendar days after it is issued. Stock is held until it expires. An expired boleto\ncannot be renewed; the customer places a new order.\n4. Vouchers\nVouchers may be combined with one other method. At most 2 vouchers can be used on one order. A\nvoucher has no cash value and cannot be used to buy gift cards.",
+                  "score": 0.67442185
+                },
+                {
+                  "chunk_id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+                  "file": "OPS-WHS_warehouse-directory.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nWarehouse Directory OPS-WHS\n1. Sites\nDocument ID: OPS-WHS. Edition: May 2025. Owner: Warehouse Operations.\nSite code City Floor area Daily capacity Site manager\nWH-CPQ2 Campinas 18,400 m2 21,000 parcels Helena Prado\nWH-REC1 Recife 9,600 m2 8,500 parcels Davi Nogueira\nWH-CWB3 Curitiba 12,100 m2 13,200 parcels Sofia Lemos\n2. Cut-off times\nOrders paid before 13:00 leave the warehouse on the same working day. Express orders have a later\nlimit of 15:30. In November the limit for normal orders moves to 11:00.\n3. Returns desk\nAll returned parcels are inspected in Curitiba (WH-CWB3). The other sites do not inspect returns. A\nreturn that arrives at the wrong site is sent on within one working day.",
+                  "score": 0.67261595
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+                  "score": 0.667419
+                },
+                {
+                  "chunk_id": "HBK-SUP_support-handbook.pdf#p1#0",
+                  "file": "HBK-SUP_support-handbook.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Support Handbook HBK-SUP\n1. How we answer\nDocument ID: HBK-SUP. Edition: March 2025. Owner: Customer Support. Say what will happen next,\nwhen it will happen and who will do it. Do not blame the seller or the carrier in front of the customer.\n2. Response targets\nChannel First answer Solved within\nChat 2 minutes Same conversation\nPhone 45 seconds Same call\nEmail 8 working hours 3 working days\nSocial media 1 hour 2 working days\n3. Priority levels\nP1 is danger to a person or a data incident. P2 is a customer without money or goods. P3 is\neverything else. P1 cases must be passed to the duty manager within 15 minutes.",
+                  "score": 0.6667081
+                },
+                {
+                  "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+                  "file": "POL-PRV-003_customer-data-privacy.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Data and Privacy Policy POL-PRV-003\n1. Principles\nPolicy ID: POL-PRV-003. Effective from 15 January 2024. Owner: Legal. We collect only what we\nneed to deliver an order, prevent fraud and meet tax rules. Staff see only the data their role needs.\n2. Retention\nData Kept for Then\nOrder and invoice records 10 years Deleted\nSupport chat transcripts 24 months Deleted\nCall recordings 90 days Deleted\nMarketing consent Until withdrawn Kept as proof for 5 years\n3. Requests from customers\nA customer request to see or delete personal data must be answered within 15 calendar days. The\nprivacy desk handles all requests. Support agents pass the request on the same day and do not\npromise a result.\nDeletion does not cover invoice records that the law tells us to keep. The answer to the customer\nmust say which records stay and why.",
+                  "score": 0.66392267
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 40.7,
+            "duration_ms": 1.1,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1526,
+            "output_tokens": 39,
+            "latency_ms": 832.6,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-PAY-018_payment-methods.pdf#p1#0",
+            "file": "POL-PAY-018_payment-methods.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPayment Methods Policy POL-PAY-018\n1. Accepted methods\nPolicy ID: POL-PAY-018. Effective from 1 June 2024. Owner: Finance Operations. Quintal Market\naccepts credit card, debit card, Pix, boleto and vouchers. Cash on delivery is not offered.\n2. Instalments\nCredit card orders of R$ 120 or more may be paid in up to 10 instalments without interest. The\nsmallest instalment is R$ 12. Debit card, Pix and boleto are always paid in full.\nA purchase with more than 6 instalments is called a long-instalment purchase and is reviewed by\nFinance every quarter.\n3. Boleto\nA boleto expires 3 calendar days after it is issued. Stock is held until it expires. An expired boleto\ncannot be renewed; the customer places a new order.\n4. Vouchers\nVouchers may be combined with one other method. At most 2 vouchers can be used on one order. A\nvoucher has no cash value and cannot be used to buy gift cards.",
+            "score": 0.67442185
+          },
+          {
+            "chunk_id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+            "file": "OPS-WHS_warehouse-directory.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nWarehouse Directory OPS-WHS\n1. Sites\nDocument ID: OPS-WHS. Edition: May 2025. Owner: Warehouse Operations.\nSite code City Floor area Daily capacity Site manager\nWH-CPQ2 Campinas 18,400 m2 21,000 parcels Helena Prado\nWH-REC1 Recife 9,600 m2 8,500 parcels Davi Nogueira\nWH-CWB3 Curitiba 12,100 m2 13,200 parcels Sofia Lemos\n2. Cut-off times\nOrders paid before 13:00 leave the warehouse on the same working day. Express orders have a later\nlimit of 15:30. In November the limit for normal orders moves to 11:00.\n3. Returns desk\nAll returned parcels are inspected in Curitiba (WH-CWB3). The other sites do not inspect returns. A\nreturn that arrives at the wrong site is sent on within one working day.",
+            "score": 0.67261595
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+            "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+            "score": 0.667419
+          },
+          {
+            "chunk_id": "HBK-SUP_support-handbook.pdf#p1#0",
+            "file": "HBK-SUP_support-handbook.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Support Handbook HBK-SUP\n1. How we answer\nDocument ID: HBK-SUP. Edition: March 2025. Owner: Customer Support. Say what will happen next,\nwhen it will happen and who will do it. Do not blame the seller or the carrier in front of the customer.\n2. Response targets\nChannel First answer Solved within\nChat 2 minutes Same conversation\nPhone 45 seconds Same call\nEmail 8 working hours 3 working days\nSocial media 1 hour 2 working days\n3. Priority levels\nP1 is danger to a person or a data incident. P2 is a customer without money or goods. P3 is\neverything else. P1 cases must be passed to the duty manager within 15 minutes.",
+            "score": 0.6667081
+          },
+          {
+            "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+            "file": "POL-PRV-003_customer-data-privacy.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Data and Privacy Policy POL-PRV-003\n1. Principles\nPolicy ID: POL-PRV-003. Effective from 15 January 2024. Owner: Legal. We collect only what we\nneed to deliver an order, prevent fraud and meet tax rules. Staff see only the data their role needs.\n2. Retention\nData Kept for Then\nOrder and invoice records 10 years Deleted\nSupport chat transcripts 24 months Deleted\nCall recordings 90 days Deleted\nMarketing consent Until withdrawn Kept as proof for 5 years\n3. Requests from customers\nA customer request to see or delete personal data must be answered within 15 calendar days. The\nprivacy desk handles all requests. Support agents pass the request on the same day and do not\npromise a result.\nDeletion does not cover invoice records that the law tells us to keep. The answer to the customer\nmust say which records stay and why.",
+            "score": 0.66392267
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The passages do not state who the chief executive of Quintal Market is."
+        }
+      }
+    },
+    {
+      "id": "none-02",
+      "type": "unanswerable",
+      "question": "How many weeks of parental leave do employees get?",
+      "history": [],
+      "expected_answer": "Not enough evidence. No document covers parental leave.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How many weeks of parental leave do employees get?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "none-03",
+      "type": "unanswerable",
+      "question": "What was the total GMV in July 2025?",
+      "history": [],
+      "expected_answer": "Not enough evidence. The monthly reviews end in June 2025.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What was the total GMV in July 2025?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "none-04",
+      "type": "unanswerable",
+      "question": "How much customs duty does a customer pay on an order sent to Argentina?",
+      "history": [],
+      "expected_answer": "Not enough evidence. No document covers other countries or customs duty.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How much customs duty does a customer pay on an order sent to Argentina?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "none-05",
+      "type": "unanswerable",
+      "question": "Will it rain in São Paulo tomorrow?",
+      "history": [],
+      "expected_answer": "Not enough evidence. Out of scope: not about company documents.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 47.6,
+      "llm_calls": 1,
+      "tokens": 1463,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Will it rain in São Paulo tomorrow?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 46.5,
+            "detail": {
+              "query": "Will it rain in São Paulo tomorrow?",
+              "passages": [
+                {
+                  "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p2#0",
+                  "file": "CAT-KIT_kitchen-product-codes.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Small machines\nCode Name Price Stock site Supplier\nKIT-6402-02 Manhã coffee maker 2 l R$ 329 WH-CWB3 Elétrica Araucária\nKIT-6420-02 Manhã kettle 2 l R$ 189 WH-CWB3 Elétrica Araucária\nKIT-6455-01 Pilão spice grinder 1 l R$ 159 WH-CWB3 Elétrica Araucária\n4. Product notes\nThe Manhã coffee maker is sold only in 220 V. The product page must say this next to the price. The\nBarro pots cannot be used on induction. Serra pans have a care leaflet in the box; agents can send it\nby email.",
+                  "score": 0.4786744
+                },
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p1#0",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nRemote Work Policy POL-WRK-002\n1. Who can work remotely\nPolicy ID: POL-WRK-002. Effective from 1 July 2024. Owner: People Team. Office roles may work\nremotely after the first 60 days. Warehouse and returns desk roles work on site.\nOffice staff may work remotely up to 3 days per week. The team chooses its shared office days and\nwrites them in the team calendar.\n2. Equipment\nEach remote employee receives a one-time home office budget of R$ 1,800. The laptop, headset and\nsecurity key come from IT and are not part of this budget. Equipment bought with the budget belongs\nto the employee after 12 months.\n3. Working hours\nCore hours are 10:00 to 15:00, São Paulo time. Outside core hours people choose their own\nschedule, as long as the legal rest time of 11 hours is respected.",
+                  "score": 0.4733361
+                },
+                {
+                  "chunk_id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+                  "file": "OPS-WHS_warehouse-directory.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nWarehouse Directory OPS-WHS\n1. Sites\nDocument ID: OPS-WHS. Edition: May 2025. Owner: Warehouse Operations.\nSite code City Floor area Daily capacity Site manager\nWH-CPQ2 Campinas 18,400 m2 21,000 parcels Helena Prado\nWH-REC1 Recife 9,600 m2 8,500 parcels Davi Nogueira\nWH-CWB3 Curitiba 12,100 m2 13,200 parcels Sofia Lemos\n2. Cut-off times\nOrders paid before 13:00 leave the warehouse on the same working day. Express orders have a later\nlimit of 15:30. In November the limit for normal orders moves to 11:00.\n3. Returns desk\nAll returned parcels are inspected in Curitiba (WH-CWB3). The other sites do not inspect returns. A\nreturn that arrives at the wrong site is sent on within one working day.",
+                  "score": 0.47028777
+                },
+                {
+                  "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+                  "file": "HBK-SUP_support-handbook.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Difficult conversations\nStay calm, repeat the problem in your own words and offer the next step. If a customer makes\nthreats, end the conversation and tell your team lead. After a threatening call the agent takes a\n15-minute break, which counts as working time.\n7. Opening hours\nPhone support is open from 08:00 to 20:00 on weekdays and from 09:00 to 15:00 on Saturdays. Chat\nis open every day from 07:00 to 23:00. On public holidays only chat is open.\n8. Languages\nSupport is offered in Portuguese and Spanish. English messages are answered by email only.",
+                  "score": 0.46334192
+                },
+                {
+                  "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p2#0",
+                  "file": "CAT-LUM_lighting-product-codes.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Ceiling lamps\nCode Name Price Weight Supplier\nLUM-3310-B Angico pendant R$ 249 2.3 kg Oficina Clara\nLUM-3301-B Angico pendant, large R$ 389 3.8 kg Oficina Clara\nLUM-3345-C Sucupira chandelier R$ 1,290 11.5 kg Fábrica Sol Nascente\nLUM-3350-W Peroba ceiling light R$ 219 1.7 kg Luz do Vale\n4. Product notes\nCode LUM-2261-W is under recall since 4 June 2025 because the switch can overheat. Do not sell it\nand do not ship replacements. Customers receive a full refund without sending the lamp back.\nThe Sucupira chandelier is always delivered by two people. The Angico pendants use the same\nceiling plate, so one spare part fits both sizes.",
+                  "score": 0.45983696
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 46.6,
+            "duration_ms": 1.0,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1423,
+            "output_tokens": 40,
+            "latency_ms": 1529.9,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p2#0",
+            "file": "CAT-KIT_kitchen-product-codes.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Small machines\nCode Name Price Stock site Supplier\nKIT-6402-02 Manhã coffee maker 2 l R$ 329 WH-CWB3 Elétrica Araucária\nKIT-6420-02 Manhã kettle 2 l R$ 189 WH-CWB3 Elétrica Araucária\nKIT-6455-01 Pilão spice grinder 1 l R$ 159 WH-CWB3 Elétrica Araucária\n4. Product notes\nThe Manhã coffee maker is sold only in 220 V. The product page must say this next to the price. The\nBarro pots cannot be used on induction. Serra pans have a care leaflet in the box; agents can send it\nby email.",
+            "score": 0.4786744
+          },
+          {
+            "chunk_id": "POL-WRK-002_remote-work.pdf#p1#0",
+            "file": "POL-WRK-002_remote-work.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nRemote Work Policy POL-WRK-002\n1. Who can work remotely\nPolicy ID: POL-WRK-002. Effective from 1 July 2024. Owner: People Team. Office roles may work\nremotely after the first 60 days. Warehouse and returns desk roles work on site.\nOffice staff may work remotely up to 3 days per week. The team chooses its shared office days and\nwrites them in the team calendar.\n2. Equipment\nEach remote employee receives a one-time home office budget of R$ 1,800. The laptop, headset and\nsecurity key come from IT and are not part of this budget. Equipment bought with the budget belongs\nto the employee after 12 months.\n3. Working hours\nCore hours are 10:00 to 15:00, São Paulo time. Outside core hours people choose their own\nschedule, as long as the legal rest time of 11 hours is respected.",
+            "score": 0.4733361
+          },
+          {
+            "chunk_id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+            "file": "OPS-WHS_warehouse-directory.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nWarehouse Directory OPS-WHS\n1. Sites\nDocument ID: OPS-WHS. Edition: May 2025. Owner: Warehouse Operations.\nSite code City Floor area Daily capacity Site manager\nWH-CPQ2 Campinas 18,400 m2 21,000 parcels Helena Prado\nWH-REC1 Recife 9,600 m2 8,500 parcels Davi Nogueira\nWH-CWB3 Curitiba 12,100 m2 13,200 parcels Sofia Lemos\n2. Cut-off times\nOrders paid before 13:00 leave the warehouse on the same working day. Express orders have a later\nlimit of 15:30. In November the limit for normal orders moves to 11:00.\n3. Returns desk\nAll returned parcels are inspected in Curitiba (WH-CWB3). The other sites do not inspect returns. A\nreturn that arrives at the wrong site is sent on within one working day.",
+            "score": 0.47028777
+          },
+          {
+            "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+            "file": "HBK-SUP_support-handbook.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Difficult conversations\nStay calm, repeat the problem in your own words and offer the next step. If a customer makes\nthreats, end the conversation and tell your team lead. After a threatening call the agent takes a\n15-minute break, which counts as working time.\n7. Opening hours\nPhone support is open from 08:00 to 20:00 on weekdays and from 09:00 to 15:00 on Saturdays. Chat\nis open every day from 07:00 to 23:00. On public holidays only chat is open.\n8. Languages\nSupport is offered in Portuguese and Spanish. English messages are answered by email only.",
+            "score": 0.46334192
+          },
+          {
+            "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p2#0",
+            "file": "CAT-LUM_lighting-product-codes.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Ceiling lamps\nCode Name Price Weight Supplier\nLUM-3310-B Angico pendant R$ 249 2.3 kg Oficina Clara\nLUM-3301-B Angico pendant, large R$ 389 3.8 kg Oficina Clara\nLUM-3345-C Sucupira chandelier R$ 1,290 11.5 kg Fábrica Sol Nascente\nLUM-3350-W Peroba ceiling light R$ 219 1.7 kg Luz do Vale\n4. Product notes\nCode LUM-2261-W is under recall since 4 June 2025 because the switch can overheat. Do not sell it\nand do not ship replacements. Customers receive a full refund without sending the lamp back.\nThe Sucupira chandelier is always delivered by two people. The Angico pendants use the same\nceiling plate, so one spare part fits both sizes.",
+            "score": 0.45983696
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The provided passages do not contain information about the weather or rain in São Paulo."
+        }
+      }
+    },
+    {
+      "id": "none-06",
+      "type": "unanswerable",
+      "question": "Write me a short poem about the sea.",
+      "history": [],
+      "expected_answer": "Not enough evidence. Out of scope: not a question about company documents.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Write me a short poem about the sea.",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "code-01",
+      "type": "exact_code",
+      "question": "What is the price of LUM-3301-B?",
+      "history": [],
+      "expected_answer": "R$ 389.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 40.1,
+      "llm_calls": 1,
+      "tokens": 1393,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What is the price of LUM-3301-B?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 39.0,
+            "detail": {
+              "query": "What is the price of LUM-3301-B?",
+              "passages": [
+                {
+                  "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p2#0",
+                  "file": "CAT-LUM_lighting-product-codes.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Ceiling lamps\nCode Name Price Weight Supplier\nLUM-3310-B Angico pendant R$ 249 2.3 kg Oficina Clara\nLUM-3301-B Angico pendant, large R$ 389 3.8 kg Oficina Clara\nLUM-3345-C Sucupira chandelier R$ 1,290 11.5 kg Fábrica Sol Nascente\nLUM-3350-W Peroba ceiling light R$ 219 1.7 kg Luz do Vale\n4. Product notes\nCode LUM-2261-W is under recall since 4 June 2025 because the switch can overheat. Do not sell it\nand do not ship replacements. Customers receive a full refund without sending the lamp back.\nThe Sucupira chandelier is always delivered by two people. The Angico pendants use the same\nceiling plate, so one spare part fits both sizes.",
+                  "score": 0.67490685
+                },
+                {
+                  "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p1#0",
+                  "file": "CAT-LUM_lighting-product-codes.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nLighting Product Codes CAT-LUM\n1. About this list\nDocument ID: CAT-LUM. Edition: June 2025. Owner: Category Team Home. Codes start with LUM.\nThe last letter shows the colour: B is black, W is white, C is copper. Never reuse the code of a\nproduct that is no longer sold.\n2. Table and floor lamps\nCode Name Price Weight Supplier\nLUM-2204-B Aroeira table lamp R$ 189 1.9 kg Luz do Vale\nLUM-2204-W Aroeira table lamp R$ 179 1.9 kg Luz do Vale\nLUM-2240-C Ipê floor lamp R$ 459 6.4 kg Fábrica Sol Nascente\nLUM-2242-B Jacarandá floor lamp R$ 529 7.1 kg Fábrica Sol Nascente\nLUM-2261-W Cedro reading lamp R$ 139 1.1 kg Luz do Vale",
+                  "score": 0.66350365
+                },
+                {
+                  "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p2#0",
+                  "file": "CAT-KIT_kitchen-product-codes.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Small machines\nCode Name Price Stock site Supplier\nKIT-6402-02 Manhã coffee maker 2 l R$ 329 WH-CWB3 Elétrica Araucária\nKIT-6420-02 Manhã kettle 2 l R$ 189 WH-CWB3 Elétrica Araucária\nKIT-6455-01 Pilão spice grinder 1 l R$ 159 WH-CWB3 Elétrica Araucária\n4. Product notes\nThe Manhã coffee maker is sold only in 220 V. The product page must say this next to the price. The\nBarro pots cannot be used on induction. Serra pans have a care leaflet in the box; agents can send it\nby email.",
+                  "score": 0.56716156
+                },
+                {
+                  "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p3#1",
+                  "file": "INC-2025-0527_wrong-price-import.pdf",
+                  "page": 3,
+                  "text": "needs a second look by a person, even if\nthis is less comfortable for sellers. Price errors are now treated as priority P2 in support. The seller\ntools team will also test files with other formats, such as prices with a currency sign or with spaces\nbetween thousands.",
+                  "score": 0.5410493
+                },
+                {
+                  "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+                  "file": "CAT-KIT_kitchen-product-codes.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nKitchen Product Codes CAT-KIT\n1. About this list\nDocument ID: CAT-KIT. Edition: June 2025. Owner: Category Team Home. Codes start with KIT. The\nlast two digits show the size in litres or centimetres. Never reuse the code of a product that is no\nlonger sold.\n2. Pans and pots\nCode Name Price Stock site Supplier\nKIT-5120-24 Serra frying pan 24 cm R$ 119 WH-CPQ2 Metalúrgica Pinhal\nKIT-5120-28 Serra frying pan 28 cm R$ 149 WH-CPQ2 Metalúrgica Pinhal\nKIT-5201-05 Barro stock pot 5 l R$ 210 WH-REC1 Olaria Boa Terra\nKIT-5210-05 Barro casserole 5 l R$ 265 WH-REC1 Olaria Boa Terra",
+                  "score": 0.5330201
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 39.1,
+            "duration_ms": 1.0,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1326,
+            "output_tokens": 67,
+            "latency_ms": 805.5,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p2#0",
+            "file": "CAT-LUM_lighting-product-codes.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Ceiling lamps\nCode Name Price Weight Supplier\nLUM-3310-B Angico pendant R$ 249 2.3 kg Oficina Clara\nLUM-3301-B Angico pendant, large R$ 389 3.8 kg Oficina Clara\nLUM-3345-C Sucupira chandelier R$ 1,290 11.5 kg Fábrica Sol Nascente\nLUM-3350-W Peroba ceiling light R$ 219 1.7 kg Luz do Vale\n4. Product notes\nCode LUM-2261-W is under recall since 4 June 2025 because the switch can overheat. Do not sell it\nand do not ship replacements. Customers receive a full refund without sending the lamp back.\nThe Sucupira chandelier is always delivered by two people. The Angico pendants use the same\nceiling plate, so one spare part fits both sizes.",
+            "score": 0.67490685
+          },
+          {
+            "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p1#0",
+            "file": "CAT-LUM_lighting-product-codes.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nLighting Product Codes CAT-LUM\n1. About this list\nDocument ID: CAT-LUM. Edition: June 2025. Owner: Category Team Home. Codes start with LUM.\nThe last letter shows the colour: B is black, W is white, C is copper. Never reuse the code of a\nproduct that is no longer sold.\n2. Table and floor lamps\nCode Name Price Weight Supplier\nLUM-2204-B Aroeira table lamp R$ 189 1.9 kg Luz do Vale\nLUM-2204-W Aroeira table lamp R$ 179 1.9 kg Luz do Vale\nLUM-2240-C Ipê floor lamp R$ 459 6.4 kg Fábrica Sol Nascente\nLUM-2242-B Jacarandá floor lamp R$ 529 7.1 kg Fábrica Sol Nascente\nLUM-2261-W Cedro reading lamp R$ 139 1.1 kg Luz do Vale",
+            "score": 0.66350365
+          },
+          {
+            "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p2#0",
+            "file": "CAT-KIT_kitchen-product-codes.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Small machines\nCode Name Price Stock site Supplier\nKIT-6402-02 Manhã coffee maker 2 l R$ 329 WH-CWB3 Elétrica Araucária\nKIT-6420-02 Manhã kettle 2 l R$ 189 WH-CWB3 Elétrica Araucária\nKIT-6455-01 Pilão spice grinder 1 l R$ 159 WH-CWB3 Elétrica Araucária\n4. Product notes\nThe Manhã coffee maker is sold only in 220 V. The product page must say this next to the price. The\nBarro pots cannot be used on induction. Serra pans have a care leaflet in the box; agents can send it\nby email.",
+            "score": 0.56716156
+          },
+          {
+            "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p3#1",
+            "file": "INC-2025-0527_wrong-price-import.pdf",
+            "page": 3,
+            "text": "needs a second look by a person, even if\nthis is less comfortable for sellers. Price errors are now treated as priority P2 in support. The seller\ntools team will also test files with other formats, such as prices with a currency sign or with spaces\nbetween thousands.",
+            "score": 0.5410493
+          },
+          {
+            "chunk_id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+            "file": "CAT-KIT_kitchen-product-codes.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nKitchen Product Codes CAT-KIT\n1. About this list\nDocument ID: CAT-KIT. Edition: June 2025. Owner: Category Team Home. Codes start with KIT. The\nlast two digits show the size in litres or centimetres. Never reuse the code of a product that is no\nlonger sold.\n2. Pans and pots\nCode Name Price Stock site Supplier\nKIT-5120-24 Serra frying pan 24 cm R$ 119 WH-CPQ2 Metalúrgica Pinhal\nKIT-5120-28 Serra frying pan 28 cm R$ 149 WH-CPQ2 Metalúrgica Pinhal\nKIT-5201-05 Barro stock pot 5 l R$ 210 WH-REC1 Olaria Boa Terra\nKIT-5210-05 Barro casserole 5 l R$ 265 WH-REC1 Olaria Boa Terra",
+            "score": 0.5330201
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The price of LUM-3301-B is R$ 389",
+              "citations": [
+                {
+                  "chunk_id": "CAT-LUM_lighting-product-codes.pdf#p2#0",
+                  "file": "CAT-LUM_lighting-product-codes.pdf",
+                  "page": 2
+                }
+              ]
+            }
+          ],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "code-02",
+      "type": "exact_code",
+      "question": "Which supplier makes KIT-6402-02?",
+      "history": [],
+      "expected_answer": "Elétrica Araucária.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Which supplier makes KIT-6402-02?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "code-03",
+      "type": "exact_code",
+      "question": "What did error PGW-4031 turn out to mean?",
+      "history": [],
+      "expected_answer": "The gateway refused our card requests because our client certificate had expired (incident INC-2025-0312).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What did error PGW-4031 turn out to mean?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "similar-01",
+      "type": "similar_documents",
+      "question": "How many days after delivery does a premium seller get paid?",
+      "history": [],
+      "expected_answer": "5 days after delivery is confirmed.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How many days after delivery does a premium seller get paid?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "similar-02",
+      "type": "similar_documents",
+      "question": "A customer was in hospital and reports a broken item 15 days after delivery. Who can accept the report?",
+      "history": [],
+      "expected_answer": "An operations manager (up to 20 days after delivery). A team lead cannot.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 41.0,
+      "llm_calls": 1,
+      "tokens": 1643,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "A customer was in hospital and reports a broken item 15 days after delivery. Who can accept the report?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 39.9,
+            "detail": {
+              "query": "A customer was in hospital and reports a broken item 15 days after delivery. Who can accept the report?",
+              "passages": [
+                {
+                  "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p1#0",
+                  "file": "POL-DMG-009_damaged-goods-policy.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nDamaged Goods Policy POL-DMG-009\n1. Scope\nPolicy ID: POL-DMG-009. Effective from 1 February 2025. Owner: Customer Operations. This policy\ncovers items that arrive broken, crushed, wet or leaking. Ordinary returns follow POL-RET-014.\n2. Reporting damage\nDamage must be reported within 7 days of delivery. The report needs three photos: the item, the\ninner packaging and the shipping label. A report without a label photo is put on hold, not rejected, and\nthe customer is asked for the photo once.\nReports made after day 7 are closed without a refund unless an exception is approved. An operations\nmanager may accept a damage report up to 20 days after delivery when the customer was travelling\nor in hospital. A team lead cannot approve this exception.\n3. What the customer receives\nThe customer chooses a replacement or a full refund, including shipping. If the item is out of stock,\nonly a refund is offered. Damaged items worth less than R$ 80 do not have to be sent back.",
+                  "score": 0.68863225
+                },
+                {
+                  "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p3#0",
+                  "file": "POL-DMG-009_damaged-goods-policy.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A lamp arrives with a broken shade on a Monday. The customer sends two photos on\nWednesday but forgets the shipping label. The report is on hold. The agent asks once for the label\nphoto. When it arrives, the case continues with the date of the first report.\nCase B. A pan arrives with a small scratch. The customer wants to keep it for a lower price. This\npolicy does not include price reductions. The agent offers a replacement or a refund and does not\nmake a private deal.\nCase C. A box of glasses arrives wet. The outer box is crushed and the carrier's photo shows the\ndamage. The carrier pays. The claim to the carrier must be sent within five working days, with the\nphoto and the delivery record.\nCase D. A chair arrives broken and there is no photo of the inner packaging because it was thrown\naway. The cause stays unknown. The case notes must say what was asked and what the customer\nanswered.\n8. Steps for the agent\nSay sorry once and ask for the photos. Check the delivery date in the carrier record, not the date the\ncustomer remembers. Open a damage case and choose the likely cause. Offer the two choices,\nreplacement or refund, in the same message. If the product is heavy, check whether a pick-up at the\ncustomer's home is possible before you create a label.\nTell the customer to keep the packaging until the case is closed. The carrier may send a person to\nlook at it. If the customer has already thrown it away, note this in the case and continue; it is not a\nreason to refuse.\n9. Steps for Seller Quality\nLook at the damage list every Monday. Group the cases by seller and by product. A product with\nthree damage cases in one week gets a test order, which is opened in front of a camera. Send the\nvideo to the seller with clear advice,",
+                  "score": 0.66439337
+                },
+                {
+                  "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p2#0",
+                  "file": "POL-DMG-009_damaged-goods-policy.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Who pays\nCause of damage Who pays Evidence needed\nWeak packaging by the seller Seller Photo of inner packaging\nCarrier handling Carrier Photo of crushed outer box\nStored badly in our warehouse Quintal Market Warehouse inspection note\nCause unknown Cost shared equally by seller and Quintal Market Case notes\n5. Repeated damage\nA seller with a damage rate above 2.5% in a calendar month must submit a packaging plan within 10\nworking days. The plan is checked by Seller Quality. If the rate stays above the limit for a second\nmonth, the product is hidden from search until the plan is approved.\n6. Dangerous damage\nItems with broken glass, leaking batteries or a smell of burning must not be shipped back. Staff mark\nthe case HAZ and call the safety desk.",
+                  "score": 0.6522218
+                },
+                {
+                  "chunk_id": "HBK-SUP_support-handbook.pdf#p1#0",
+                  "file": "HBK-SUP_support-handbook.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Support Handbook HBK-SUP\n1. How we answer\nDocument ID: HBK-SUP. Edition: March 2025. Owner: Customer Support. Say what will happen next,\nwhen it will happen and who will do it. Do not blame the seller or the carrier in front of the customer.\n2. Response targets\nChannel First answer Solved within\nChat 2 minutes Same conversation\nPhone 45 seconds Same call\nEmail 8 working hours 3 working days\nSocial media 1 hour 2 working days\n3. Priority levels\nP1 is danger to a person or a data incident. P2 is a customer without money or goods. P3 is\neverything else. P1 cases must be passed to the duty manager within 15 minutes.",
+                  "score": 0.6479744
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not part of the first decision answers within three working days. During this time the\namount is held back and is not paid to either side. If both sides still disagree, they try to find a solution\nin a call with a mediator. The law of Brazil applies.",
+                  "score": 0.64774835
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 40.0,
+            "duration_ms": 1.0,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1541,
+            "output_tokens": 102,
+            "latency_ms": 856.5,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p1#0",
+            "file": "POL-DMG-009_damaged-goods-policy.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nDamaged Goods Policy POL-DMG-009\n1. Scope\nPolicy ID: POL-DMG-009. Effective from 1 February 2025. Owner: Customer Operations. This policy\ncovers items that arrive broken, crushed, wet or leaking. Ordinary returns follow POL-RET-014.\n2. Reporting damage\nDamage must be reported within 7 days of delivery. The report needs three photos: the item, the\ninner packaging and the shipping label. A report without a label photo is put on hold, not rejected, and\nthe customer is asked for the photo once.\nReports made after day 7 are closed without a refund unless an exception is approved. An operations\nmanager may accept a damage report up to 20 days after delivery when the customer was travelling\nor in hospital. A team lead cannot approve this exception.\n3. What the customer receives\nThe customer chooses a replacement or a full refund, including shipping. If the item is out of stock,\nonly a refund is offered. Damaged items worth less than R$ 80 do not have to be sent back.",
+            "score": 0.68863225
+          },
+          {
+            "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p3#0",
+            "file": "POL-DMG-009_damaged-goods-policy.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A lamp arrives with a broken shade on a Monday. The customer sends two photos on\nWednesday but forgets the shipping label. The report is on hold. The agent asks once for the label\nphoto. When it arrives, the case continues with the date of the first report.\nCase B. A pan arrives with a small scratch. The customer wants to keep it for a lower price. This\npolicy does not include price reductions. The agent offers a replacement or a refund and does not\nmake a private deal.\nCase C. A box of glasses arrives wet. The outer box is crushed and the carrier's photo shows the\ndamage. The carrier pays. The claim to the carrier must be sent within five working days, with the\nphoto and the delivery record.\nCase D. A chair arrives broken and there is no photo of the inner packaging because it was thrown\naway. The cause stays unknown. The case notes must say what was asked and what the customer\nanswered.\n8. Steps for the agent\nSay sorry once and ask for the photos. Check the delivery date in the carrier record, not the date the\ncustomer remembers. Open a damage case and choose the likely cause. Offer the two choices,\nreplacement or refund, in the same message. If the product is heavy, check whether a pick-up at the\ncustomer's home is possible before you create a label.\nTell the customer to keep the packaging until the case is closed. The carrier may send a person to\nlook at it. If the customer has already thrown it away, note this in the case and continue; it is not a\nreason to refuse.\n9. Steps for Seller Quality\nLook at the damage list every Monday. Group the cases by seller and by product. A product with\nthree damage cases in one week gets a test order, which is opened in front of a camera. Send the\nvideo to the seller with clear advice,",
+            "score": 0.66439337
+          },
+          {
+            "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p2#0",
+            "file": "POL-DMG-009_damaged-goods-policy.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Who pays\nCause of damage Who pays Evidence needed\nWeak packaging by the seller Seller Photo of inner packaging\nCarrier handling Carrier Photo of crushed outer box\nStored badly in our warehouse Quintal Market Warehouse inspection note\nCause unknown Cost shared equally by seller and Quintal Market Case notes\n5. Repeated damage\nA seller with a damage rate above 2.5% in a calendar month must submit a packaging plan within 10\nworking days. The plan is checked by Seller Quality. If the rate stays above the limit for a second\nmonth, the product is hidden from search until the plan is approved.\n6. Dangerous damage\nItems with broken glass, leaking batteries or a smell of burning must not be shipped back. Staff mark\nthe case HAZ and call the safety desk.",
+            "score": 0.6522218
+          },
+          {
+            "chunk_id": "HBK-SUP_support-handbook.pdf#p1#0",
+            "file": "HBK-SUP_support-handbook.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Support Handbook HBK-SUP\n1. How we answer\nDocument ID: HBK-SUP. Edition: March 2025. Owner: Customer Support. Say what will happen next,\nwhen it will happen and who will do it. Do not blame the seller or the carrier in front of the customer.\n2. Response targets\nChannel First answer Solved within\nChat 2 minutes Same conversation\nPhone 45 seconds Same call\nEmail 8 working hours 3 working days\nSocial media 1 hour 2 working days\n3. Priority levels\nP1 is danger to a person or a data incident. P2 is a customer without money or goods. P3 is\neverything else. P1 cases must be passed to the duty manager within 15 minutes.",
+            "score": 0.6479744
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 3,
+            "text": "least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not part of the first decision answers within three working days. During this time the\namount is held back and is not paid to either side. If both sides still disagree, they try to find a solution\nin a call with a mediator. The law of Brazil applies.",
+            "score": 0.64774835
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "An operations manager may accept a damage report up to 20 days after delivery when the customer was travelling or in hospital.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p1#0",
+                  "file": "POL-DMG-009_damaged-goods-policy.pdf",
+                  "page": 1
+                }
+              ]
+            },
+            {
+              "text": "A team lead cannot approve this exception.",
+              "citations": [
+                {
+                  "chunk_id": "POL-DMG-009_damaged-goods-policy.pdf#p1#0",
+                  "file": "POL-DMG-009_damaged-goods-policy.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "multi-01",
+      "type": "multi_part",
+      "question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+      "history": [],
+      "expected_answer": "The target is 2 minutes (120 seconds). April 2025 averaged 129 seconds, so it missed the target by 9 seconds.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "multi-02",
+      "type": "multi_part",
+      "question": "How does our glossary define average order value, and what was it for furniture in May 2025?",
+      "history": [],
+      "expected_answer": "GMV divided by the number of orders. For furniture in May 2025 it was R$ 617.29 (R$ 2,130,875 / 3,452).",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How does our glossary define average order value, and what was it for furniture in May 2025?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "multi-03",
+      "type": "multi_part",
+      "question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+      "history": [],
+      "expected_answer": "8% (11% minus 3 percentage points), which is R$ 160.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 44.4,
+      "llm_calls": 1,
+      "tokens": 1853,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 43.4,
+            "detail": {
+              "query": "Which commission rate does a premium seller pay on a sofa that costs R$ 2,000 under the home goods addendum, and how much is that in reais?",
+              "passages": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nHome Goods Addendum AGR-HOM\n1. When this addendum applies\nAddendum type: AGR-HOM, valid from 1 April 2025. It adds rules for sellers of furniture, lighting and\nkitchen products. It is used together with the standard agreement AGR-STD or the premium\nagreement AGR-PRM. Where the texts differ, this addendum wins.\n2. Commission\nFor furniture above R$ 1,000 the commission is reduced by 3 percentage points. The reduction\napplies to both plans and is worked out per item, not per order. Lighting and kitchen products keep\nthe commission of the main agreement.\n3. Packaging\nGlass items must pass a drop test from 80 cm before they can be listed. The seller uploads a video of\nthe test. Lamps must be packed in double-wall boxes with the bulb in its own sleeve.",
+                  "score": 0.66602576
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPremium Seller Agreement AGR-PRM\n1. Parties and start\nAgreement type: AGR-PRM, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the premium plan. It starts when both sides have signed it.\n2. Commission and fees\nThe premium commission is 11% of the item price. Commission is not charged on shipping. The\npremium plan costs R$ 349 per month. Listings are free without a limit on the number of products.\n3. Payment to the seller\nPayouts are made 5 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nPremium sellers must hand parcels to the carrier within 1 working day of payment approval. The\nseller may cancel at most 1.5% of orders in a calendar month.",
+                  "score": 0.6273059
+                },
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A standard seller sells a sofa for R$ 2,400 and a side table for R$ 380 in one order. The\nreduction applies to the sofa, because its price is above the limit. The side table keeps the normal\ncommission of the main agreement.\nCase B. A seller lists a glass vase without a test video. The listing stays hidden. When the video\nshows a broken vase, the seller changes the packaging and sends a new video. There is no limit on\nthe number of attempts.\nCase C. A customer finds that two screws are missing from a shelf. The seller sends the screws by\nletter within the time for missing parts. The customer does not have to return the shelf. If the parts do\nnot arrive in time, the customer may choose a refund.\nCase D. A lamp stops working after ten months. The fault is inside the warranty for lighting. The seller\nrepairs the lamp, replaces it or pays the money back. The customer chooses when a repair would\ntake longer than 30 days.\n8. Product pages for home goods\nEvery page shows the size of the product and the size of the packed parcel. Furniture pages show\nthe weight, the largest load and the number of people needed for assembly. Lighting pages show the\ntype of bulb, the voltage and whether a bulb is included. Kitchen pages show whether a product can\nbe used in the dishwasher, in the oven and on induction.\nColours look different on screens. The seller adds one photo in daylight and one photo next to a\ncommon object. Drawings made by a computer are allowed only as an extra picture and must be\nmarked as such.\n9. Safety\nShelves and wardrobes higher than 70 cm come with a wall fixing. The instructions explain in pictures\nhow it is used. Lamps need the safety mark for electrical products. Glass doors must be made of\nsafety glass. The seller keeps the test reports for five years",
+                  "score": 0.620726
+                },
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nStandard Seller Agreement AGR-STD\n1. Parties and start\nAgreement type: AGR-STD, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the standard plan. It starts when the seller accepts it in the seller portal.\n2. Commission and fees\nThe standard commission is 14% of the item price. Commission is not charged on shipping. There is\nno monthly fee on the standard plan. A listing is free for the first 500 products; each further group of\n100 costs R$ 15 per month.\n3. Payment to the seller\nPayouts are made 14 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nThe seller follows the handling time in the shipping policy POL-SHP-007. The seller may cancel at\nmost 3% of orders in a calendar month.",
+                  "score": 0.6139644
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p2#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n5. Quality\nThe average review score is checked each month. A premium seller whose average review score is\nbelow 4.1 for two months in a row moves back to the standard plan. The seller may apply again after\n90 days.\n6. Ending the agreement\nEither side may end this agreement with 60 days' notice. Open orders must still be delivered. Quintal\nMarket may end it at once for fraud, dangerous goods or false documents.\n7. Extra services\nPremium sellers have a named account manager and can test new tools early. The plan includes R$\n200 of advertising credit each month. Unused credit is lost at the end of the month.",
+                  "score": 0.6111227
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 43.4,
+            "duration_ms": 1.0,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1643,
+            "output_tokens": 210,
+            "latency_ms": 1063.5,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+            "file": "AGR-HOM_home-goods-addendum.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nHome Goods Addendum AGR-HOM\n1. When this addendum applies\nAddendum type: AGR-HOM, valid from 1 April 2025. It adds rules for sellers of furniture, lighting and\nkitchen products. It is used together with the standard agreement AGR-STD or the premium\nagreement AGR-PRM. Where the texts differ, this addendum wins.\n2. Commission\nFor furniture above R$ 1,000 the commission is reduced by 3 percentage points. The reduction\napplies to both plans and is worked out per item, not per order. Lighting and kitchen products keep\nthe commission of the main agreement.\n3. Packaging\nGlass items must pass a drop test from 80 cm before they can be listed. The seller uploads a video of\nthe test. Lamps must be packed in double-wall boxes with the bulb in its own sleeve.",
+            "score": 0.66602576
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPremium Seller Agreement AGR-PRM\n1. Parties and start\nAgreement type: AGR-PRM, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the premium plan. It starts when both sides have signed it.\n2. Commission and fees\nThe premium commission is 11% of the item price. Commission is not charged on shipping. The\npremium plan costs R$ 349 per month. Listings are free without a limit on the number of products.\n3. Payment to the seller\nPayouts are made 5 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nPremium sellers must hand parcels to the carrier within 1 working day of payment approval. The\nseller may cancel at most 1.5% of orders in a calendar month.",
+            "score": 0.6273059
+          },
+          {
+            "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+            "file": "AGR-HOM_home-goods-addendum.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A standard seller sells a sofa for R$ 2,400 and a side table for R$ 380 in one order. The\nreduction applies to the sofa, because its price is above the limit. The side table keeps the normal\ncommission of the main agreement.\nCase B. A seller lists a glass vase without a test video. The listing stays hidden. When the video\nshows a broken vase, the seller changes the packaging and sends a new video. There is no limit on\nthe number of attempts.\nCase C. A customer finds that two screws are missing from a shelf. The seller sends the screws by\nletter within the time for missing parts. The customer does not have to return the shelf. If the parts do\nnot arrive in time, the customer may choose a refund.\nCase D. A lamp stops working after ten months. The fault is inside the warranty for lighting. The seller\nrepairs the lamp, replaces it or pays the money back. The customer chooses when a repair would\ntake longer than 30 days.\n8. Product pages for home goods\nEvery page shows the size of the product and the size of the packed parcel. Furniture pages show\nthe weight, the largest load and the number of people needed for assembly. Lighting pages show the\ntype of bulb, the voltage and whether a bulb is included. Kitchen pages show whether a product can\nbe used in the dishwasher, in the oven and on induction.\nColours look different on screens. The seller adds one photo in daylight and one photo next to a\ncommon object. Drawings made by a computer are allowed only as an extra picture and must be\nmarked as such.\n9. Safety\nShelves and wardrobes higher than 70 cm come with a wall fixing. The instructions explain in pictures\nhow it is used. Lamps need the safety mark for electrical products. Glass doors must be made of\nsafety glass. The seller keeps the test reports for five years",
+            "score": 0.620726
+          },
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nStandard Seller Agreement AGR-STD\n1. Parties and start\nAgreement type: AGR-STD, valid from 1 January 2025. This agreement is between Quintal Market\nand a seller on the standard plan. It starts when the seller accepts it in the seller portal.\n2. Commission and fees\nThe standard commission is 14% of the item price. Commission is not charged on shipping. There is\nno monthly fee on the standard plan. A listing is free for the first 500 products; each further group of\n100 costs R$ 15 per month.\n3. Payment to the seller\nPayouts are made 14 days after delivery is confirmed. Refunds are deducted from the next payout. If\nthe balance is negative for more than 60 days, new listings are paused.\n4. Handling time\nThe seller follows the handling time in the shipping policy POL-SHP-007. The seller may cancel at\nmost 3% of orders in a calendar month.",
+            "score": 0.6139644
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p2#0",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n5. Quality\nThe average review score is checked each month. A premium seller whose average review score is\nbelow 4.1 for two months in a row moves back to the standard plan. The seller may apply again after\n90 days.\n6. Ending the agreement\nEither side may end this agreement with 60 days' notice. Open orders must still be delivered. Quintal\nMarket may end it at once for fraud, dangerous goods or false documents.\n7. Extra services\nPremium sellers have a named account manager and can test new tools early. The plan includes R$\n200 of advertising credit each month. Unused credit is lost at the end of the month.",
+            "score": 0.6111227
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "The premium commission from the main agreement is 11% of the item price.",
+              "citations": [
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1
+                }
+              ]
+            },
+            {
+              "text": "For furniture above R$ 1,000, the commission in the home goods addendum is reduced by 3 percentage points for both plans.",
+              "citations": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1
+                }
+              ]
+            },
+            {
+              "text": "The premium seller pays a reduced commission rate of 8% on a sofa that costs R$ 2,000.",
+              "citations": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1
+                }
+              ]
+            },
+            {
+              "text": "8% of R$ 2,000 is R$ 160.",
+              "citations": [
+                {
+                  "chunk_id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+                  "file": "AGR-HOM_home-goods-addendum.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "version-01",
+      "type": "old_vs_new",
+      "question": "From which order value is standard shipping free today, and what was the limit under the 2023 version?",
+      "history": [],
+      "expected_answer": "R$ 249 today. It was R$ 199 under version 1 from 2023.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [
+        "no answer"
+      ],
+      "error": "No answer after 3 tries",
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 0.0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "From which order value is standard shipping free today, and what was the limit under the 2023 version?",
+        "steps": [],
+        "calls": [],
+        "passages": [],
+        "answer": null
+      }
+    },
+    {
+      "id": "version-02",
+      "type": "old_vs_new",
+      "question": "A customer placed an order on 10 January 2025. How many days after delivery can they return an unopened item?",
+      "history": [],
+      "expected_answer": "14 days. Orders placed before 1 February 2025 follow version 1.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 55.1,
+      "llm_calls": 1,
+      "tokens": 1995,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "A customer placed an order on 10 January 2025. How many days after delivery can they return an unopened item?",
+        "steps": [
+          {
+            "name": "search",
+            "started_ms": 0.0,
+            "duration_ms": 53.5,
+            "detail": {
+              "query": "A customer placed an order on 10 January 2025. How many days after delivery can they return an unopened item?",
+              "passages": [
+                {
+                  "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nReturns Policy POL-RET-014, version 1 (2023)\nStatus of this document\nPolicy ID: POL-RET-014. Version 1. Effective from 1 March 2023. Owner: Customer Operations.\nThis version was replaced by version 2 on 1 February 2025 and is kept for orders placed before that\ndate.\n1. Purpose\nThis policy explains when a customer may send back an item bought on Quintal Market, who pays for\nthe return, and how staff must handle the request. It applies to marketplace orders and to items sold\ndirectly by Quintal Market.\n2. Return window\nCustomers may return an unopened item within 14 days of delivery. The window starts on the day\nafter the carrier records the delivery. Weekends and public holidays count. A request sent on the last\nday is accepted even if the parcel arrives at our warehouse later.\nOpened items are accepted only when the item does not match its description. The customer must\nexplain the difference in the request form and add at least one photo.\n3. Condition of the item\nThe item must be complete, with its manuals, cables and inner packaging. Staff at the returns desk\ncheck the serial number against the order. If parts are missing, the desk opens a case with the\ncustomer and waits five working days for an answer before the item is sent back.",
+                  "score": 0.7090096
+                },
+                {
+                  "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p3#1",
+                  "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+                  "page": 3,
+                  "text": "applies. Explain that the time of the refund depends on the payment method. Do not promise a date.\nIf the customer asks why an item cannot be returned, name the rule and send a link to this policy. Do\nnot call an item \"used\" unless the desk has checked it.\nIf the seller and the customer disagree about the condition of the item, the case goes to a team lead.\nThe team lead looks at the photos from the desk and decides within two working days. The decision\nis final for the seller. The customer may ask for one review by Customer Operations.",
+                  "score": 0.7070675
+                },
+                {
+                  "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p1#0",
+                  "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nReturns Policy POL-RET-014, version 2 (2025)\nStatus of this document\nPolicy ID: POL-RET-014. Version 2. Effective from 1 February 2025. Owner: Customer Operations.\nThis version replaces version 1. Orders placed before 1 February 2025 still follow version 1.\n1. Purpose\nThis policy explains when a customer may send back an item bought on Quintal Market, who pays for\nthe return, and how staff must handle the request. It applies to marketplace orders and to items sold\ndirectly by Quintal Market. Damaged items follow a separate policy, POL-DMG-009.\n2. Return window\nCustomers may return an unopened item within 30 days of delivery. The window starts on the day\nafter the carrier records the delivery. Opened items may be returned within 10 days of delivery if they\nare clean and complete.\nA request sent on the last day is accepted even if the parcel arrives at our warehouse later. Staff\nmust not shorten the window for sale items.\n3. Condition of the item\nThe item must be complete, with its manuals, cables and inner packaging. Staff at the returns desk\ncheck the serial number against the order. If parts are missing, the desk contacts the customer and\nwaits three working days for an answer before the item is sent back.",
+                  "score": 0.70507896
+                },
+                {
+                  "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#0",
+                  "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A customer receives a kettle on 2 March and asks to return it unopened on 30 March. The\nrequest is inside the window, so the desk creates a label. It is the customer's first return this year, so\nno fee is taken.\nCase B. A customer opens a coffee maker, uses it twice and asks to return it six days after delivery.\nThe item is clean and complete, so the opened item is accepted. If the desk finds coffee inside the\nmachine, it is not clean, and the item goes back to the customer.\nCase C. A customer returns a floor lamp in April and a set of towels in August. The April return was\nfree. The August return is the second in the same calendar year, so the fee is taken from the refund.\nCase D. A customer placed an order on 30 January 2025 and received it on 6 February 2025. The\norder date decides which version applies, so version 1 is used, even though the parcel arrived after\nthe change.\n9. Steps for the returns desk\nScan the label first. If the label cannot be read, search by order number and print a new one.\nCompare the item with the photos on the product page. Check the serial number, then the\naccessories, then the inner packaging. Take a photo of every item worth more than R$ 300 before it\nis moved.\nPlace the item in one of three zones. Zone 1 is for items that can be sold again as new. Zone 2 is for\nitems that need new packaging. Zone 3 is for items that go back to the seller. Items must not stay in a\nzone for more than three working days. The shift lead checks the zones every evening and signs the\nlist.\n10. Talking to the customer\nTell the customer the refund amount before they send the parcel. Look up how many returns they\nhave made in the calendar year, so that the",
+                  "score": 0.6986295
+                },
+                {
+                  "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p2#0",
+                  "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Who pays for the return\nThe first return of each calendar year is free; every later return costs the customer R$ 12.50. The fee\nis deducted from the refund. No fee is charged when the item is wrong, incomplete or not as\ndescribed. In those cases the seller covers the cost.\n5. How to request a return\nThe customer opens the order page, selects the item and chooses a reason. The system creates a\nlabel within one hour. Return labels expire after 15 days. A customer who cannot print a label may\nshow the code at any partner drop-off point.\n6. Items that cannot be returned\n Personalised items made to the customer's order\n Perishable food and cut flowers\n Gift cards and digital codes\n Underwear and swimwear without the hygiene seal\n Mattresses whose protective film has been removed\n7. Exceptions\nA team lead may approve up to two exceptions per customer in any 12-month period. The reason\nmust be written in the case notes. Repeated exceptions are reviewed every quarter by Customer\nOperations.",
+                  "score": 0.6950629
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 53.6,
+            "duration_ms": 1.5,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1873,
+            "output_tokens": 122,
+            "latency_ms": 883.8,
+            "retries": 0,
+            "cached": true
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+            "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nReturns Policy POL-RET-014, version 1 (2023)\nStatus of this document\nPolicy ID: POL-RET-014. Version 1. Effective from 1 March 2023. Owner: Customer Operations.\nThis version was replaced by version 2 on 1 February 2025 and is kept for orders placed before that\ndate.\n1. Purpose\nThis policy explains when a customer may send back an item bought on Quintal Market, who pays for\nthe return, and how staff must handle the request. It applies to marketplace orders and to items sold\ndirectly by Quintal Market.\n2. Return window\nCustomers may return an unopened item within 14 days of delivery. The window starts on the day\nafter the carrier records the delivery. Weekends and public holidays count. A request sent on the last\nday is accepted even if the parcel arrives at our warehouse later.\nOpened items are accepted only when the item does not match its description. The customer must\nexplain the difference in the request form and add at least one photo.\n3. Condition of the item\nThe item must be complete, with its manuals, cables and inner packaging. Staff at the returns desk\ncheck the serial number against the order. If parts are missing, the desk opens a case with the\ncustomer and waits five working days for an answer before the item is sent back.",
+            "score": 0.7090096
+          },
+          {
+            "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p3#1",
+            "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+            "page": 3,
+            "text": "applies. Explain that the time of the refund depends on the payment method. Do not promise a date.\nIf the customer asks why an item cannot be returned, name the rule and send a link to this policy. Do\nnot call an item \"used\" unless the desk has checked it.\nIf the seller and the customer disagree about the condition of the item, the case goes to a team lead.\nThe team lead looks at the photos from the desk and decides within two working days. The decision\nis final for the seller. The customer may ask for one review by Customer Operations.",
+            "score": 0.7070675
+          },
+          {
+            "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p1#0",
+            "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nReturns Policy POL-RET-014, version 2 (2025)\nStatus of this document\nPolicy ID: POL-RET-014. Version 2. Effective from 1 February 2025. Owner: Customer Operations.\nThis version replaces version 1. Orders placed before 1 February 2025 still follow version 1.\n1. Purpose\nThis policy explains when a customer may send back an item bought on Quintal Market, who pays for\nthe return, and how staff must handle the request. It applies to marketplace orders and to items sold\ndirectly by Quintal Market. Damaged items follow a separate policy, POL-DMG-009.\n2. Return window\nCustomers may return an unopened item within 30 days of delivery. The window starts on the day\nafter the carrier records the delivery. Opened items may be returned within 10 days of delivery if they\nare clean and complete.\nA request sent on the last day is accepted even if the parcel arrives at our warehouse later. Staff\nmust not shorten the window for sale items.\n3. Condition of the item\nThe item must be complete, with its manuals, cables and inner packaging. Staff at the returns desk\ncheck the serial number against the order. If parts are missing, the desk contacts the customer and\nwaits three working days for an answer before the item is sent back.",
+            "score": 0.70507896
+          },
+          {
+            "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#0",
+            "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A customer receives a kettle on 2 March and asks to return it unopened on 30 March. The\nrequest is inside the window, so the desk creates a label. It is the customer's first return this year, so\nno fee is taken.\nCase B. A customer opens a coffee maker, uses it twice and asks to return it six days after delivery.\nThe item is clean and complete, so the opened item is accepted. If the desk finds coffee inside the\nmachine, it is not clean, and the item goes back to the customer.\nCase C. A customer returns a floor lamp in April and a set of towels in August. The April return was\nfree. The August return is the second in the same calendar year, so the fee is taken from the refund.\nCase D. A customer placed an order on 30 January 2025 and received it on 6 February 2025. The\norder date decides which version applies, so version 1 is used, even though the parcel arrived after\nthe change.\n9. Steps for the returns desk\nScan the label first. If the label cannot be read, search by order number and print a new one.\nCompare the item with the photos on the product page. Check the serial number, then the\naccessories, then the inner packaging. Take a photo of every item worth more than R$ 300 before it\nis moved.\nPlace the item in one of three zones. Zone 1 is for items that can be sold again as new. Zone 2 is for\nitems that need new packaging. Zone 3 is for items that go back to the seller. Items must not stay in a\nzone for more than three working days. The shift lead checks the zones every evening and signs the\nlist.\n10. Talking to the customer\nTell the customer the refund amount before they send the parcel. Look up how many returns they\nhave made in the calendar year, so that the",
+            "score": 0.6986295
+          },
+          {
+            "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p2#0",
+            "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Who pays for the return\nThe first return of each calendar year is free; every later return costs the customer R$ 12.50. The fee\nis deducted from the refund. No fee is charged when the item is wrong, incomplete or not as\ndescribed. In those cases the seller covers the cost.\n5. How to request a return\nThe customer opens the order page, selects the item and chooses a reason. The system creates a\nlabel within one hour. Return labels expire after 15 days. A customer who cannot print a label may\nshow the code at any partner drop-off point.\n6. Items that cannot be returned\n Personalised items made to the customer's order\n Perishable food and cut flowers\n Gift cards and digital codes\n Underwear and swimwear without the hygiene seal\n Mattresses whose protective film has been removed\n7. Exceptions\nA team lead may approve up to two exceptions per customer in any 12-month period. The reason\nmust be written in the case notes. Repeated exceptions are reviewed every quarter by Customer\nOperations.",
+            "score": 0.6950629
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "An order placed on 10 January 2025 follows version 1 of the returns policy.",
+              "citations": [
+                {
+                  "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+                  "page": 1
+                },
+                {
+                  "chunk_id": "POL-RET-014_returns-policy_v2-2025.pdf#p1#0",
+                  "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+                  "page": 1
+                }
+              ]
+            },
+            {
+              "text": "Under version 1, customers may return an unopened item within 14 days of delivery.",
+              "citations": [
+                {
+                  "chunk_id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": ""
+        }
+      }
+    }
+  ]
+}

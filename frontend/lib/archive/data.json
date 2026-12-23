@@ -1,0 +1,1388 @@
+{
+ "pages": [
+  {
+   "file": "AGR-HOM_home-goods-addendum.pdf",
+   "page": 1
+  },
+  {
+   "file": "AGR-HOM_home-goods-addendum.pdf",
+   "page": 2
+  },
+  {
+   "file": "AGR-HOM_home-goods-addendum.pdf",
+   "page": 3
+  },
+  {
+   "file": "AGR-PRM_premium-seller-agreement.pdf",
+   "page": 1
+  },
+  {
+   "file": "AGR-PRM_premium-seller-agreement.pdf",
+   "page": 2
+  },
+  {
+   "file": "AGR-PRM_premium-seller-agreement.pdf",
+   "page": 3
+  },
+  {
+   "file": "AGR-STD_standard-seller-agreement.pdf",
+   "page": 1
+  },
+  {
+   "file": "AGR-STD_standard-seller-agreement.pdf",
+   "page": 2
+  },
+  {
+   "file": "AGR-STD_standard-seller-agreement.pdf",
+   "page": 3
+  },
+  {
+   "file": "CAT-KIT_kitchen-product-codes.pdf",
+   "page": 1
+  },
+  {
+   "file": "CAT-KIT_kitchen-product-codes.pdf",
+   "page": 2
+  },
+  {
+   "file": "CAT-KIT_kitchen-product-codes.pdf",
+   "page": 3
+  },
+  {
+   "file": "CAT-LUM_lighting-product-codes.pdf",
+   "page": 1
+  },
+  {
+   "file": "CAT-LUM_lighting-product-codes.pdf",
+   "page": 2
+  },
+  {
+   "file": "CAT-LUM_lighting-product-codes.pdf",
+   "page": 3
+  },
+  {
+   "file": "GLO-001_company-glossary.pdf",
+   "page": 1
+  },
+  {
+   "file": "GLO-001_company-glossary.pdf",
+   "page": 2
+  },
+  {
+   "file": "GLO-001_company-glossary.pdf",
+   "page": 3
+  },
+  {
+   "file": "HBK-SUP_support-handbook.pdf",
+   "page": 1
+  },
+  {
+   "file": "HBK-SUP_support-handbook.pdf",
+   "page": 2
+  },
+  {
+   "file": "HBK-SUP_support-handbook.pdf",
+   "page": 3
+  },
+  {
+   "file": "HBK-SUP_support-handbook.pdf",
+   "page": 4
+  },
+  {
+   "file": "INC-2025-0312_payment-gateway-outage.pdf",
+   "page": 1
+  },
+  {
+   "file": "INC-2025-0312_payment-gateway-outage.pdf",
+   "page": 2
+  },
+  {
+   "file": "INC-2025-0312_payment-gateway-outage.pdf",
+   "page": 3
+  },
+  {
+   "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+   "page": 1
+  },
+  {
+   "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+   "page": 2
+  },
+  {
+   "file": "INC-2025-0419_warehouse-scanner-failure.pdf",
+   "page": 3
+  },
+  {
+   "file": "INC-2025-0527_wrong-price-import.pdf",
+   "page": 1
+  },
+  {
+   "file": "INC-2025-0527_wrong-price-import.pdf",
+   "page": 2
+  },
+  {
+   "file": "INC-2025-0527_wrong-price-import.pdf",
+   "page": 3
+  },
+  {
+   "file": "OPS-WHS_warehouse-directory.pdf",
+   "page": 1
+  },
+  {
+   "file": "OPS-WHS_warehouse-directory.pdf",
+   "page": 2
+  },
+  {
+   "file": "OPS-WHS_warehouse-directory.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-DLV-011_delivery-performance-standard.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-DLV-011_delivery-performance-standard.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-DLV-011_delivery-performance-standard.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-DMG-009_damaged-goods-policy.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-DMG-009_damaged-goods-policy.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-DMG-009_damaged-goods-policy.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-PAY-018_payment-methods.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-PAY-018_payment-methods.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-PAY-018_payment-methods.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-PRV-003_customer-data-privacy.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-PRV-003_customer-data-privacy.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-PRV-003_customer-data-privacy.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-REF-021_refund-policy.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-REF-021_refund-policy.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-REF-021_refund-policy.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-RET-014_returns-policy_v1-2023.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-RET-014_returns-policy_v2-2025.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-TRV-005_travel-and-expenses.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-TRV-005_travel-and-expenses.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-TRV-005_travel-and-expenses.pdf",
+   "page": 3
+  },
+  {
+   "file": "POL-WRK-002_remote-work.pdf",
+   "page": 1
+  },
+  {
+   "file": "POL-WRK-002_remote-work.pdf",
+   "page": 2
+  },
+  {
+   "file": "POL-WRK-002_remote-work.pdf",
+   "page": 3
+  },
+  {
+   "file": "REV-2025-01_monthly-review-january.pdf",
+   "page": 1
+  },
+  {
+   "file": "REV-2025-01_monthly-review-january.pdf",
+   "page": 2
+  },
+  {
+   "file": "REV-2025-01_monthly-review-january.pdf",
+   "page": 3
+  },
+  {
+   "file": "REV-2025-02_monthly-review-february.pdf",
+   "page": 1
+  },
+  {
+   "file": "REV-2025-02_monthly-review-february.pdf",
+   "page": 2
+  },
+  {
+   "file": "REV-2025-02_monthly-review-february.pdf",
+   "page": 3
+  },
+  {
+   "file": "REV-2025-03_monthly-review-march.pdf",
+   "page": 1
+  },
+  {
+   "file": "REV-2025-03_monthly-review-march.pdf",
+   "page": 2
+  },
+  {
+   "file": "REV-2025-03_monthly-review-march.pdf",
+   "page": 3
+  },
+  {
+   "file": "REV-2025-04_monthly-review-april.pdf",
+   "page": 1
+  },
+  {
+   "file": "REV-2025-04_monthly-review-april.pdf",
+   "page": 2
+  },
+  {
+   "file": "REV-2025-04_monthly-review-april.pdf",
+   "page": 3
+  },
+  {
+   "file": "REV-2025-05_monthly-review-may.pdf",
+   "page": 1
+  },
+  {
+   "file": "REV-2025-05_monthly-review-may.pdf",
+   "page": 2
+  },
+  {
+   "file": "REV-2025-05_monthly-review-may.pdf",
+   "page": 3
+  },
+  {
+   "file": "REV-2025-06_monthly-review-june.pdf",
+   "page": 1
+  },
+  {
+   "file": "REV-2025-06_monthly-review-june.pdf",
+   "page": 2
+  },
+  {
+   "file": "REV-2025-06_monthly-review-june.pdf",
+   "page": 3
+  }
+ ],
+ "strips": [
+  {
+   "id": "AGR-HOM_home-goods-addendum.pdf#p1#0",
+   "page": 0,
+   "top": 0,
+   "at": [
+    0.5377,
+    0.7095
+   ]
+  },
+  {
+   "id": "AGR-HOM_home-goods-addendum.pdf#p2#0",
+   "page": 1,
+   "top": 0,
+   "at": [
+    0.5444,
+    0.5404
+   ]
+  },
+  {
+   "id": "AGR-HOM_home-goods-addendum.pdf#p3#0",
+   "page": 2,
+   "top": 0,
+   "at": [
+    0.5152,
+    0.4973
+   ]
+  },
+  {
+   "id": "AGR-HOM_home-goods-addendum.pdf#p3#1",
+   "page": 2,
+   "top": 0.5475,
+   "at": [
+    0.4766,
+    0.5388
+   ]
+  },
+  {
+   "id": "AGR-PRM_premium-seller-agreement.pdf#p1#0",
+   "page": 3,
+   "top": 0,
+   "at": [
+    0.6002,
+    0.6908
+   ]
+  },
+  {
+   "id": "AGR-PRM_premium-seller-agreement.pdf#p2#0",
+   "page": 4,
+   "top": 0,
+   "at": [
+    0.4739,
+    0.2077
+   ]
+  },
+  {
+   "id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+   "page": 5,
+   "top": 0,
+   "at": [
+    0.6141,
+    0.4736
+   ]
+  },
+  {
+   "id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+   "page": 5,
+   "top": 0.5119,
+   "at": [
+    0.4791,
+    0.0428
+   ]
+  },
+  {
+   "id": "AGR-STD_standard-seller-agreement.pdf#p1#0",
+   "page": 6,
+   "top": 0,
+   "at": [
+    0.5779,
+    0.6458
+   ]
+  },
+  {
+   "id": "AGR-STD_standard-seller-agreement.pdf#p2#0",
+   "page": 7,
+   "top": 0,
+   "at": [
+    0.448,
+    0.2518
+   ]
+  },
+  {
+   "id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+   "page": 8,
+   "top": 0,
+   "at": [
+    0.6211,
+    0.4262
+   ]
+  },
+  {
+   "id": "AGR-STD_standard-seller-agreement.pdf#p3#1",
+   "page": 8,
+   "top": 0.5119,
+   "at": [
+    0.4492,
+    0.0
+   ]
+  },
+  {
+   "id": "CAT-KIT_kitchen-product-codes.pdf#p1#0",
+   "page": 9,
+   "top": 0,
+   "at": [
+    0.5394,
+    0.9312
+   ]
+  },
+  {
+   "id": "CAT-KIT_kitchen-product-codes.pdf#p2#0",
+   "page": 10,
+   "top": 0,
+   "at": [
+    0.577,
+    0.9709
+   ]
+  },
+  {
+   "id": "CAT-KIT_kitchen-product-codes.pdf#p3#0",
+   "page": 11,
+   "top": 0,
+   "at": [
+    0.5573,
+    0.8853
+   ]
+  },
+  {
+   "id": "CAT-KIT_kitchen-product-codes.pdf#p3#1",
+   "page": 11,
+   "top": 0.4596,
+   "at": [
+    0.3829,
+    0.5103
+   ]
+  },
+  {
+   "id": "CAT-LUM_lighting-product-codes.pdf#p1#0",
+   "page": 12,
+   "top": 0,
+   "at": [
+    0.4815,
+    0.956
+   ]
+  },
+  {
+   "id": "CAT-LUM_lighting-product-codes.pdf#p2#0",
+   "page": 13,
+   "top": 0,
+   "at": [
+    0.4553,
+    1.0
+   ]
+  },
+  {
+   "id": "CAT-LUM_lighting-product-codes.pdf#p3#0",
+   "page": 14,
+   "top": 0,
+   "at": [
+    0.4828,
+    0.8878
+   ]
+  },
+  {
+   "id": "CAT-LUM_lighting-product-codes.pdf#p3#1",
+   "page": 14,
+   "top": 0.487,
+   "at": [
+    0.4474,
+    0.4957
+   ]
+  },
+  {
+   "id": "GLO-001_company-glossary.pdf#p1#0",
+   "page": 15,
+   "top": 0,
+   "at": [
+    0.4313,
+    0.6515
+   ]
+  },
+  {
+   "id": "GLO-001_company-glossary.pdf#p2#0",
+   "page": 16,
+   "top": 0,
+   "at": [
+    0.677,
+    0.5292
+   ]
+  },
+  {
+   "id": "GLO-001_company-glossary.pdf#p3#0",
+   "page": 17,
+   "top": 0,
+   "at": [
+    0.3742,
+    0.6257
+   ]
+  },
+  {
+   "id": "GLO-001_company-glossary.pdf#p3#1",
+   "page": 17,
+   "top": 0.5214,
+   "at": [
+    0.3596,
+    0.428
+   ]
+  },
+  {
+   "id": "HBK-SUP_support-handbook.pdf#p1#0",
+   "page": 18,
+   "top": 0,
+   "at": [
+    0.681,
+    0.4813
+   ]
+  },
+  {
+   "id": "HBK-SUP_support-handbook.pdf#p2#0",
+   "page": 19,
+   "top": 0,
+   "at": [
+    0.623,
+    0.2299
+   ]
+  },
+  {
+   "id": "HBK-SUP_support-handbook.pdf#p3#0",
+   "page": 20,
+   "top": 0,
+   "at": [
+    0.8004,
+    0.7818
+   ]
+  },
+  {
+   "id": "HBK-SUP_support-handbook.pdf#p4#0",
+   "page": 21,
+   "top": 0,
+   "at": [
+    0.5087,
+    0.3638
+   ]
+  },
+  {
+   "id": "HBK-SUP_support-handbook.pdf#p4#1",
+   "page": 21,
+   "top": 0.4864,
+   "at": [
+    0.8289,
+    0.7347
+   ]
+  },
+  {
+   "id": "INC-2025-0312_payment-gateway-outage.pdf#p1#0",
+   "page": 22,
+   "top": 0,
+   "at": [
+    0.8796,
+    0.221
+   ]
+  },
+  {
+   "id": "INC-2025-0312_payment-gateway-outage.pdf#p2#0",
+   "page": 23,
+   "top": 0,
+   "at": [
+    0.7873,
+    0.1549
+   ]
+  },
+  {
+   "id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+   "page": 24,
+   "top": 0,
+   "at": [
+    0.8219,
+    0.1959
+   ]
+  },
+  {
+   "id": "INC-2025-0312_payment-gateway-outage.pdf#p3#1",
+   "page": 24,
+   "top": 0.5404,
+   "at": [
+    0.7986,
+    0.1079
+   ]
+  },
+  {
+   "id": "INC-2025-0419_warehouse-scanner-failure.pdf#p1#0",
+   "page": 25,
+   "top": 0,
+   "at": [
+    0.8798,
+    0.2686
+   ]
+  },
+  {
+   "id": "INC-2025-0419_warehouse-scanner-failure.pdf#p2#0",
+   "page": 26,
+   "top": 0,
+   "at": [
+    0.8122,
+    0.2728
+   ]
+  },
+  {
+   "id": "INC-2025-0419_warehouse-scanner-failure.pdf#p3#0",
+   "page": 27,
+   "top": 0,
+   "at": [
+    0.7953,
+    0.3189
+   ]
+  },
+  {
+   "id": "INC-2025-0527_wrong-price-import.pdf#p1#0",
+   "page": 28,
+   "top": 0,
+   "at": [
+    0.8766,
+    0.3208
+   ]
+  },
+  {
+   "id": "INC-2025-0527_wrong-price-import.pdf#p2#0",
+   "page": 29,
+   "top": 0,
+   "at": [
+    0.9084,
+    0.3937
+   ]
+  },
+  {
+   "id": "INC-2025-0527_wrong-price-import.pdf#p3#0",
+   "page": 30,
+   "top": 0,
+   "at": [
+    0.9377,
+    0.3414
+   ]
+  },
+  {
+   "id": "INC-2025-0527_wrong-price-import.pdf#p3#1",
+   "page": 30,
+   "top": 0.5855,
+   "at": [
+    1.0,
+    0.3603
+   ]
+  },
+  {
+   "id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+   "page": 31,
+   "top": 0,
+   "at": [
+    0.7585,
+    0.4105
+   ]
+  },
+  {
+   "id": "OPS-WHS_warehouse-directory.pdf#p2#0",
+   "page": 32,
+   "top": 0,
+   "at": [
+    0.6828,
+    0.5766
+   ]
+  },
+  {
+   "id": "OPS-WHS_warehouse-directory.pdf#p3#0",
+   "page": 33,
+   "top": 0,
+   "at": [
+    0.6302,
+    0.3704
+   ]
+  },
+  {
+   "id": "OPS-WHS_warehouse-directory.pdf#p3#1",
+   "page": 33,
+   "top": 0.4953,
+   "at": [
+    0.0702,
+    0.0844
+   ]
+  },
+  {
+   "id": "POL-DLV-011_delivery-performance-standard.pdf#p1#0",
+   "page": 34,
+   "top": 0,
+   "at": [
+    0.2171,
+    0.3984
+   ]
+  },
+  {
+   "id": "POL-DLV-011_delivery-performance-standard.pdf#p2#0",
+   "page": 35,
+   "top": 0,
+   "at": [
+    0.2961,
+    0.344
+   ]
+  },
+  {
+   "id": "POL-DLV-011_delivery-performance-standard.pdf#p3#0",
+   "page": 36,
+   "top": 0,
+   "at": [
+    0.2841,
+    0.3909
+   ]
+  },
+  {
+   "id": "POL-DLV-011_delivery-performance-standard.pdf#p3#1",
+   "page": 36,
+   "top": 0.5475,
+   "at": [
+    0.2296,
+    0.3347
+   ]
+  },
+  {
+   "id": "POL-DMG-009_damaged-goods-policy.pdf#p1#0",
+   "page": 37,
+   "top": 0,
+   "at": [
+    0.6889,
+    0.4258
+   ]
+  },
+  {
+   "id": "POL-DMG-009_damaged-goods-policy.pdf#p2#0",
+   "page": 38,
+   "top": 0,
+   "at": [
+    0.5507,
+    0.4567
+   ]
+  },
+  {
+   "id": "POL-DMG-009_damaged-goods-policy.pdf#p3#0",
+   "page": 39,
+   "top": 0,
+   "at": [
+    0.5123,
+    0.4174
+   ]
+  },
+  {
+   "id": "POL-DMG-009_damaged-goods-policy.pdf#p3#1",
+   "page": 39,
+   "top": 0.5475,
+   "at": [
+    0.4617,
+    0.4491
+   ]
+  },
+  {
+   "id": "POL-PAY-018_payment-methods.pdf#p1#0",
+   "page": 40,
+   "top": 0,
+   "at": [
+    0.7361,
+    0.2709
+   ]
+  },
+  {
+   "id": "POL-PAY-018_payment-methods.pdf#p2#0",
+   "page": 41,
+   "top": 0,
+   "at": [
+    0.7157,
+    0.1916
+   ]
+  },
+  {
+   "id": "POL-PAY-018_payment-methods.pdf#p3#0",
+   "page": 42,
+   "top": 0,
+   "at": [
+    0.6903,
+    0.2358
+   ]
+  },
+  {
+   "id": "POL-PAY-018_payment-methods.pdf#p3#1",
+   "page": 42,
+   "top": 0.5297,
+   "at": [
+    0.6484,
+    0.1857
+   ]
+  },
+  {
+   "id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+   "page": 43,
+   "top": 0,
+   "at": [
+    0.4833,
+    0.3196
+   ]
+  },
+  {
+   "id": "POL-PRV-003_customer-data-privacy.pdf#p2#0",
+   "page": 44,
+   "top": 0,
+   "at": [
+    0.4254,
+    0.3444
+   ]
+  },
+  {
+   "id": "POL-PRV-003_customer-data-privacy.pdf#p3#0",
+   "page": 45,
+   "top": 0,
+   "at": [
+    0.4545,
+    0.3925
+   ]
+  },
+  {
+   "id": "POL-PRV-003_customer-data-privacy.pdf#p3#1",
+   "page": 45,
+   "top": 0.5297,
+   "at": [
+    0.3876,
+    0.3846
+   ]
+  },
+  {
+   "id": "POL-REF-021_refund-policy.pdf#p1#0",
+   "page": 46,
+   "top": 0,
+   "at": [
+    0.6976,
+    0.3278
+   ]
+  },
+  {
+   "id": "POL-REF-021_refund-policy.pdf#p2#0",
+   "page": 47,
+   "top": 0,
+   "at": [
+    0.5695,
+    0.1953
+   ]
+  },
+  {
+   "id": "POL-REF-021_refund-policy.pdf#p3#0",
+   "page": 48,
+   "top": 0,
+   "at": [
+    0.6431,
+    0.2754
+   ]
+  },
+  {
+   "id": "POL-REF-021_refund-policy.pdf#p3#1",
+   "page": 48,
+   "top": 0.5036,
+   "at": [
+    0.6671,
+    0.1399
+   ]
+  },
+  {
+   "id": "POL-RET-014_returns-policy_v1-2023.pdf#p1#0",
+   "page": 49,
+   "top": 0,
+   "at": [
+    0.7591,
+    0.3592
+   ]
+  },
+  {
+   "id": "POL-RET-014_returns-policy_v1-2023.pdf#p2#0",
+   "page": 50,
+   "top": 0,
+   "at": [
+    0.558,
+    0.2435
+   ]
+  },
+  {
+   "id": "POL-RET-014_returns-policy_v1-2023.pdf#p3#0",
+   "page": 51,
+   "top": 0,
+   "at": [
+    0.566,
+    0.2988
+   ]
+  },
+  {
+   "id": "POL-RET-014_returns-policy_v1-2023.pdf#p3#1",
+   "page": 51,
+   "top": 0.5036,
+   "at": [
+    0.6127,
+    0.1097
+   ]
+  },
+  {
+   "id": "POL-RET-014_returns-policy_v2-2025.pdf#p1#0",
+   "page": 52,
+   "top": 0,
+   "at": [
+    0.6971,
+    0.3785
+   ]
+  },
+  {
+   "id": "POL-RET-014_returns-policy_v2-2025.pdf#p2#0",
+   "page": 53,
+   "top": 0,
+   "at": [
+    0.5072,
+    0.275
+   ]
+  },
+  {
+   "id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#0",
+   "page": 54,
+   "top": 0,
+   "at": [
+    0.6303,
+    0.3222
+   ]
+  },
+  {
+   "id": "POL-RET-014_returns-policy_v2-2025.pdf#p3#1",
+   "page": 54,
+   "top": 0.4763,
+   "at": [
+    0.5515,
+    0.1302
+   ]
+  },
+  {
+   "id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+   "page": 55,
+   "top": 0,
+   "at": [
+    0.7405,
+    0.5041
+   ]
+  },
+  {
+   "id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p2#0",
+   "page": 56,
+   "top": 0,
+   "at": [
+    0.3868,
+    0.2311
+   ]
+  },
+  {
+   "id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#0",
+   "page": 57,
+   "top": 0,
+   "at": [
+    0.5717,
+    0.3462
+   ]
+  },
+  {
+   "id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#1",
+   "page": 57,
+   "top": 0.5119,
+   "at": [
+    0.3164,
+    0.1157
+   ]
+  },
+  {
+   "id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+   "page": 58,
+   "top": 0,
+   "at": [
+    0.7407,
+    0.4565
+   ]
+  },
+  {
+   "id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p2#0",
+   "page": 59,
+   "top": 0,
+   "at": [
+    0.3225,
+    0.2462
+   ]
+  },
+  {
+   "id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#0",
+   "page": 60,
+   "top": 0,
+   "at": [
+    0.5713,
+    0.3939
+   ]
+  },
+  {
+   "id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#1",
+   "page": 60,
+   "top": 0.4941,
+   "at": [
+    0.3731,
+    0.1419
+   ]
+  },
+  {
+   "id": "POL-TRV-005_travel-and-expenses.pdf#p1#0",
+   "page": 61,
+   "top": 0,
+   "at": [
+    0.8188,
+    0.5074
+   ]
+  },
+  {
+   "id": "POL-TRV-005_travel-and-expenses.pdf#p2#0",
+   "page": 62,
+   "top": 0,
+   "at": [
+    0.7719,
+    0.5464
+   ]
+  },
+  {
+   "id": "POL-TRV-005_travel-and-expenses.pdf#p3#0",
+   "page": 63,
+   "top": 0,
+   "at": [
+    0.816,
+    0.5825
+   ]
+  },
+  {
+   "id": "POL-TRV-005_travel-and-expenses.pdf#p3#1",
+   "page": 63,
+   "top": 0.4864,
+   "at": [
+    0.7689,
+    0.6819
+   ]
+  },
+  {
+   "id": "POL-WRK-002_remote-work.pdf#p1#0",
+   "page": 64,
+   "top": 0,
+   "at": [
+    0.9415,
+    0.5882
+   ]
+  },
+  {
+   "id": "POL-WRK-002_remote-work.pdf#p2#0",
+   "page": 65,
+   "top": 0,
+   "at": [
+    0.8804,
+    0.5675
+   ]
+  },
+  {
+   "id": "POL-WRK-002_remote-work.pdf#p3#0",
+   "page": 66,
+   "top": 0,
+   "at": [
+    0.8352,
+    0.6282
+   ]
+  },
+  {
+   "id": "POL-WRK-002_remote-work.pdf#p3#1",
+   "page": 66,
+   "top": 0.4941,
+   "at": [
+    0.8362,
+    0.6758
+   ]
+  },
+  {
+   "id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+   "page": 67,
+   "top": 0,
+   "at": [
+    0.3519,
+    0.7183
+   ]
+  },
+  {
+   "id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+   "page": 68,
+   "top": 0,
+   "at": [
+    0.8075,
+    0.9382
+   ]
+  },
+  {
+   "id": "REV-2025-01_monthly-review-january.pdf#p3#0",
+   "page": 69,
+   "top": 0,
+   "at": [
+    0.2133,
+    0.496
+   ]
+  },
+  {
+   "id": "REV-2025-01_monthly-review-january.pdf#p3#1",
+   "page": 69,
+   "top": 0.6426,
+   "at": [
+    0.1124,
+    0.1217
+   ]
+  },
+  {
+   "id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+   "page": 70,
+   "top": 0,
+   "at": [
+    0.4039,
+    0.7489
+   ]
+  },
+  {
+   "id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+   "page": 71,
+   "top": 0,
+   "at": [
+    0.8047,
+    0.8534
+   ]
+  },
+  {
+   "id": "REV-2025-02_monthly-review-february.pdf#p3#0",
+   "page": 72,
+   "top": 0,
+   "at": [
+    0.0977,
+    0.4463
+   ]
+  },
+  {
+   "id": "REV-2025-02_monthly-review-february.pdf#p3#1",
+   "page": 72,
+   "top": 0.6426,
+   "at": [
+    0.1124,
+    0.2148
+   ]
+  },
+  {
+   "id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+   "page": 73,
+   "top": 0,
+   "at": [
+    0.4796,
+    0.685
+   ]
+  },
+  {
+   "id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+   "page": 74,
+   "top": 0,
+   "at": [
+    0.8372,
+    0.8953
+   ]
+  },
+  {
+   "id": "REV-2025-03_monthly-review-march.pdf#p3#0",
+   "page": 75,
+   "top": 0,
+   "at": [
+    0.0944,
+    0.4939
+   ]
+  },
+  {
+   "id": "REV-2025-03_monthly-review-march.pdf#p3#1",
+   "page": 75,
+   "top": 0.6426,
+   "at": [
+    0.1476,
+    0.1624
+   ]
+  },
+  {
+   "id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+   "page": 76,
+   "top": 0,
+   "at": [
+    0.4717,
+    0.7488
+   ]
+  },
+  {
+   "id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+   "page": 77,
+   "top": 0,
+   "at": [
+    0.7057,
+    0.8956
+   ]
+  },
+  {
+   "id": "REV-2025-04_monthly-review-april.pdf#p3#0",
+   "page": 78,
+   "top": 0,
+   "at": [
+    0.1519,
+    0.5229
+   ]
+  },
+  {
+   "id": "REV-2025-04_monthly-review-april.pdf#p3#1",
+   "page": 78,
+   "top": 0.6426,
+   "at": [
+    0.028,
+    0.1231
+   ]
+  },
+  {
+   "id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+   "page": 79,
+   "top": 0,
+   "at": [
+    0.3516,
+    0.6707
+   ]
+  },
+  {
+   "id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+   "page": 80,
+   "top": 0,
+   "at": [
+    0.7338,
+    0.939
+   ]
+  },
+  {
+   "id": "REV-2025-05_monthly-review-may.pdf#p3#0",
+   "page": 81,
+   "top": 0,
+   "at": [
+    0.155,
+    0.4174
+   ]
+  },
+  {
+   "id": "REV-2025-05_monthly-review-may.pdf#p3#1",
+   "page": 81,
+   "top": 0.6426,
+   "at": [
+    0.0638,
+    0.1762
+   ]
+  },
+  {
+   "id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+   "page": 82,
+   "top": 0,
+   "at": [
+    0.4143,
+    0.6979
+   ]
+  },
+  {
+   "id": "REV-2025-06_monthly-review-june.pdf#p2#0",
+   "page": 83,
+   "top": 0,
+   "at": [
+    0.7323,
+    0.8507
+   ]
+  },
+  {
+   "id": "REV-2025-06_monthly-review-june.pdf#p3#0",
+   "page": 84,
+   "top": 0,
+   "at": [
+    0.2071,
+    0.4485
+   ]
+  },
+  {
+   "id": "REV-2025-06_monthly-review-june.pdf#p3#1",
+   "page": 84,
+   "top": 0.6426,
+   "at": [
+    0.0,
+    0.1925
+   ]
+  }
+ ],
+ "questions": {
+  "calc-04": [
+   0.3702,
+   0.7903
+  ],
+  "calc-05": [
+   0.3019,
+   0.7505
+  ],
+  "follow-01": [
+   0.6039,
+   0.0624
+  ],
+  "none-02": [
+   0.8959,
+   0.6494
+  ],
+  "code-03": [
+   0.9362,
+   0.1947
+  ],
+  "similar-02": [
+   0.6119,
+   0.5446
+  ],
+  "multi-03": [
+   0.563,
+   0.7537
+  ],
+  "version-02": [
+   0.6242,
+   0.0169
+  ]
+ }
+}
