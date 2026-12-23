@@ -113,3 +113,7 @@ Record choices and things that did not work. This is interview material.
 - What we checked first: with a score limit of 0 (the middle of the reranker's scale), the weak questions would be calc-05, which has its page already, and five questions that no document answers. Nothing could be rescued.
 - Choice and why: the answering model's own verdict. It reads the passages anyway, so good questions cost no extra call. Then one new query for the missing part, and the new passages are added to the old ones. Never a third search.
 - Rule, written before the measurement: keep it if at least one question is rescued, all 6 questions without an answer are still refused, and no right answer turns wrong.
+- Measured effect: tried on the 8 questions that were refused before or have no answer (`2026-12-23-9fa13f6-u3-before.json` and `-u3-after.json`). Rescued: 0. Correct refusals: 6/6 both times. Model calls: 24 instead of 14.
+- Why: after U1 and U2 the first search already finds every needed page, except in multi-01. That question asks two things at once, and the new query mixed them again. Splitting the question is the work of the planner (U5). fact-04, which this step was meant to rescue, was already fixed by U1.
+- **Removed.** The code is in Git, commit `9fa13f6`. We did not change the prompt until multi-01 passed, because that would be tuning on the test.
+- What would change our mind: a larger collection where the first search misses pages more often.

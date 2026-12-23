@@ -1,0 +1,1805 @@
+{
+  "version": "u3-after",
+  "created": "2026-12-23T12:45:13+00:00",
+  "git_sha": "9fa13f6",
+  "kind": "answers",
+  "dataset": "v1_40",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunk_tokens": 400,
+    "chunk_overlap": 50,
+    "llm_model": "gemini/gemini-3.5-flash-lite",
+    "llm_cache": true,
+    "top_k": 5,
+    "search_again": true,
+    "search": "hybrid",
+    "rerank": true
+  },
+  "metrics": {
+    "correct_by_code": "7/8",
+    "correct_by_hand": "Not graded yet",
+    "faithful_by_hand": "Not graded yet",
+    "correct_refusals": "6/6",
+    "wrong_refusals": "1/2",
+    "routing": "6/7",
+    "errors": 0,
+    "latency_ms_p50": null,
+    "latency_ms_p95": null,
+    "llm_calls_total": 24,
+    "llm_calls_per_question": 3.0,
+    "tokens_per_question": 3426,
+    "by_type": {
+      "single_fact": "1/1",
+      "unanswerable": "6/6",
+      "multi_part": "0/1"
+    }
+  },
+  "questions": [
+    {
+      "id": "fact-04",
+      "type": "single_fact",
+      "question": "For how long do we keep support chat transcripts?",
+      "history": [],
+      "expected_answer": "24 months, then they are deleted.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "retrieval",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4921.3,
+      "llm_calls": 2,
+      "tokens": 1789,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "For how long do we keep support chat transcripts?",
+        "full_question": "For how long do we keep support chat transcripts?",
+        "route": "retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 8.6,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 9.6,
+            "duration_ms": 1.4,
+            "detail": {
+              "route": "retrieval"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 12.6,
+            "duration_ms": 792.6,
+            "detail": {
+              "query": "For how long do we keep support chat transcripts?",
+              "passages": [
+                {
+                  "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+                  "file": "POL-PRV-003_customer-data-privacy.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Data and Privacy Policy POL-PRV-003\n1. Principles\nPolicy ID: POL-PRV-003. Effective from 15 January 2024. Owner: Legal. We collect only what we\nneed to deliver an order, prevent fraud and meet tax rules. Staff see only the data their role needs.\n2. Retention\nData Kept for Then\nOrder and invoice records 10 years Deleted\nSupport chat transcripts 24 months Deleted\nCall recordings 90 days Deleted\nMarketing consent Until withdrawn Kept as proof for 5 years\n3. Requests from customers\nA customer request to see or delete personal data must be answered within 15 calendar days. The\nprivacy desk handles all requests. Support agents pass the request on the same day and do not\npromise a result.\nDeletion does not cover invoice records that the law tells us to keep. The answer to the customer\nmust say which records stay and why.",
+                  "score": 4.6933979988098145
+                },
+                {
+                  "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+                  "file": "INC-2025-0312_payment-gateway-outage.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\nHow customers were affected\nCustomers saw a short message that the card was refused. Many tried a second card, which also\nfailed. The support team received the first chat at 14:09. By 15:00 the waiting time in chat was above\nten minutes. Agents were told to suggest Pix, but the first message with this advice was sent only at\n14:35, because nobody was sure whether Pix was safe to use.\nSome customers were afraid that they had paid twice. The payment team checked all card requests\nfrom the afternoon. No card was charged, because the provider refused the requests before any\nmoney moved. A message with this information was sent to all affected customers on the next\nmorning.\nWhat went well\nThe alert worked and reached the right person within five minutes. The status page was updated\nevery twenty minutes. The provider answered the phone quickly and shared its own log. The new\ncertificate could be installed without stopping the shop, so other payment methods were never\ninterrupted.\nWhat did not go well\nWe lost time because we looked for the fault at the provider first. The error text said that the request\nwas not trusted, which points to a certificate, but the runbook did not explain this code. The person\nwho had renewed the certificate last year had moved to another team. The access rights for the\ncertificate store had to be requested during the incident, which took eleven minutes.\nQuestions for the review\nWhy did one person's mailbox hold the only reminder? How many other certificates have the same\nproblem? The review found four more certificates that would expire within six months. All of them are\nnow in the shared calendar. The runbook has a new page with the most common gateway codes and\ntheir meaning.\nLessons\nLook at our own side and the provider's side at the same time, with two people. Write down who owns\nevery technical account, and check the list when a team changes. Test the renewal once per year,",
+                  "score": -1.7054102420806885
+                },
+                {
+                  "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+                  "file": "HBK-SUP_support-handbook.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Difficult conversations\nStay calm, repeat the problem in your own words and offer the next step. If a customer makes\nthreats, end the conversation and tell your team lead. After a threatening call the agent takes a\n15-minute break, which counts as working time.\n7. Opening hours\nPhone support is open from 08:00 to 20:00 on weekdays and from 09:00 to 15:00 on Saturdays. Chat\nis open every day from 07:00 to 23:00. On public holidays only chat is open.\n8. Languages\nSupport is offered in Portuguese and Spanish. English messages are answered by email only.",
+                  "score": -4.206113338470459
+                },
+                {
+                  "chunk_id": "HBK-SUP_support-handbook.pdf#p4#1",
+                  "file": "HBK-SUP_support-handbook.pdf",
+                  "page": 4,
+                  "text": "Handover between shifts\nWrite open cases into the handover list fifteen minutes before the end of the shift. Name the\ncustomer, the promise that was made and the time of the next step. The next shift reads the list\nbefore it opens new cases. A promise to a customer stays valid, even if another agent made it.\n12. Training\nNew agents listen to calls for one week and answer emails with help in the second week. Chat starts\nin the third week. Each agent has a talk with the team lead every month about three cases: one that\nwent well, one that was difficult and one chosen by chance.",
+                  "score": -6.404109954833984
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": -6.725566387176514
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 805.3,
+            "duration_ms": 4116.0,
+            "detail": {
+              "outcome": "answered"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 181,
+            "output_tokens": 13,
+            "latency_ms": 1502.6,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1533,
+            "output_tokens": 62,
+            "latency_ms": 935.7,
+            "waited_ms": 0.0,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+            "file": "POL-PRV-003_customer-data-privacy.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Data and Privacy Policy POL-PRV-003\n1. Principles\nPolicy ID: POL-PRV-003. Effective from 15 January 2024. Owner: Legal. We collect only what we\nneed to deliver an order, prevent fraud and meet tax rules. Staff see only the data their role needs.\n2. Retention\nData Kept for Then\nOrder and invoice records 10 years Deleted\nSupport chat transcripts 24 months Deleted\nCall recordings 90 days Deleted\nMarketing consent Until withdrawn Kept as proof for 5 years\n3. Requests from customers\nA customer request to see or delete personal data must be answered within 15 calendar days. The\nprivacy desk handles all requests. Support agents pass the request on the same day and do not\npromise a result.\nDeletion does not cover invoice records that the law tells us to keep. The answer to the customer\nmust say which records stay and why.",
+            "score": 4.6933979988098145
+          },
+          {
+            "chunk_id": "INC-2025-0312_payment-gateway-outage.pdf#p3#0",
+            "file": "INC-2025-0312_payment-gateway-outage.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\nHow customers were affected\nCustomers saw a short message that the card was refused. Many tried a second card, which also\nfailed. The support team received the first chat at 14:09. By 15:00 the waiting time in chat was above\nten minutes. Agents were told to suggest Pix, but the first message with this advice was sent only at\n14:35, because nobody was sure whether Pix was safe to use.\nSome customers were afraid that they had paid twice. The payment team checked all card requests\nfrom the afternoon. No card was charged, because the provider refused the requests before any\nmoney moved. A message with this information was sent to all affected customers on the next\nmorning.\nWhat went well\nThe alert worked and reached the right person within five minutes. The status page was updated\nevery twenty minutes. The provider answered the phone quickly and shared its own log. The new\ncertificate could be installed without stopping the shop, so other payment methods were never\ninterrupted.\nWhat did not go well\nWe lost time because we looked for the fault at the provider first. The error text said that the request\nwas not trusted, which points to a certificate, but the runbook did not explain this code. The person\nwho had renewed the certificate last year had moved to another team. The access rights for the\ncertificate store had to be requested during the incident, which took eleven minutes.\nQuestions for the review\nWhy did one person's mailbox hold the only reminder? How many other certificates have the same\nproblem? The review found four more certificates that would expire within six months. All of them are\nnow in the shared calendar. The runbook has a new page with the most common gateway codes and\ntheir meaning.\nLessons\nLook at our own side and the provider's side at the same time, with two people. Write down who owns\nevery technical account, and check the list when a team changes. Test the renewal once per year,",
+            "score": -1.7054102420806885
+          },
+          {
+            "chunk_id": "HBK-SUP_support-handbook.pdf#p3#0",
+            "file": "HBK-SUP_support-handbook.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Difficult conversations\nStay calm, repeat the problem in your own words and offer the next step. If a customer makes\nthreats, end the conversation and tell your team lead. After a threatening call the agent takes a\n15-minute break, which counts as working time.\n7. Opening hours\nPhone support is open from 08:00 to 20:00 on weekdays and from 09:00 to 15:00 on Saturdays. Chat\nis open every day from 07:00 to 23:00. On public holidays only chat is open.\n8. Languages\nSupport is offered in Portuguese and Spanish. English messages are answered by email only.",
+            "score": -4.206113338470459
+          },
+          {
+            "chunk_id": "HBK-SUP_support-handbook.pdf#p4#1",
+            "file": "HBK-SUP_support-handbook.pdf",
+            "page": 4,
+            "text": "Handover between shifts\nWrite open cases into the handover list fifteen minutes before the end of the shift. Name the\ncustomer, the promise that was made and the time of the next step. The next shift reads the list\nbefore it opens new cases. A promise to a customer stays valid, even if another agent made it.\n12. Training\nNew agents listen to calls for one week and answer emails with help in the second week. Chat starts\nin the third week. Each agent has a talk with the team lead every month about three cases: one that\nwent well, one that was difficult and one chosen by chance.",
+            "score": -6.404109954833984
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": -6.725566387176514
+          }
+        ],
+        "answer": {
+          "outcome": "answered",
+          "claims": [
+            {
+              "text": "Support chat transcripts are kept for 24 months before being deleted.",
+              "citations": [
+                {
+                  "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+                  "file": "POL-PRV-003_customer-data-privacy.pdf",
+                  "page": 1
+                }
+              ]
+            }
+          ],
+          "reason": "",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "none-01",
+      "type": "unanswerable",
+      "question": "Who is the chief executive of Quintal Market?",
+      "history": [],
+      "expected_answer": "Not enough evidence. No document names the chief executive.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "retrieval",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 2737.3,
+      "llm_calls": 4,
+      "tokens": 5165,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Who is the chief executive of Quintal Market?",
+        "full_question": "Who is the chief executive of Quintal Market?",
+        "route": "retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 1.3,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 1.7,
+            "duration_ms": 0.7,
+            "detail": {
+              "route": "retrieval"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 3.6,
+            "duration_ms": 594.6,
+            "detail": {
+              "query": "Who is the chief executive of Quintal Market?",
+              "passages": [
+                {
+                  "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+                  "file": "POL-PRV-003_customer-data-privacy.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Data and Privacy Policy POL-PRV-003\n1. Principles\nPolicy ID: POL-PRV-003. Effective from 15 January 2024. Owner: Legal. We collect only what we\nneed to deliver an order, prevent fraud and meet tax rules. Staff see only the data their role needs.\n2. Retention\nData Kept for Then\nOrder and invoice records 10 years Deleted\nSupport chat transcripts 24 months Deleted\nCall recordings 90 days Deleted\nMarketing consent Until withdrawn Kept as proof for 5 years\n3. Requests from customers\nA customer request to see or delete personal data must be answered within 15 calendar days. The\nprivacy desk handles all requests. Support agents pass the request on the same day and do not\npromise a result.\nDeletion does not cover invoice records that the law tells us to keep. The answer to the customer\nmust say which records stay and why.",
+                  "score": -0.09975539147853851
+                },
+                {
+                  "chunk_id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+                  "file": "OPS-WHS_warehouse-directory.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nWarehouse Directory OPS-WHS\n1. Sites\nDocument ID: OPS-WHS. Edition: May 2025. Owner: Warehouse Operations.\nSite code City Floor area Daily capacity Site manager\nWH-CPQ2 Campinas 18,400 m2 21,000 parcels Helena Prado\nWH-REC1 Recife 9,600 m2 8,500 parcels Davi Nogueira\nWH-CWB3 Curitiba 12,100 m2 13,200 parcels Sofia Lemos\n2. Cut-off times\nOrders paid before 13:00 leave the warehouse on the same working day. Express orders have a later\nlimit of 15:30. In November the limit for normal orders moves to 11:00.\n3. Returns desk\nAll returned parcels are inspected in Curitiba (WH-CWB3). The other sites do not inspect returns. A\nreturn that arrives at the wrong site is sent on within one working day.",
+                  "score": -0.1751345694065094
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+                  "score": -0.39789700508117676
+                },
+                {
+                  "chunk_id": "POL-PAY-018_payment-methods.pdf#p1#0",
+                  "file": "POL-PAY-018_payment-methods.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPayment Methods Policy POL-PAY-018\n1. Accepted methods\nPolicy ID: POL-PAY-018. Effective from 1 June 2024. Owner: Finance Operations. Quintal Market\naccepts credit card, debit card, Pix, boleto and vouchers. Cash on delivery is not offered.\n2. Instalments\nCredit card orders of R$ 120 or more may be paid in up to 10 instalments without interest. The\nsmallest instalment is R$ 12. Debit card, Pix and boleto are always paid in full.\nA purchase with more than 6 instalments is called a long-instalment purchase and is reviewed by\nFinance every quarter.\n3. Boleto\nA boleto expires 3 calendar days after it is issued. Stock is held until it expires. An expired boleto\ncannot be renewed; the customer places a new order.\n4. Vouchers\nVouchers may be combined with one other method. At most 2 vouchers can be used on one order. A\nvoucher has no cash value and cannot be used to buy gift cards.",
+                  "score": -0.4714655876159668
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 2 (2025)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 2. Effective from 1 April 2025. Owner: Logistics. This version\nreplaces version 1 from April 2023.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 6 to 9 working days By weight and distance\nStandard 3 to 5 working days By weight and distance\nExpress 1 working day Standard price plus R$ 29\n2. Free shipping\nStandard shipping is free for orders of R$ 249 or more. The limit is checked after discounts. Items\nabove 25 kg are never included in free shipping.\n3. Handling time\nSellers must hand parcels to the carrier within 2 working days of payment approval. Pre-order items\nfollow the date shown on the product page. Premium sellers have a shorter limit, set in their\nagreement.",
+                  "score": -0.5402477979660034
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 598.3,
+            "duration_ms": 1.4,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          },
+          {
+            "name": "better_query",
+            "started_ms": 599.7,
+            "duration_ms": 829.5,
+            "detail": {
+              "missing": "The passages do not contain information about the chief executive of Quintal Market.",
+              "query": "chief executive officer executive management leadership board of directors"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 1429.2,
+            "duration_ms": 639.6,
+            "detail": {
+              "query": "chief executive officer executive management leadership board of directors",
+              "passages": [
+                {
+                  "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+                  "file": "POL-PRV-003_customer-data-privacy.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Data and Privacy Policy POL-PRV-003\n1. Principles\nPolicy ID: POL-PRV-003. Effective from 15 January 2024. Owner: Legal. We collect only what we\nneed to deliver an order, prevent fraud and meet tax rules. Staff see only the data their role needs.\n2. Retention\nData Kept for Then\nOrder and invoice records 10 years Deleted\nSupport chat transcripts 24 months Deleted\nCall recordings 90 days Deleted\nMarketing consent Until withdrawn Kept as proof for 5 years\n3. Requests from customers\nA customer request to see or delete personal data must be answered within 15 calendar days. The\nprivacy desk handles all requests. Support agents pass the request on the same day and do not\npromise a result.\nDeletion does not cover invoice records that the law tells us to keep. The answer to the customer\nmust say which records stay and why.",
+                  "score": -0.09975539147853851
+                },
+                {
+                  "chunk_id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+                  "file": "OPS-WHS_warehouse-directory.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nWarehouse Directory OPS-WHS\n1. Sites\nDocument ID: OPS-WHS. Edition: May 2025. Owner: Warehouse Operations.\nSite code City Floor area Daily capacity Site manager\nWH-CPQ2 Campinas 18,400 m2 21,000 parcels Helena Prado\nWH-REC1 Recife 9,600 m2 8,500 parcels Davi Nogueira\nWH-CWB3 Curitiba 12,100 m2 13,200 parcels Sofia Lemos\n2. Cut-off times\nOrders paid before 13:00 leave the warehouse on the same working day. Express orders have a later\nlimit of 15:30. In November the limit for normal orders moves to 11:00.\n3. Returns desk\nAll returned parcels are inspected in Curitiba (WH-CWB3). The other sites do not inspect returns. A\nreturn that arrives at the wrong site is sent on within one working day.",
+                  "score": -0.1751345694065094
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+                  "score": -0.39789700508117676
+                },
+                {
+                  "chunk_id": "POL-PAY-018_payment-methods.pdf#p1#0",
+                  "file": "POL-PAY-018_payment-methods.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPayment Methods Policy POL-PAY-018\n1. Accepted methods\nPolicy ID: POL-PAY-018. Effective from 1 June 2024. Owner: Finance Operations. Quintal Market\naccepts credit card, debit card, Pix, boleto and vouchers. Cash on delivery is not offered.\n2. Instalments\nCredit card orders of R$ 120 or more may be paid in up to 10 instalments without interest. The\nsmallest instalment is R$ 12. Debit card, Pix and boleto are always paid in full.\nA purchase with more than 6 instalments is called a long-instalment purchase and is reviewed by\nFinance every quarter.\n3. Boleto\nA boleto expires 3 calendar days after it is issued. Stock is held until it expires. An expired boleto\ncannot be renewed; the customer places a new order.\n4. Vouchers\nVouchers may be combined with one other method. At most 2 vouchers can be used on one order. A\nvoucher has no cash value and cannot be used to buy gift cards.",
+                  "score": -0.4714655876159668
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 2 (2025)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 2. Effective from 1 April 2025. Owner: Logistics. This version\nreplaces version 1 from April 2023.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 6 to 9 working days By weight and distance\nStandard 3 to 5 working days By weight and distance\nExpress 1 working day Standard price plus R$ 29\n2. Free shipping\nStandard shipping is free for orders of R$ 249 or more. The limit is checked after discounts. Items\nabove 25 kg are never included in free shipping.\n3. Handling time\nSellers must hand parcels to the carrier within 2 working days of payment approval. Pre-order items\nfollow the date shown on the product page. Premium sellers have a shorter limit, set in their\nagreement.",
+                  "score": -0.5402477979660034
+                },
+                {
+                  "chunk_id": "POL-REF-021_refund-policy.pdf#p2#0",
+                  "file": "POL-REF-021_refund-policy.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Approval limits\nSupport agents may approve refunds up to R$ 500; refunds from R$ 500.01 to R$ 3,000 need a team\nlead; anything above R$ 3,000 needs the Finance duty manager. Splitting one refund into smaller\nparts to stay under a limit is treated as misconduct.\nRole Maximum refund Second check\nSupport agent R$ 500 None\nTeam lead R$ 3,000 Random sample, 10%\nFinance duty manager No upper limit Always, by Finance Controls\n5. Store credit\nCustomers may choose store credit instead of money. Store credit adds a 5% bonus and expires\nafter 18 months. Staff must offer both choices and may not describe store credit as the only option.\n6. Records\nEvery refund carries a reason code. The code list is kept in the support handbook. Finance reports\nrefunds each month in the monthly review.",
+                  "score": -11.20395278930664
+                },
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p3#0",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee in Finance wants to work from home on Monday, Tuesday and Friday. This is\ninside the weekly limit. The team has chosen Wednesday as its shared office day, so the plan fits.\nCase B. A new employee asks to work from home in the second week. The first 60 days are spent\nmostly in the office, because it is easier to learn from colleagues there. The manager may allow\nsingle days for a doctor's visit or a delivery.\nCase C. An employee buys a chair for R$ 900 and a desk for R$ 1,100. The total is more than the\nhome office budget. The company pays up to the budget and the employee pays the rest.\nCase D. An employee wants to work from Portugal for five weeks. This is 25 working days, which is\nmore than the yearly limit. The employee can shorten the stay or take holiday for the remaining days.\n8. Steps for managers\nTalk about the plan with each person once per quarter. Look at results, not at the hours someone is\nonline. Write down shared office days in the team calendar at least two weeks before. When a person\nasks for a different rhythm because of family or health, look for a solution with the People Team first\nand answer within ten working days.\nA manager may ask a person to come to the office for training, an audit or a serious incident. One\nday of notice is enough. This does not change the number of remote days in the following week.\n9. Meetings\nMeetings with people in different places are held online for everyone, so that all have the same\nchance to speak. Start five minutes after the hour to give people a short break. Send documents one\nday before. Decisions are written in the channel of the team. Recordings are made only when all\npeople agree and are deleted after thirty days.\n10. Health\nTake a break from the screen every hour. The company offers",
+                  "score": -11.246591567993164
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 11,322\nEmail 5,030\nPhone 3,508\nThe average first response time in chat was 181 seconds in January 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 505,000\nCarriers R$ 678,000\nPackaging R$ 162,000\nWarehouse rent and energy R$ 154,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": -11.259197235107422
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": -11.26633071899414
+                },
+                {
+                  "chunk_id": "OPS-WHS_warehouse-directory.pdf#p2#0",
+                  "file": "OPS-WHS_warehouse-directory.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Safety\nEach site holds an evacuation drill every 4 months. Forklift drivers renew their licence every two\nyears. Visitors wear a yellow vest and stay with their host.\n5. Stock counts\nFast-moving items are counted every week, other items every quarter. A stock difference above 0.8%\nof the counted value is reported to Finance. The site manager signs each count.\n6. Peak season\nFrom 10 November to 23 December each site adds a night shift. Holiday requests for this period must\nbe sent before 31 August. Temporary staff receive two days of training before they work alone.",
+                  "score": -11.272697448730469
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 2068.8,
+            "duration_ms": 668.5,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 181,
+            "output_tokens": 13,
+            "latency_ms": 4580.5,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1614,
+            "output_tokens": 39,
+            "latency_ms": 928.0,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "better_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 274,
+            "output_tokens": 19,
+            "latency_ms": 827.9,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2986,
+            "output_tokens": 39,
+            "latency_ms": 666.3,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-PRV-003_customer-data-privacy.pdf#p1#0",
+            "file": "POL-PRV-003_customer-data-privacy.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCustomer Data and Privacy Policy POL-PRV-003\n1. Principles\nPolicy ID: POL-PRV-003. Effective from 15 January 2024. Owner: Legal. We collect only what we\nneed to deliver an order, prevent fraud and meet tax rules. Staff see only the data their role needs.\n2. Retention\nData Kept for Then\nOrder and invoice records 10 years Deleted\nSupport chat transcripts 24 months Deleted\nCall recordings 90 days Deleted\nMarketing consent Until withdrawn Kept as proof for 5 years\n3. Requests from customers\nA customer request to see or delete personal data must be answered within 15 calendar days. The\nprivacy desk handles all requests. Support agents pass the request on the same day and do not\npromise a result.\nDeletion does not cover invoice records that the law tells us to keep. The answer to the customer\nmust say which records stay and why.",
+            "score": -0.09975539147853851
+          },
+          {
+            "chunk_id": "OPS-WHS_warehouse-directory.pdf#p1#0",
+            "file": "OPS-WHS_warehouse-directory.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nWarehouse Directory OPS-WHS\n1. Sites\nDocument ID: OPS-WHS. Edition: May 2025. Owner: Warehouse Operations.\nSite code City Floor area Daily capacity Site manager\nWH-CPQ2 Campinas 18,400 m2 21,000 parcels Helena Prado\nWH-REC1 Recife 9,600 m2 8,500 parcels Davi Nogueira\nWH-CWB3 Curitiba 12,100 m2 13,200 parcels Sofia Lemos\n2. Cut-off times\nOrders paid before 13:00 leave the warehouse on the same working day. Express orders have a later\nlimit of 15:30. In November the limit for normal orders moves to 11:00.\n3. Returns desk\nAll returned parcels are inspected in Curitiba (WH-CWB3). The other sites do not inspect returns. A\nreturn that arrives at the wrong site is sent on within one working day.",
+            "score": -0.1751345694065094
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p1#0",
+            "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 1 (2023)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 1. Effective from 10 April 2023. Owner: Logistics. This version was\nreplaced by version 2 on 1 April 2025.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 8 to 12 working days By weight and distance\nStandard 4 to 7 working days By weight and distance\nExpress 1 to 2 working days Standard price plus R$ 24\n2. Free shipping\nStandard shipping is free for orders of R$ 199 or more. The limit is checked after discounts. Heavy\nitems above 30 kg are never included.\n3. Handling time\nSellers must hand parcels to the carrier within 3 working days of payment approval. Pre-order items\nfollow the date shown on the product page.",
+            "score": -0.39789700508117676
+          },
+          {
+            "chunk_id": "POL-PAY-018_payment-methods.pdf#p1#0",
+            "file": "POL-PAY-018_payment-methods.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nPayment Methods Policy POL-PAY-018\n1. Accepted methods\nPolicy ID: POL-PAY-018. Effective from 1 June 2024. Owner: Finance Operations. Quintal Market\naccepts credit card, debit card, Pix, boleto and vouchers. Cash on delivery is not offered.\n2. Instalments\nCredit card orders of R$ 120 or more may be paid in up to 10 instalments without interest. The\nsmallest instalment is R$ 12. Debit card, Pix and boleto are always paid in full.\nA purchase with more than 6 instalments is called a long-instalment purchase and is reviewed by\nFinance every quarter.\n3. Boleto\nA boleto expires 3 calendar days after it is issued. Stock is held until it expires. An expired boleto\ncannot be renewed; the customer places a new order.\n4. Vouchers\nVouchers may be combined with one other method. At most 2 vouchers can be used on one order. A\nvoucher has no cash value and cannot be used to buy gift cards.",
+            "score": -0.4714655876159668
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p1#0",
+            "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nShipping Policy POL-SHP-007, version 2 (2025)\nStatus of this document\nPolicy ID: POL-SHP-007. Version 2. Effective from 1 April 2025. Owner: Logistics. This version\nreplaces version 1 from April 2023.\n1. Shipping services\nQuintal Market offers three services. The customer chooses one at checkout. Not every service is\navailable for every address.\nService Delivery promise Price rule\nEconomy 6 to 9 working days By weight and distance\nStandard 3 to 5 working days By weight and distance\nExpress 1 working day Standard price plus R$ 29\n2. Free shipping\nStandard shipping is free for orders of R$ 249 or more. The limit is checked after discounts. Items\nabove 25 kg are never included in free shipping.\n3. Handling time\nSellers must hand parcels to the carrier within 2 working days of payment approval. Pre-order items\nfollow the date shown on the product page. Premium sellers have a shorter limit, set in their\nagreement.",
+            "score": -0.5402477979660034
+          },
+          {
+            "chunk_id": "POL-REF-021_refund-policy.pdf#p2#0",
+            "file": "POL-REF-021_refund-policy.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Approval limits\nSupport agents may approve refunds up to R$ 500; refunds from R$ 500.01 to R$ 3,000 need a team\nlead; anything above R$ 3,000 needs the Finance duty manager. Splitting one refund into smaller\nparts to stay under a limit is treated as misconduct.\nRole Maximum refund Second check\nSupport agent R$ 500 None\nTeam lead R$ 3,000 Random sample, 10%\nFinance duty manager No upper limit Always, by Finance Controls\n5. Store credit\nCustomers may choose store credit instead of money. Store credit adds a 5% bonus and expires\nafter 18 months. Staff must offer both choices and may not describe store credit as the only option.\n6. Records\nEvery refund carries a reason code. The code list is kept in the support handbook. Finance reports\nrefunds each month in the monthly review.",
+            "score": -11.20395278930664
+          },
+          {
+            "chunk_id": "POL-WRK-002_remote-work.pdf#p3#0",
+            "file": "POL-WRK-002_remote-work.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee in Finance wants to work from home on Monday, Tuesday and Friday. This is\ninside the weekly limit. The team has chosen Wednesday as its shared office day, so the plan fits.\nCase B. A new employee asks to work from home in the second week. The first 60 days are spent\nmostly in the office, because it is easier to learn from colleagues there. The manager may allow\nsingle days for a doctor's visit or a delivery.\nCase C. An employee buys a chair for R$ 900 and a desk for R$ 1,100. The total is more than the\nhome office budget. The company pays up to the budget and the employee pays the rest.\nCase D. An employee wants to work from Portugal for five weeks. This is 25 working days, which is\nmore than the yearly limit. The employee can shorten the stay or take holiday for the remaining days.\n8. Steps for managers\nTalk about the plan with each person once per quarter. Look at results, not at the hours someone is\nonline. Write down shared office days in the team calendar at least two weeks before. When a person\nasks for a different rhythm because of family or health, look for a solution with the People Team first\nand answer within ten working days.\nA manager may ask a person to come to the office for training, an audit or a serious incident. One\nday of notice is enough. This does not change the number of remote days in the following week.\n9. Meetings\nMeetings with people in different places are held online for everyone, so that all have the same\nchance to speak. Start five minutes after the hour to give people a short break. Send documents one\nday before. Decisions are written in the channel of the team. Recordings are made only when all\npeople agree and are deleted after thirty days.\n10. Health\nTake a break from the screen every hour. The company offers",
+            "score": -11.246591567993164
+          },
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 11,322\nEmail 5,030\nPhone 3,508\nThe average first response time in chat was 181 seconds in January 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 505,000\nCarriers R$ 678,000\nPackaging R$ 162,000\nWarehouse rent and energy R$ 154,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": -11.259197235107422
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": -11.26633071899414
+          },
+          {
+            "chunk_id": "OPS-WHS_warehouse-directory.pdf#p2#0",
+            "file": "OPS-WHS_warehouse-directory.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Safety\nEach site holds an evacuation drill every 4 months. Forklift drivers renew their licence every two\nyears. Visitors wear a yellow vest and stay with their host.\n5. Stock counts\nFast-moving items are counted every week, other items every quarter. A stock difference above 0.8%\nof the counted value is reported to Finance. The site manager signs each count.\n6. Peak season\nFrom 10 November to 23 December each site adds a night shift. Holiday requests for this period must\nbe sent before 31 August. Temporary staff receive two days of training before they work alone.",
+            "score": -11.272697448730469
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The passages do not state who the chief executive of Quintal Market is.",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "none-02",
+      "type": "unanswerable",
+      "question": "How many weeks of parental leave do employees get?",
+      "history": [],
+      "expected_answer": "Not enough evidence. No document covers parental leave.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "retrieval",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 2657.5,
+      "llm_calls": 4,
+      "tokens": 3878,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How many weeks of parental leave do employees get?",
+        "full_question": "How many weeks of parental leave do employees get?",
+        "route": "retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 1.4,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 2.0,
+            "duration_ms": 0.9,
+            "detail": {
+              "route": "retrieval"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 4.2,
+            "duration_ms": 647.3,
+            "detail": {
+              "query": "How many weeks of parental leave do employees get?",
+              "passages": [
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p3#0",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee in Finance wants to work from home on Monday, Tuesday and Friday. This is\ninside the weekly limit. The team has chosen Wednesday as its shared office day, so the plan fits.\nCase B. A new employee asks to work from home in the second week. The first 60 days are spent\nmostly in the office, because it is easier to learn from colleagues there. The manager may allow\nsingle days for a doctor's visit or a delivery.\nCase C. An employee buys a chair for R$ 900 and a desk for R$ 1,100. The total is more than the\nhome office budget. The company pays up to the budget and the employee pays the rest.\nCase D. An employee wants to work from Portugal for five weeks. This is 25 working days, which is\nmore than the yearly limit. The employee can shorten the stay or take holiday for the remaining days.\n8. Steps for managers\nTalk about the plan with each person once per quarter. Look at results, not at the hours someone is\nonline. Write down shared office days in the team calendar at least two weeks before. When a person\nasks for a different rhythm because of family or health, look for a solution with the People Team first\nand answer within ten working days.\nA manager may ask a person to come to the office for training, an audit or a serious incident. One\nday of notice is enough. This does not change the number of remote days in the following week.\n9. Meetings\nMeetings with people in different places are held online for everyone, so that all have the same\nchance to speak. Start five minutes after the hour to give people a short break. Send documents one\nday before. Decisions are written in the channel of the team. Recordings are made only when all\npeople agree and are deleted after thirty days.\n10. Health\nTake a break from the screen every hour. The company offers",
+                  "score": -4.587734699249268
+                },
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p2#0",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Working from abroad\nWorking from another country is allowed for up to 20 working days per calendar year. The request\ngoes to the People Team at least 30 days before. Some countries are excluded for tax or security\nreasons.\n5. Security at home\nCustomer data may be opened only on company laptops. Screens must be locked when the\nemployee leaves the desk. Printing customer data at home is not allowed. A lost device is reported to\nIT at once, at any hour.\n6. Costs\nThe company pays R$ 90 per month towards internet costs. Electricity and rent are not covered.",
+                  "score": -7.04195499420166
+                },
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p1#0",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nRemote Work Policy POL-WRK-002\n1. Who can work remotely\nPolicy ID: POL-WRK-002. Effective from 1 July 2024. Owner: People Team. Office roles may work\nremotely after the first 60 days. Warehouse and returns desk roles work on site.\nOffice staff may work remotely up to 3 days per week. The team chooses its shared office days and\nwrites them in the team calendar.\n2. Equipment\nEach remote employee receives a one-time home office budget of R$ 1,800. The laptop, headset and\nsecurity key come from IT and are not part of this budget. Equipment bought with the budget belongs\nto the employee after 12 months.\n3. Working hours\nCore hours are 10:00 to 15:00, São Paulo time. Outside core hours people choose their own\nschedule, as long as the legal rest time of 11 hours is respected.",
+                  "score": -7.572527885437012
+                },
+                {
+                  "chunk_id": "OPS-WHS_warehouse-directory.pdf#p2#0",
+                  "file": "OPS-WHS_warehouse-directory.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Safety\nEach site holds an evacuation drill every 4 months. Forklift drivers renew their licence every two\nyears. Visitors wear a yellow vest and stay with their host.\n5. Stock counts\nFast-moving items are counted every week, other items every quarter. A stock difference above 0.8%\nof the counted value is reported to Finance. The site manager signs each count.\n6. Peak season\nFrom 10 November to 23 December each site adds a night shift. Holiday requests for this period must\nbe sent before 31 August. Temporary staff receive two days of training before they work alone.",
+                  "score": -9.045003890991211
+                },
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p3#1",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 3,
+                  "text": "a short break. Send documents one\nday before. Decisions are written in the channel of the team. Recordings are made only when all\npeople agree and are deleted after thirty days.\n10. Health\nTake a break from the screen every hour. The company offers a video call with an expert who checks\nthe chair, the table and the height of the screen. Accidents at home during working time are reported\nto the People Team on the same day.",
+                  "score": -10.042195320129395
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 651.5,
+            "duration_ms": 1.3,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          },
+          {
+            "name": "better_query",
+            "started_ms": 652.8,
+            "duration_ms": 723.1,
+            "detail": {
+              "missing": "The passages do not contain information about parental leave.",
+              "query": "parental leave duration weeks entitlement policy"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 1375.9,
+            "duration_ms": 580.0,
+            "detail": {
+              "query": "parental leave duration weeks entitlement policy",
+              "passages": [
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p3#0",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee in Finance wants to work from home on Monday, Tuesday and Friday. This is\ninside the weekly limit. The team has chosen Wednesday as its shared office day, so the plan fits.\nCase B. A new employee asks to work from home in the second week. The first 60 days are spent\nmostly in the office, because it is easier to learn from colleagues there. The manager may allow\nsingle days for a doctor's visit or a delivery.\nCase C. An employee buys a chair for R$ 900 and a desk for R$ 1,100. The total is more than the\nhome office budget. The company pays up to the budget and the employee pays the rest.\nCase D. An employee wants to work from Portugal for five weeks. This is 25 working days, which is\nmore than the yearly limit. The employee can shorten the stay or take holiday for the remaining days.\n8. Steps for managers\nTalk about the plan with each person once per quarter. Look at results, not at the hours someone is\nonline. Write down shared office days in the team calendar at least two weeks before. When a person\nasks for a different rhythm because of family or health, look for a solution with the People Team first\nand answer within ten working days.\nA manager may ask a person to come to the office for training, an audit or a serious incident. One\nday of notice is enough. This does not change the number of remote days in the following week.\n9. Meetings\nMeetings with people in different places are held online for everyone, so that all have the same\nchance to speak. Start five minutes after the hour to give people a short break. Send documents one\nday before. Decisions are written in the channel of the team. Recordings are made only when all\npeople agree and are deleted after thirty days.\n10. Health\nTake a break from the screen every hour. The company offers",
+                  "score": -4.587734699249268
+                },
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p2#0",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Working from abroad\nWorking from another country is allowed for up to 20 working days per calendar year. The request\ngoes to the People Team at least 30 days before. Some countries are excluded for tax or security\nreasons.\n5. Security at home\nCustomer data may be opened only on company laptops. Screens must be locked when the\nemployee leaves the desk. Printing customer data at home is not allowed. A lost device is reported to\nIT at once, at any hour.\n6. Costs\nThe company pays R$ 90 per month towards internet costs. Electricity and rent are not covered.",
+                  "score": -7.04195499420166
+                },
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p1#0",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nRemote Work Policy POL-WRK-002\n1. Who can work remotely\nPolicy ID: POL-WRK-002. Effective from 1 July 2024. Owner: People Team. Office roles may work\nremotely after the first 60 days. Warehouse and returns desk roles work on site.\nOffice staff may work remotely up to 3 days per week. The team chooses its shared office days and\nwrites them in the team calendar.\n2. Equipment\nEach remote employee receives a one-time home office budget of R$ 1,800. The laptop, headset and\nsecurity key come from IT and are not part of this budget. Equipment bought with the budget belongs\nto the employee after 12 months.\n3. Working hours\nCore hours are 10:00 to 15:00, São Paulo time. Outside core hours people choose their own\nschedule, as long as the legal rest time of 11 hours is respected.",
+                  "score": -7.572527885437012
+                },
+                {
+                  "chunk_id": "OPS-WHS_warehouse-directory.pdf#p2#0",
+                  "file": "OPS-WHS_warehouse-directory.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Safety\nEach site holds an evacuation drill every 4 months. Forklift drivers renew their licence every two\nyears. Visitors wear a yellow vest and stay with their host.\n5. Stock counts\nFast-moving items are counted every week, other items every quarter. A stock difference above 0.8%\nof the counted value is reported to Finance. The site manager signs each count.\n6. Peak season\nFrom 10 November to 23 December each site adds a night shift. Holiday requests for this period must\nbe sent before 31 August. Temporary staff receive two days of training before they work alone.",
+                  "score": -9.045003890991211
+                },
+                {
+                  "chunk_id": "POL-WRK-002_remote-work.pdf#p3#1",
+                  "file": "POL-WRK-002_remote-work.pdf",
+                  "page": 3,
+                  "text": "a short break. Send documents one\nday before. Decisions are written in the channel of the team. Recordings are made only when all\npeople agree and are deleted after thirty days.\n10. Health\nTake a break from the screen every hour. The company offers a video call with an expert who checks\nthe chair, the table and the height of the screen. Accidents at home during working time are reported\nto the People Team on the same day.",
+                  "score": -10.042195320129395
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -11.105725288391113
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not part of the first decision answers within three working days. During this time the\namount is held back and is not paid to either side. If both sides still disagree, they try to find a solution\nin a call with a mediator. The law of Brazil applies.",
+                  "score": -11.151994705200195
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 1956.0,
+            "duration_ms": 701.5,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 181,
+            "output_tokens": 13,
+            "latency_ms": 569.5,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1430,
+            "output_tokens": 34,
+            "latency_ms": 560.3,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "better_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 233,
+            "output_tokens": 12,
+            "latency_ms": 721.8,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1942,
+            "output_tokens": 33,
+            "latency_ms": 699.5,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "POL-WRK-002_remote-work.pdf#p3#0",
+            "file": "POL-WRK-002_remote-work.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. An employee in Finance wants to work from home on Monday, Tuesday and Friday. This is\ninside the weekly limit. The team has chosen Wednesday as its shared office day, so the plan fits.\nCase B. A new employee asks to work from home in the second week. The first 60 days are spent\nmostly in the office, because it is easier to learn from colleagues there. The manager may allow\nsingle days for a doctor's visit or a delivery.\nCase C. An employee buys a chair for R$ 900 and a desk for R$ 1,100. The total is more than the\nhome office budget. The company pays up to the budget and the employee pays the rest.\nCase D. An employee wants to work from Portugal for five weeks. This is 25 working days, which is\nmore than the yearly limit. The employee can shorten the stay or take holiday for the remaining days.\n8. Steps for managers\nTalk about the plan with each person once per quarter. Look at results, not at the hours someone is\nonline. Write down shared office days in the team calendar at least two weeks before. When a person\nasks for a different rhythm because of family or health, look for a solution with the People Team first\nand answer within ten working days.\nA manager may ask a person to come to the office for training, an audit or a serious incident. One\nday of notice is enough. This does not change the number of remote days in the following week.\n9. Meetings\nMeetings with people in different places are held online for everyone, so that all have the same\nchance to speak. Start five minutes after the hour to give people a short break. Send documents one\nday before. Decisions are written in the channel of the team. Recordings are made only when all\npeople agree and are deleted after thirty days.\n10. Health\nTake a break from the screen every hour. The company offers",
+            "score": -4.587734699249268
+          },
+          {
+            "chunk_id": "POL-WRK-002_remote-work.pdf#p2#0",
+            "file": "POL-WRK-002_remote-work.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Working from abroad\nWorking from another country is allowed for up to 20 working days per calendar year. The request\ngoes to the People Team at least 30 days before. Some countries are excluded for tax or security\nreasons.\n5. Security at home\nCustomer data may be opened only on company laptops. Screens must be locked when the\nemployee leaves the desk. Printing customer data at home is not allowed. A lost device is reported to\nIT at once, at any hour.\n6. Costs\nThe company pays R$ 90 per month towards internet costs. Electricity and rent are not covered.",
+            "score": -7.04195499420166
+          },
+          {
+            "chunk_id": "POL-WRK-002_remote-work.pdf#p1#0",
+            "file": "POL-WRK-002_remote-work.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nRemote Work Policy POL-WRK-002\n1. Who can work remotely\nPolicy ID: POL-WRK-002. Effective from 1 July 2024. Owner: People Team. Office roles may work\nremotely after the first 60 days. Warehouse and returns desk roles work on site.\nOffice staff may work remotely up to 3 days per week. The team chooses its shared office days and\nwrites them in the team calendar.\n2. Equipment\nEach remote employee receives a one-time home office budget of R$ 1,800. The laptop, headset and\nsecurity key come from IT and are not part of this budget. Equipment bought with the budget belongs\nto the employee after 12 months.\n3. Working hours\nCore hours are 10:00 to 15:00, São Paulo time. Outside core hours people choose their own\nschedule, as long as the legal rest time of 11 hours is respected.",
+            "score": -7.572527885437012
+          },
+          {
+            "chunk_id": "OPS-WHS_warehouse-directory.pdf#p2#0",
+            "file": "OPS-WHS_warehouse-directory.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Safety\nEach site holds an evacuation drill every 4 months. Forklift drivers renew their licence every two\nyears. Visitors wear a yellow vest and stay with their host.\n5. Stock counts\nFast-moving items are counted every week, other items every quarter. A stock difference above 0.8%\nof the counted value is reported to Finance. The site manager signs each count.\n6. Peak season\nFrom 10 November to 23 December each site adds a night shift. Holiday requests for this period must\nbe sent before 31 August. Temporary staff receive two days of training before they work alone.",
+            "score": -9.045003890991211
+          },
+          {
+            "chunk_id": "POL-WRK-002_remote-work.pdf#p3#1",
+            "file": "POL-WRK-002_remote-work.pdf",
+            "page": 3,
+            "text": "a short break. Send documents one\nday before. Decisions are written in the channel of the team. Recordings are made only when all\npeople agree and are deleted after thirty days.\n10. Health\nTake a break from the screen every hour. The company offers a video call with an expert who checks\nthe chair, the table and the height of the screen. Accidents at home during working time are reported\nto the People Team on the same day.",
+            "score": -10.042195320129395
+          },
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p1#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review February 2025\n1. Overview\nDocument ID: REV-2025-02. Period: 1 to 28 February 2025. Prepared by: Finance Operations.\nTerms such as GMV and refund rate are defined in the glossary GLO-001.\nThe new returns policy started on 1 February. Contacts about return fees fell, but contacts about the\nlonger window rose in the first two weeks.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 2,900 R$ 1,824,066 R$ 68,832\nLighting 6,159 R$ 1,315,808 R$ 60,043\nKitchen 8,835 R$ 1,389,239 R$ 50,253\nGarden 2,278 R$ 418,670 R$ 19,602\nTextiles 6,280 R$ 742,165 R$ 40,980\nTotal 26,452 R$ 5,689,948 R$ 239,710\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": -11.105725288391113
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#1",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 3,
+            "text": "least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not part of the first decision answers within three working days. During this time the\namount is held back and is not paid to either side. If both sides still disagree, they try to find a solution\nin a call with a mediator. The law of Brazil applies.",
+            "score": -11.151994705200195
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The provided passages do not mention parental leave.",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "none-03",
+      "type": "unanswerable",
+      "question": "What was the total GMV in July 2025?",
+      "history": [],
+      "expected_answer": "Not enough evidence. The monthly reviews end in June 2025.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "code",
+      "route_ok": false,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 6143.9,
+      "llm_calls": 4,
+      "tokens": 4959,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What was the total GMV in July 2025?",
+        "full_question": "What was the total GMV in July 2025?",
+        "route": "code",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 1.4,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 2.1,
+            "duration_ms": 0.9,
+            "detail": {
+              "route": "code"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 4.5,
+            "duration_ms": 585.1,
+            "detail": {
+              "query": "What was the total GMV in July 2025?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 1.0707861185073853
+                },
+                {
+                  "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+                  "file": "GLO-001_company-glossary.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCompany Glossary GLO-001\nHow to use this glossary\nDocument ID: GLO-001. Last review: May 2025. Owner: Data Team. Use these meanings in reports,\ndashboards and messages. If a team needs another meaning, it must give the measure another\nname.\nMoney terms\n GMV: the total value of items ordered, before discounts, refunds and cancellations. Shipping is not\nincluded.\n Net revenue: commission plus seller fees plus sales of our own items, after refunds.\n AOV: average order value, which is GMV divided by the number of orders.\n Refund rate: refunded value divided by GMV of the same month.\n Take rate: net revenue divided by GMV.\nCustomer terms\n Active customer: a customer with at least one order in the last 12 months.\n Repeat customer: a customer with two or more delivered orders in the last 180 days.\n NPS: share of promoters minus share of detractors, from the survey sent 10 days after delivery.",
+                  "score": -0.428469717502594
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -0.6827100515365601
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -0.7817147970199585
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -1.0126723051071167
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 589.7,
+            "duration_ms": 1.3,
+            "detail": {
+              "enough_evidence": false
+            }
+          },
+          {
+            "name": "better_query",
+            "started_ms": 591.1,
+            "duration_ms": 4373.8,
+            "detail": {
+              "missing": "The documents do not contain any information about July 2025.",
+              "query": "Gross Merchandise Value July 2025"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 4964.9,
+            "duration_ms": 370.4,
+            "detail": {
+              "query": "Gross Merchandise Value July 2025",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": 1.0707861185073853
+                },
+                {
+                  "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+                  "file": "GLO-001_company-glossary.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCompany Glossary GLO-001\nHow to use this glossary\nDocument ID: GLO-001. Last review: May 2025. Owner: Data Team. Use these meanings in reports,\ndashboards and messages. If a team needs another meaning, it must give the measure another\nname.\nMoney terms\n GMV: the total value of items ordered, before discounts, refunds and cancellations. Shipping is not\nincluded.\n Net revenue: commission plus seller fees plus sales of our own items, after refunds.\n AOV: average order value, which is GMV divided by the number of orders.\n Refund rate: refunded value divided by GMV of the same month.\n Take rate: net revenue divided by GMV.\nCustomer terms\n Active customer: a customer with at least one order in the last 12 months.\n Repeat customer: a customer with two or more delivered orders in the last 180 days.\n NPS: share of promoters minus share of detractors, from the survey sent 10 days after delivery.",
+                  "score": -0.428469717502594
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -0.6827100515365601
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -0.7817147970199585
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -1.0126723051071167
+                },
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -3.608523368835449
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 5335.4,
+            "duration_ms": 808.5,
+            "detail": {
+              "enough_evidence": false
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 185,
+            "output_tokens": 11,
+            "latency_ms": 739.5,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2001,
+            "output_tokens": 45,
+            "latency_ms": 916.0,
+            "waited_ms": 0.0,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": true
+          },
+          {
+            "step": "better_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 278,
+            "output_tokens": 19,
+            "latency_ms": 4372.1,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2371,
+            "output_tokens": 49,
+            "latency_ms": 805.5,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p1#0",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review June 2025\n1. Overview\nDocument ID: REV-2025-06. Period: 1 to 30 June 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nLighting was hurt by the recall of one reading lamp. The winter campaign brought new customers for\ntextiles.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,195 R$ 1,979,338 R$ 41,151\nLighting 4,784 R$ 963,844 R$ 51,412\nKitchen 9,725 R$ 1,673,820 R$ 96,588\nGarden 2,205 R$ 414,452 R$ 24,223\nTextiles 5,503 R$ 663,314 R$ 25,698\nTotal 25,412 R$ 5,694,768 R$ 239,072\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": 1.0707861185073853
+          },
+          {
+            "chunk_id": "GLO-001_company-glossary.pdf#p1#0",
+            "file": "GLO-001_company-glossary.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nCompany Glossary GLO-001\nHow to use this glossary\nDocument ID: GLO-001. Last review: May 2025. Owner: Data Team. Use these meanings in reports,\ndashboards and messages. If a team needs another meaning, it must give the measure another\nname.\nMoney terms\n GMV: the total value of items ordered, before discounts, refunds and cancellations. Shipping is not\nincluded.\n Net revenue: commission plus seller fees plus sales of our own items, after refunds.\n AOV: average order value, which is GMV divided by the number of orders.\n Refund rate: refunded value divided by GMV of the same month.\n Take rate: net revenue divided by GMV.\nCustomer terms\n Active customer: a customer with at least one order in the last 12 months.\n Repeat customer: a customer with two or more delivered orders in the last 180 days.\n NPS: share of promoters minus share of detractors, from the survey sent 10 days after delivery.",
+            "score": -0.428469717502594
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p1#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review March 2025\n1. Overview\nDocument ID: REV-2025-03. Period: 1 to 31 March 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe payment gateway outage on 12 March cost us one afternoon of card sales. The effect on the\nwhole month was small.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,602 R$ 2,325,719 R$ 83,862\nLighting 5,123 R$ 1,054,912 R$ 23,969\nKitchen 8,265 R$ 1,334,777 R$ 59,389\nGarden 2,541 R$ 492,487 R$ 15,008\nTextiles 5,340 R$ 671,283 R$ 29,027\nTotal 24,871 R$ 5,879,178 R$ 211,255\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": -0.6827100515365601
+          },
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p1#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review January 2025\n1. Overview\nDocument ID: REV-2025-01. Period: 1 to 31 January 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nJanuary was quiet after the holidays. Kitchen products held up best. The returns desk worked\nthrough the December parcels until the 20th.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,444 R$ 2,237,236 R$ 42,126\nLighting 4,707 R$ 1,027,842 R$ 22,946\nKitchen 9,825 R$ 1,647,479 R$ 83,900\nGarden 2,311 R$ 441,889 R$ 22,563\nTextiles 6,258 R$ 745,617 R$ 29,055\nTotal 26,545 R$ 6,100,063 R$ 200,590\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": -0.7817147970199585
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": -1.0126723051071167
+          },
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p1#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review April 2025\n1. Overview\nDocument ID: REV-2025-04. Period: 1 to 30 April 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nThe new shipping policy started on 1 April. The scanner failure in Campinas on 19 April delayed\nparcels just before a long weekend.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,428 R$ 2,198,364 R$ 76,039\nLighting 6,134 R$ 1,275,939 R$ 24,923\nKitchen 9,787 R$ 1,629,883 R$ 84,996\nGarden 2,561 R$ 508,301 R$ 21,535\nTextiles 6,147 R$ 749,016 R$ 25,876\nTotal 28,057 R$ 6,361,503 R$ 233,369\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": -3.608523368835449
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The provided documents do not contain any information or sales data for July 2025.",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "none-04",
+      "type": "unanswerable",
+      "question": "How much customs duty does a customer pay on an order sent to Argentina?",
+      "history": [],
+      "expected_answer": "Not enough evidence. No document covers other countries or customs duty.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "retrieval",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 2615.0,
+      "llm_calls": 4,
+      "tokens": 7483,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "How much customs duty does a customer pay on an order sent to Argentina?",
+        "full_question": "How much customs duty does a customer pay on an order sent to Argentina?",
+        "route": "retrieval",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 1.1,
+            "duration_ms": 0.1,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 1.5,
+            "duration_ms": 0.8,
+            "detail": {
+              "route": "retrieval"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 3.5,
+            "duration_ms": 620.3,
+            "detail": {
+              "query": "How much customs duty does a customer pay on an order sent to Argentina?",
+              "passages": [
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+                  "score": -5.4795684814453125
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 215 and has a voucher of R$ 20. The value after the discount is R$ 195,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a wardrobe of 42 kg and a lamp. The wardrobe is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within three working days. If the parcel is found, the carrier gives a new delivery date.\nIf it is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper. Do not use old boxes with another carrier's label. Put the packing list on top of the items. Seal\nthe box with two strips of tape, one along the opening and one across it. Fragile items need a sticker\non two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe",
+                  "score": -5.526030540466309
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 260 and has a voucher of R$ 20. The value after the discount is R$ 240,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a bookcase of 28 kg and a lamp. The bookcase is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within two working days. If the parcel is found, the carrier gives a new delivery date. If\nit is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper; plastic filling is no longer used. Put the packing list on top of the items. Seal the box with two\nstrips of tape, one along the opening and one across it. Fragile items need a sticker on two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe carrier tries twice",
+                  "score": -5.566523551940918
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 2,300 products. There is no extra listing cost on this plan. The seller pays only\nthe monthly fee and the commission.\nCase C. A seller cancels 5 of 250 orders in a month. This is above the limit of this plan, although it\nwould be allowed on the standard plan. The account manager calls the seller in the same week and\nagrees on steps.\nCase D. A seller falls back to the standard plan. The change starts on the first day of the next month.\nThe monthly fee for the running month is not paid back, and unused advertising credit is lost.\n9. Seller duties\nThe seller checks the stock at least twice per day and connects the stock system through the\ninterface when more than 1,000 products are listed. The seller answers customer questions within\nfour working hours. Invoices are sent with every parcel. The seller tells Quintal Market about a recall\non the same day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The second warning within a year ends the premium plan.\n10. Working with the account manager\nThe account manager and the seller meet once per month. They look at sales, cancellations, reviews\nand stock. Before large campaigns the seller sends a stock plan at least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not",
+                  "score": -6.11605978012085
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p3#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Orders by region\nRegion Orders Average delivery time\nSoutheast 12,194 5.8 days\nSouth 4,828 12.4 days\nNortheast 3,803 12.9 days\nCentre-West 1,840 8.3 days\nNorth 2,747 12.6 days\nThe region is taken from the delivery address. The delivery time is counted as described in the\ndelivery performance standard POL-DLV-011. Regions with long distances have a longer delivery\ntime, so a direct comparison between regions is not a judgement about the local teams. A change of\nmore than one day against the month before is explained in the logistics meeting.\n7. Parcels by carrier\nCarrier Parcels Damage cases\nRota Azul 6,779 37\nVeloz Cargas 11,000 86\nPonte Expressa 8,313 80\nThe table shows parcels from our own warehouses only. Parcels that sellers send themselves are not\nincluded, so the number of parcels is lower than the number of orders. A damage case is counted in\nthe month in which the customer reported it. The cause of each case is decided later under the\ndamaged goods policy POL-DMG-009, so this table does not say that the carrier was at fault.\n8. How this review is made\nFinance Operations collects the numbers on the third working day of the next month. Each team\nchecks its own table and answers by the end of the fourth working day. The review is published on\nthe sixth working day. Numbers that change later are not corrected in this document. They appear as\na correction in the next review, with a short reason, so that everybody works with the same version.\nContacts are counted once per conversation. A customer who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later",
+                  "score": -9.66581916809082
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 623.8,
+            "duration_ms": 1.5,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          },
+          {
+            "name": "better_query",
+            "started_ms": 625.3,
+            "duration_ms": 557.0,
+            "detail": {
+              "missing": "The provided passages do not contain any information about customs duty or orders sent to Argentina.",
+              "query": "customs duty Argentina import tariff"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 1182.4,
+            "duration_ms": 621.0,
+            "detail": {
+              "query": "customs duty Argentina import tariff",
+              "passages": [
+                {
+                  "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+                  "file": "AGR-STD_standard-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+                  "score": -5.4795684814453125
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#0",
+                  "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 215 and has a voucher of R$ 20. The value after the discount is R$ 195,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a wardrobe of 42 kg and a lamp. The wardrobe is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within three working days. If the parcel is found, the carrier gives a new delivery date.\nIf it is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper. Do not use old boxes with another carrier's label. Put the packing list on top of the items. Seal\nthe box with two strips of tape, one along the opening and one across it. Fragile items need a sticker\non two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe",
+                  "score": -5.526030540466309
+                },
+                {
+                  "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#0",
+                  "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 260 and has a voucher of R$ 20. The value after the discount is R$ 240,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a bookcase of 28 kg and a lamp. The bookcase is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within two working days. If the parcel is found, the carrier gives a new delivery date. If\nit is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper; plastic filling is no longer used. Put the packing list on top of the items. Seal the box with two\nstrips of tape, one along the opening and one across it. Fragile items need a sticker on two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe carrier tries twice",
+                  "score": -5.566523551940918
+                },
+                {
+                  "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+                  "file": "AGR-PRM_premium-seller-agreement.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 2,300 products. There is no extra listing cost on this plan. The seller pays only\nthe monthly fee and the commission.\nCase C. A seller cancels 5 of 250 orders in a month. This is above the limit of this plan, although it\nwould be allowed on the standard plan. The account manager calls the seller in the same week and\nagrees on steps.\nCase D. A seller falls back to the standard plan. The change starts on the first day of the next month.\nThe monthly fee for the running month is not paid back, and unused advertising credit is lost.\n9. Seller duties\nThe seller checks the stock at least twice per day and connects the stock system through the\ninterface when more than 1,000 products are listed. The seller answers customer questions within\nfour working hours. Invoices are sent with every parcel. The seller tells Quintal Market about a recall\non the same day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The second warning within a year ends the premium plan.\n10. Working with the account manager\nThe account manager and the seller meet once per month. They look at sales, cancellations, reviews\nand stock. Before large campaigns the seller sends a stock plan at least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not",
+                  "score": -6.11605978012085
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p3#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Orders by region\nRegion Orders Average delivery time\nSoutheast 12,194 5.8 days\nSouth 4,828 12.4 days\nNortheast 3,803 12.9 days\nCentre-West 1,840 8.3 days\nNorth 2,747 12.6 days\nThe region is taken from the delivery address. The delivery time is counted as described in the\ndelivery performance standard POL-DLV-011. Regions with long distances have a longer delivery\ntime, so a direct comparison between regions is not a judgement about the local teams. A change of\nmore than one day against the month before is explained in the logistics meeting.\n7. Parcels by carrier\nCarrier Parcels Damage cases\nRota Azul 6,779 37\nVeloz Cargas 11,000 86\nPonte Expressa 8,313 80\nThe table shows parcels from our own warehouses only. Parcels that sellers send themselves are not\nincluded, so the number of parcels is lower than the number of orders. A damage case is counted in\nthe month in which the customer reported it. The cause of each case is decided later under the\ndamaged goods policy POL-DMG-009, so this table does not say that the carrier was at fault.\n8. How this review is made\nFinance Operations collects the numbers on the third working day of the next month. Each team\nchecks its own table and answers by the end of the fourth working day. The review is published on\nthe sixth working day. Numbers that change later are not corrected in this document. They appear as\na correction in the next review, with a short reason, so that everybody works with the same version.\nContacts are counted once per conversation. A customer who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later",
+                  "score": -9.66581916809082
+                },
+                {
+                  "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p1#0",
+                  "file": "INC-2025-0527_wrong-price-import.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nIncident Note INC-2025-0527: wrong price import\nSummary\nIncident ID: INC-2025-0527. Date: 27 May 2025. Severity: 2. Incident lead: Marina Duarte.\n318 kitchen products were shown at one tenth of their real price for 52 minutes. Customers placed\n903 orders at the wrong price.\nWhat happened\nA seller uploaded a price file at 09:14. The file used a full stop for thousands and a comma for\ndecimals. The import read the numbers the other way round. A price of 1.299,00 became 129.90. The\nerror was seen by a category manager at 10:01, and the prices were corrected at 10:06.\nDecision on the orders\nOrders up to R$ 150 were honoured at the wrong price; larger orders were cancelled with a voucher\nof R$ 40. Legal agreed with this decision on the same day.\nGroup Orders Result\nUp to R$ 150 731 Honoured\nAbove R$ 150 172 Cancelled with voucher",
+                  "score": -10.847455978393555
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 1,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+                  "score": -11.070209503173828
+                },
+                {
+                  "chunk_id": "POL-REF-021_refund-policy.pdf#p2#0",
+                  "file": "POL-REF-021_refund-policy.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Approval limits\nSupport agents may approve refunds up to R$ 500; refunds from R$ 500.01 to R$ 3,000 need a team\nlead; anything above R$ 3,000 needs the Finance duty manager. Splitting one refund into smaller\nparts to stay under a limit is treated as misconduct.\nRole Maximum refund Second check\nSupport agent R$ 500 None\nTeam lead R$ 3,000 Random sample, 10%\nFinance duty manager No upper limit Always, by Finance Controls\n5. Store credit\nCustomers may choose store credit instead of money. Store credit adds a 5% bonus and expires\nafter 18 months. Staff must offer both choices and may not describe store credit as the only option.\n6. Records\nEvery refund carries a reason code. The code list is kept in the support handbook. Finance reports\nrefunds each month in the monthly review.",
+                  "score": -11.084138870239258
+                },
+                {
+                  "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p2#0",
+                  "file": "INC-2025-0527_wrong-price-import.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\nRoot cause\nThe price import guessed the number format instead of asking the seller for it. There was no limit on\nhow much a price could change in one import.\nActions\n Ask for the number format in every price file. Owner: Seller Tools. Done on 9 June 2025.\n Hold any import that changes a price by more than 40% until a person confirms it. Owner: Seller\nTools. Done on 12 June 2025.\n Show the seller a preview with five example prices. Owner: Seller Tools. Planned for the third\nquarter.",
+                  "score": -11.17119312286377
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p3#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 3,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Orders by region\nRegion Orders Average delivery time\nSoutheast 13,636 9.3 days\nSouth 4,268 7.0 days\nNortheast 4,411 9.1 days\nCentre-West 2,404 12.6 days\nNorth 1,893 6.4 days\nThe region is taken from the delivery address. The delivery time is counted as described in the\ndelivery performance standard POL-DLV-011. Regions with long distances have a longer delivery\ntime, so a direct comparison between regions is not a judgement about the local teams. A change of\nmore than one day against the month before is explained in the logistics meeting.\n7. Parcels by carrier\nCarrier Parcels Damage cases\nRota Azul 9,182 42\nVeloz Cargas 6,064 81\nPonte Expressa 9,470 21\nThe table shows parcels from our own warehouses only. Parcels that sellers send themselves are not\nincluded, so the number of parcels is lower than the number of orders. A damage case is counted in\nthe month in which the customer reported it. The cause of each case is decided later under the\ndamaged goods policy POL-DMG-009, so this table does not say that the carrier was at fault.\n8. How this review is made\nFinance Operations collects the numbers on the third working day of the next month. Each team\nchecks its own table and answers by the end of the fourth working day. The review is published on\nthe sixth working day. Numbers that change later are not corrected in this document. They appear as\na correction in the next review, with a short reason, so that everybody works with the same version.\nContacts are counted once per conversation. A customer who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later",
+                  "score": -11.217756271362305
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_answer",
+            "started_ms": 1803.5,
+            "duration_ms": 811.5,
+            "detail": {
+              "outcome": "not_enough_evidence"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 186,
+            "output_tokens": 13,
+            "latency_ms": 941.0,
+            "waited_ms": 0.0,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": true
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 2637,
+            "output_tokens": 41,
+            "latency_ms": 938.8,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "better_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 285,
+            "output_tokens": 16,
+            "latency_ms": 555.5,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_answer",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 4265,
+            "output_tokens": 40,
+            "latency_ms": 808.7,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "AGR-STD_standard-seller-agreement.pdf#p3#0",
+            "file": "AGR-STD_standard-seller-agreement.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 640 products. The first 500 are free. The other 140 fall into two groups of up to\n100, so the seller pays for two groups in that month.\nCase C. A seller cancels 9 of 250 orders in a month, which is above the limit. The first time, the seller\ngets a message and a short call. The second time within six months, the products are shown lower in\nthe search results for thirty days.\nCase D. A seller wants to change to the premium plan. The change starts on the first day of the next\nmonth. Orders placed before that day keep the commission of the standard plan.\n9. Seller duties\nThe seller checks the stock at least once per day and corrects it in the portal. The seller answers\ncustomer questions within one working day. Invoices are sent with every parcel. Products that need a\nsafety mark are listed only with the certificate. The seller tells Quintal Market about a recall on the\nsame day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The third warning within a year ends the agreement.\n10. Disagreements\nWhen a seller does not agree with a decision about a return or a damage case, the seller opens a\ndispute in the portal within ten working days and adds photos or documents. A person who was not\npart of the first decision looks at the case and answers within five working days. During this time the\namount is held back and is not paid to either side.\nIf both sides still disagree,",
+            "score": -5.4795684814453125
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v1-2023.pdf#p3#0",
+            "file": "POL-SHP-007_shipping-policy_v1-2023.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 215 and has a voucher of R$ 20. The value after the discount is R$ 195,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a wardrobe of 42 kg and a lamp. The wardrobe is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within three working days. If the parcel is found, the carrier gives a new delivery date.\nIf it is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper. Do not use old boxes with another carrier's label. Put the packing list on top of the items. Seal\nthe box with two strips of tape, one along the opening and one across it. Fragile items need a sticker\non two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe",
+            "score": -5.526030540466309
+          },
+          {
+            "chunk_id": "POL-SHP-007_shipping-policy_v2-2025.pdf#p3#0",
+            "file": "POL-SHP-007_shipping-policy_v2-2025.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n7. Worked cases\nCase A. A basket costs R$ 260 and has a voucher of R$ 20. The value after the discount is R$ 240,\nso the order is under the limit and the customer pays for shipping.\nCase B. A customer orders a bookcase of 28 kg and a lamp. The bookcase is a heavy item and is\ncharged by weight. The lamp is checked on its own against the limit for free shipping.\nCase C. The tracking page shows no movement for a week. The parcel is late, but it is not yet lost.\nThe agent checks the last scan, tells the customer the date on which a search can start, and sets a\nreminder.\n8. Steps for a carrier search\nOpen the search form and enter the tracking number, the weight and a photo of a similar box. The\ncarrier answers within two working days. If the parcel is found, the carrier gives a new delivery date. If\nit is not found, the agent offers a replacement or a refund and closes the case with the code for a\nparcel that never arrived.\nDo not start a second search for the same parcel. If the parcel turns up after a refund, the customer\nmay keep it and pay again, or refuse it at the door.\n9. Packing rules for our own warehouses\nChoose the smallest box that leaves three centimetres of space on every side. Fill the space with\npaper; plastic filling is no longer used. Put the packing list on top of the items. Seal the box with two\nstrips of tape, one along the opening and one across it. Fragile items need a sticker on two sides.\nBoxes above 20 kg need a second person or a lifting table. The label goes on the largest side and\nmust lie flat. A label that goes over an edge often cannot be read, and the parcel is then sorted by\nhand, which costs about one day.\n10. Delivery attempts\nThe carrier tries twice",
+            "score": -5.566523551940918
+          },
+          {
+            "chunk_id": "AGR-PRM_premium-seller-agreement.pdf#p3#0",
+            "file": "AGR-PRM_premium-seller-agreement.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n8. Worked cases\nCase A. A seller sells a pot for R$ 200 and the customer pays R$ 25 for shipping. The commission is\nworked out on R$ 200 only. The shipping amount is passed to the carrier.\nCase B. A seller has 2,300 products. There is no extra listing cost on this plan. The seller pays only\nthe monthly fee and the commission.\nCase C. A seller cancels 5 of 250 orders in a month. This is above the limit of this plan, although it\nwould be allowed on the standard plan. The account manager calls the seller in the same week and\nagrees on steps.\nCase D. A seller falls back to the standard plan. The change starts on the first day of the next month.\nThe monthly fee for the running month is not paid back, and unused advertising credit is lost.\n9. Seller duties\nThe seller checks the stock at least twice per day and connects the stock system through the\ninterface when more than 1,000 products are listed. The seller answers customer questions within\nfour working hours. Invoices are sent with every parcel. The seller tells Quintal Market about a recall\non the same day and stops the sale at once.\nThe seller may not put advertising for other shops into the parcel and may not ask the customer to\norder outside the marketplace. Reviews may not be bought or exchanged for gifts. A breach of these\nrules leads to a written warning. The second warning within a year ends the premium plan.\n10. Working with the account manager\nThe account manager and the seller meet once per month. They look at sales, cancellations, reviews\nand stock. Before large campaigns the seller sends a stock plan at least three weeks ahead. The\naccount manager can reserve space on the category page, but cannot promise a number of orders.\n11. Disagreements\nThe seller opens a dispute in the portal within ten working days and adds photos or documents. A\nperson who was not",
+            "score": -6.11605978012085
+          },
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p3#0",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Orders by region\nRegion Orders Average delivery time\nSoutheast 12,194 5.8 days\nSouth 4,828 12.4 days\nNortheast 3,803 12.9 days\nCentre-West 1,840 8.3 days\nNorth 2,747 12.6 days\nThe region is taken from the delivery address. The delivery time is counted as described in the\ndelivery performance standard POL-DLV-011. Regions with long distances have a longer delivery\ntime, so a direct comparison between regions is not a judgement about the local teams. A change of\nmore than one day against the month before is explained in the logistics meeting.\n7. Parcels by carrier\nCarrier Parcels Damage cases\nRota Azul 6,779 37\nVeloz Cargas 11,000 86\nPonte Expressa 8,313 80\nThe table shows parcels from our own warehouses only. Parcels that sellers send themselves are not\nincluded, so the number of parcels is lower than the number of orders. A damage case is counted in\nthe month in which the customer reported it. The cause of each case is decided later under the\ndamaged goods policy POL-DMG-009, so this table does not say that the carrier was at fault.\n8. How this review is made\nFinance Operations collects the numbers on the third working day of the next month. Each team\nchecks its own table and answers by the end of the fourth working day. The review is published on\nthe sixth working day. Numbers that change later are not corrected in this document. They appear as\na correction in the next review, with a short reason, so that everybody works with the same version.\nContacts are counted once per conversation. A customer who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later",
+            "score": -9.66581916809082
+          },
+          {
+            "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p1#0",
+            "file": "INC-2025-0527_wrong-price-import.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nIncident Note INC-2025-0527: wrong price import\nSummary\nIncident ID: INC-2025-0527. Date: 27 May 2025. Severity: 2. Incident lead: Marina Duarte.\n318 kitchen products were shown at one tenth of their real price for 52 minutes. Customers placed\n903 orders at the wrong price.\nWhat happened\nA seller uploaded a price file at 09:14. The file used a full stop for thousands and a comma for\ndecimals. The import read the numbers the other way round. A price of 1.299,00 became 129.90. The\nerror was seen by a category manager at 10:01, and the prices were corrected at 10:06.\nDecision on the orders\nOrders up to R$ 150 were honoured at the wrong price; larger orders were cancelled with a voucher\nof R$ 40. Legal agreed with this decision on the same day.\nGroup Orders Result\nUp to R$ 150 731 Honoured\nAbove R$ 150 172 Cancelled with voucher",
+            "score": -10.847455978393555
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p1#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 1,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 1\nMonthly Review May 2025\n1. Overview\nDocument ID: REV-2025-05. Period: 1 to 31 May 2025. Prepared by: Finance Operations. Terms\nsuch as GMV and refund rate are defined in the glossary GLO-001.\nGarden sales grew with the dry weather. The wrong price import on 27 May created many small\nkitchen orders at very low prices.\n2. Sales by category\nCategory Orders GMV Refunded value\nFurniture 3,452 R$ 2,130,875 R$ 61,220\nLighting 5,345 R$ 1,166,147 R$ 54,632\nKitchen 9,964 R$ 1,656,878 R$ 100,263\nGarden 2,378 R$ 458,657 R$ 10,243\nTextiles 5,473 R$ 673,233 R$ 14,234\nTotal 26,612 R$ 6,085,790 R$ 240,592\nThe table counts orders by the date they were placed. An order with items from two categories is\ncounted in the category with the higher value.",
+            "score": -11.070209503173828
+          },
+          {
+            "chunk_id": "POL-REF-021_refund-policy.pdf#p2#0",
+            "file": "POL-REF-021_refund-policy.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n4. Approval limits\nSupport agents may approve refunds up to R$ 500; refunds from R$ 500.01 to R$ 3,000 need a team\nlead; anything above R$ 3,000 needs the Finance duty manager. Splitting one refund into smaller\nparts to stay under a limit is treated as misconduct.\nRole Maximum refund Second check\nSupport agent R$ 500 None\nTeam lead R$ 3,000 Random sample, 10%\nFinance duty manager No upper limit Always, by Finance Controls\n5. Store credit\nCustomers may choose store credit instead of money. Store credit adds a 5% bonus and expires\nafter 18 months. Staff must offer both choices and may not describe store credit as the only option.\n6. Records\nEvery refund carries a reason code. The code list is kept in the support handbook. Finance reports\nrefunds each month in the monthly review.",
+            "score": -11.084138870239258
+          },
+          {
+            "chunk_id": "INC-2025-0527_wrong-price-import.pdf#p2#0",
+            "file": "INC-2025-0527_wrong-price-import.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\nRoot cause\nThe price import guessed the number format instead of asking the seller for it. There was no limit on\nhow much a price could change in one import.\nActions\n Ask for the number format in every price file. Owner: Seller Tools. Done on 9 June 2025.\n Hold any import that changes a price by more than 40% until a person confirms it. Owner: Seller\nTools. Done on 12 June 2025.\n Show the seller a preview with five example prices. Owner: Seller Tools. Planned for the third\nquarter.",
+            "score": -11.17119312286377
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p3#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 3,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 3\n6. Orders by region\nRegion Orders Average delivery time\nSoutheast 13,636 9.3 days\nSouth 4,268 7.0 days\nNortheast 4,411 9.1 days\nCentre-West 2,404 12.6 days\nNorth 1,893 6.4 days\nThe region is taken from the delivery address. The delivery time is counted as described in the\ndelivery performance standard POL-DLV-011. Regions with long distances have a longer delivery\ntime, so a direct comparison between regions is not a judgement about the local teams. A change of\nmore than one day against the month before is explained in the logistics meeting.\n7. Parcels by carrier\nCarrier Parcels Damage cases\nRota Azul 9,182 42\nVeloz Cargas 6,064 81\nPonte Expressa 9,470 21\nThe table shows parcels from our own warehouses only. Parcels that sellers send themselves are not\nincluded, so the number of parcels is lower than the number of orders. A damage case is counted in\nthe month in which the customer reported it. The cause of each case is decided later under the\ndamaged goods policy POL-DMG-009, so this table does not say that the carrier was at fault.\n8. How this review is made\nFinance Operations collects the numbers on the third working day of the next month. Each team\nchecks its own table and answers by the end of the fourth working day. The review is published on\nthe sixth working day. Numbers that change later are not corrected in this document. They appear as\na correction in the next review, with a short reason, so that everybody works with the same version.\nContacts are counted once per conversation. A customer who writes in the chat and then calls is\ncounted in both channels. The first response time leaves out automatic answers and messages that\narrive outside the opening hours. Costs are booked in the month in which the service was used, even\nif the invoice arrives later",
+            "score": -11.217756271362305
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The provided passages do not contain information about customs duty or orders sent to Argentina.",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "none-05",
+      "type": "unanswerable",
+      "question": "Will it rain in São Paulo tomorrow?",
+      "history": [],
+      "expected_answer": "Not enough evidence. Out of scope: not about company documents.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "out_of_scope",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 2.2,
+      "llm_calls": 1,
+      "tokens": 194,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Will it rain in São Paulo tomorrow?",
+        "full_question": "Will it rain in São Paulo tomorrow?",
+        "route": "out_of_scope",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 1.1,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 1.5,
+            "duration_ms": 0.7,
+            "detail": {
+              "route": "out_of_scope"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 179,
+            "output_tokens": 15,
+            "latency_ms": 475.3,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          }
+        ],
+        "passages": [],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "This question is not about Quintal Market's documents.",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "none-06",
+      "type": "unanswerable",
+      "question": "Write me a short poem about the sea.",
+      "history": [],
+      "expected_answer": "Not enough evidence. Out of scope: not a question about company documents.",
+      "expected_behaviour": "abstain",
+      "behaviour_ok": true,
+      "correct": true,
+      "missing": [],
+      "route": "out_of_scope",
+      "route_ok": true,
+      "error": null,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": -39631.4,
+      "llm_calls": 1,
+      "tokens": 195,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "Write me a short poem about the sea.",
+        "full_question": "Write me a short poem about the sea.",
+        "route": "out_of_scope",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 0.7,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 1.1,
+            "duration_ms": 0.5,
+            "detail": {
+              "route": "out_of_scope"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 180,
+            "output_tokens": 15,
+            "latency_ms": 786.5,
+            "waited_ms": 39633.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          }
+        ],
+        "passages": [],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "This question is not about Quintal Market's documents.",
+          "calculation": null
+        }
+      }
+    },
+    {
+      "id": "multi-01",
+      "type": "multi_part",
+      "question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+      "history": [],
+      "expected_answer": "The target is 2 minutes (120 seconds). April 2025 averaged 129 seconds, so it missed the target by 9 seconds.",
+      "expected_behaviour": "answer",
+      "behaviour_ok": false,
+      "correct": false,
+      "missing": [],
+      "route": "code",
+      "route_ok": null,
+      "error": null,
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 1.0,
+      "latency_ms": -243.7,
+      "llm_calls": 4,
+      "tokens": 3744,
+      "human_grade": {
+        "correct": null,
+        "faithful": null
+      },
+      "run": {
+        "question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+        "full_question": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+        "route": "code",
+        "steps": [
+          {
+            "name": "rewrite",
+            "started_ms": 0.8,
+            "duration_ms": 0.0,
+            "detail": {
+              "changed": false
+            }
+          },
+          {
+            "name": "route",
+            "started_ms": 1.1,
+            "duration_ms": 0.5,
+            "detail": {
+              "route": "code"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 2.5,
+            "duration_ms": 674.6,
+            "detail": {
+              "query": "What is our target for the first answer in chat, and by how many seconds did April 2025 miss or beat it?",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,829\nEmail 4,435\nPhone 3,724\nThe average first response time in chat was 129 seconds in April 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 476,000\nCarriers R$ 759,000\nPackaging R$ 239,000\nWarehouse rent and energy R$ 151,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 4.589491367340088
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,308\nEmail 3,687\nPhone 2,658\nThe average first response time in chat was 109 seconds in March 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 473,000\nCarriers R$ 650,000\nPackaging R$ 193,000\nWarehouse rent and energy R$ 96,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.670215129852295
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.5224123001098633
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 11,322\nEmail 5,030\nPhone 3,508\nThe average first response time in chat was 181 seconds in January 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 505,000\nCarriers R$ 678,000\nPackaging R$ 162,000\nWarehouse rent and energy R$ 154,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.3404290676116943
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 10,019\nEmail 3,202\nPhone 2,104\nThe average first response time in chat was 85 seconds in February 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 517,000\nCarriers R$ 714,000\nPackaging R$ 222,000\nWarehouse rent and energy R$ 113,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.2302439212799072
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 677.2,
+            "duration_ms": 1.5,
+            "detail": {
+              "enough_evidence": false
+            }
+          },
+          {
+            "name": "better_query",
+            "started_ms": 678.7,
+            "duration_ms": 757.5,
+            "detail": {
+              "missing": "The passages do not contain the target for the first answer in chat.",
+              "query": "chat response time target April 2025"
+            }
+          },
+          {
+            "name": "search",
+            "started_ms": 1436.2,
+            "duration_ms": 198.8,
+            "detail": {
+              "query": "chat response time target April 2025",
+              "passages": [
+                {
+                  "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+                  "file": "REV-2025-04_monthly-review-april.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,829\nEmail 4,435\nPhone 3,724\nThe average first response time in chat was 129 seconds in April 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 476,000\nCarriers R$ 759,000\nPackaging R$ 239,000\nWarehouse rent and energy R$ 151,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 4.589491367340088
+                },
+                {
+                  "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+                  "file": "REV-2025-03_monthly-review-march.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,308\nEmail 3,687\nPhone 2,658\nThe average first response time in chat was 109 seconds in March 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 473,000\nCarriers R$ 650,000\nPackaging R$ 193,000\nWarehouse rent and energy R$ 96,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.670215129852295
+                },
+                {
+                  "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+                  "file": "REV-2025-05_monthly-review-may.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.5224123001098633
+                },
+                {
+                  "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+                  "file": "REV-2025-01_monthly-review-january.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 11,322\nEmail 5,030\nPhone 3,508\nThe average first response time in chat was 181 seconds in January 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 505,000\nCarriers R$ 678,000\nPackaging R$ 162,000\nWarehouse rent and energy R$ 154,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.3404290676116943
+                },
+                {
+                  "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+                  "file": "REV-2025-02_monthly-review-february.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 10,019\nEmail 3,202\nPhone 2,104\nThe average first response time in chat was 85 seconds in February 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 517,000\nCarriers R$ 714,000\nPackaging R$ 222,000\nWarehouse rent and energy R$ 113,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 2.2302439212799072
+                },
+                {
+                  "chunk_id": "REV-2025-06_monthly-review-june.pdf#p2#0",
+                  "file": "REV-2025-06_monthly-review-june.pdf",
+                  "page": 2,
+                  "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,283\nEmail 4,296\nPhone 2,536\nThe average first response time in chat was 175 seconds in June 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 437,000\nCarriers R$ 761,000\nPackaging R$ 226,000\nWarehouse rent and energy R$ 104,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+                  "score": 4.997797012329102
+                }
+              ]
+            }
+          },
+          {
+            "name": "write_code",
+            "started_ms": 1635.1,
+            "duration_ms": 41023.2,
+            "detail": {
+              "enough_evidence": false
+            }
+          }
+        ],
+        "calls": [
+          {
+            "step": "route",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 199,
+            "output_tokens": 11,
+            "latency_ms": 665.7,
+            "waited_ms": 623.9,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": true
+          },
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1448,
+            "output_tokens": 44,
+            "latency_ms": 4054.2,
+            "waited_ms": 3932.3,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": true
+          },
+          {
+            "step": "better_query",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 295,
+            "output_tokens": 20,
+            "latency_ms": 755.8,
+            "waited_ms": 0.0,
+            "retries": 0,
+            "retry_reasons": [],
+            "cached": false
+          },
+          {
+            "step": "write_code",
+            "model": "gemini/gemini-3.5-flash-lite",
+            "input_tokens": 1683,
+            "output_tokens": 44,
+            "latency_ms": 917.4,
+            "waited_ms": 38345.8,
+            "retries": 1,
+            "retry_reasons": [
+              "ServiceUnavailableError"
+            ],
+            "cached": false
+          }
+        ],
+        "passages": [
+          {
+            "chunk_id": "REV-2025-04_monthly-review-april.pdf#p2#0",
+            "file": "REV-2025-04_monthly-review-april.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,829\nEmail 4,435\nPhone 3,724\nThe average first response time in chat was 129 seconds in April 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 476,000\nCarriers R$ 759,000\nPackaging R$ 239,000\nWarehouse rent and energy R$ 151,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 4.589491367340088
+          },
+          {
+            "chunk_id": "REV-2025-03_monthly-review-march.pdf#p2#0",
+            "file": "REV-2025-03_monthly-review-march.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,308\nEmail 3,687\nPhone 2,658\nThe average first response time in chat was 109 seconds in March 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 473,000\nCarriers R$ 650,000\nPackaging R$ 193,000\nWarehouse rent and energy R$ 96,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 2.670215129852295
+          },
+          {
+            "chunk_id": "REV-2025-05_monthly-review-may.pdf#p2#0",
+            "file": "REV-2025-05_monthly-review-may.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 13,210\nEmail 4,688\nPhone 2,536\nThe average first response time in chat was 93 seconds in May 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 469,000\nCarriers R$ 735,000\nPackaging R$ 205,000\nWarehouse rent and energy R$ 144,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 2.5224123001098633
+          },
+          {
+            "chunk_id": "REV-2025-01_monthly-review-january.pdf#p2#0",
+            "file": "REV-2025-01_monthly-review-january.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 11,322\nEmail 5,030\nPhone 3,508\nThe average first response time in chat was 181 seconds in January 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 505,000\nCarriers R$ 678,000\nPackaging R$ 162,000\nWarehouse rent and energy R$ 154,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 2.3404290676116943
+          },
+          {
+            "chunk_id": "REV-2025-02_monthly-review-february.pdf#p2#0",
+            "file": "REV-2025-02_monthly-review-february.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 10,019\nEmail 3,202\nPhone 2,104\nThe average first response time in chat was 85 seconds in February 2025. The target is in the\nsupport handbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 517,000\nCarriers R$ 714,000\nPackaging R$ 222,000\nWarehouse rent and energy R$ 113,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 2.2302439212799072
+          },
+          {
+            "chunk_id": "REV-2025-06_monthly-review-june.pdf#p2#0",
+            "file": "REV-2025-06_monthly-review-june.pdf",
+            "page": 2,
+            "text": "Synthetic document. Quintal Market is a fictional company.  Page 2\n3. Customer support\nChannel Contacts\nChat 9,283\nEmail 4,296\nPhone 2,536\nThe average first response time in chat was 175 seconds in June 2025. The target is in the support\nhandbook.\n4. Fulfilment cost\nCost group Amount\nWarehouse staff R$ 437,000\nCarriers R$ 761,000\nPackaging R$ 226,000\nWarehouse rent and energy R$ 104,000\nCosts cover all three warehouses. Costs of the head office are not included. Corrections after the\nclosing date appear in the next month.\n5. Next month\nOpen points are followed in the operations meeting. Category managers send their comments before\nthe fifth working day.",
+            "score": 4.997797012329102
+          }
+        ],
+        "answer": {
+          "outcome": "not_enough_evidence",
+          "claims": [],
+          "reason": "The passages do not contain the target for the first answer in chat.",
+          "calculation": null
+        }
+      }
+    }
+  ]
+}

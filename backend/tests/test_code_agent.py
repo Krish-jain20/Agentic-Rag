@@ -5,7 +5,6 @@ import pytest
 from app.agents.code_agent import run_code_agent
 from app.agents.models import Answer
 from app.agents.recorder import Recorder
-from app.retrieval.store import Passage
 from app.sandbox.client import SandboxResult
 from tests.fakes import FakeLLM, FakeRetriever, FakeSandbox, passage
 
@@ -67,25 +66,3 @@ async def test_missing_value_runs_no_code() -> None:
     answer = await ask(llm, sandbox)
     assert (answer.outcome, answer.reason) == ("not_enough_evidence", "No July numbers.")
     assert sandbox.programs == []
-
-
-async def test_missing_value_is_searched_once_more_but_a_crash_is_not() -> None:
-    class TwoSearches(FakeRetriever):
-        async def search(self, query: str, k: int) -> list[Passage]:
-            self.queries.append(query)
-            return [self.passages[2 - len(self.queries)]]  # first the garden, then the kitchen
-
-    lacking = program(enough_evidence=False, inputs=[], code="", missing="Kitchen orders.")
-    found = program()
-    found["inputs"][0]["passage"] = 2
-    llm, retriever = FakeLLM(lacking, {"query": "kitchen"}, found, FINAL), TwoSearches(PASSAGES)
-    answer = await run_code_agent(
-        llm, retriever, FakeSandbox(OK), "q", 5, 2, Recorder("q"), retry_search=True
-    )
-    assert answer.calculation and answer.calculation.inputs[0].page == 1
-    assert retriever.queries == ["q", "kitchen"]
-
-    llm, retriever = FakeLLM(*[program()] * 3), TwoSearches(PASSAGES[::-1])
-    crashing = FakeSandbox(CRASH, CRASH, CRASH)
-    await run_code_agent(llm, retriever, crashing, "q", 5, 2, Recorder("q"), retry_search=True)
-    assert retriever.queries == ["q"]

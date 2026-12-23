@@ -56,3 +56,8 @@ Search by meaning is weak at exact names and codes, so a second search counts th
 The first search compares numbers that were made for the question and the passage separately, so it is fast but rough. A cross-encoder reads the question and one passage together, which is more exact but slow, so it only sorts the 10 best candidates. The right page moved up (MRR 0.79 to 0.87), and every search became about half a second slower.
 
 **Interview question:** Why do you not use the cross-encoder for all passages?
+
+## U3: Corrective search, built and removed
+The idea was to search again with a better query when the passages prove nothing. On the 8 affected questions it rescued none and needed 10 more model calls, because after U1 and U2 the search already found almost every page. So the code was removed and the measurement stays.
+
+**Interview question:** Tell me about something you built and then took out again. How did you decide?
